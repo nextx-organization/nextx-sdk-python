@@ -58,6 +58,7 @@ class CallSummaryDto:
     is_internal: bool | Unset = UNSET
     disposition: None | str | Unset = UNSET
     failure_reason: FailureReasonDto | Unset = UNSET
+    channel: None | str | Unset = UNSET
 
 
 
@@ -251,6 +252,12 @@ class CallSummaryDto:
         if not isinstance(self.failure_reason, Unset):
             failure_reason = self.failure_reason.to_dict()
 
+        channel: None | str | Unset
+        if isinstance(self.channel, Unset):
+            channel = UNSET
+        else:
+            channel = self.channel
+
 
         field_dict: dict[str, Any] = {}
 
@@ -316,6 +323,8 @@ class CallSummaryDto:
             field_dict["disposition"] = disposition
         if failure_reason is not UNSET:
             field_dict["failureReason"] = failure_reason
+        if channel is not UNSET:
+            field_dict["channel"] = channel
 
         return field_dict
 
@@ -697,6 +706,16 @@ class CallSummaryDto:
 
 
 
+        def _parse_channel(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        channel = _parse_channel(d.pop("channel", UNSET))
+
+
         call_summary_dto = cls(
             id=id,
             call_uuid=call_uuid,
@@ -728,6 +747,7 @@ class CallSummaryDto:
             is_internal=is_internal,
             disposition=disposition,
             failure_reason=failure_reason,
+            channel=channel,
         )
 
         return call_summary_dto

@@ -28,22 +28,22 @@ T = TypeVar("T", bound="MemberDetailDto")
 class MemberDetailDto:
     
 
-    id: UUID | Unset = UNSET
-    branch_id: UUID | Unset = UNSET
-    contact_id: UUID | Unset = UNSET
-    member_code: None | str | Unset = UNSET
-    full_name: None | str | Unset = UNSET
-    phone: None | str | Unset = UNSET
+    id: UUID
+    branch_id: UUID
+    contact_id: UUID
+    member_code: None | str
+    full_name: None | str
+    phone: None | str
+    joined_date: datetime.date
+    is_active: bool
+    subscriptions: list[SubscriptionSummaryDto] | None
+    created_at: datetime.datetime
+    updated_at: datetime.datetime
     email: None | str | Unset = UNSET
     date_of_birth: datetime.date | None | Unset = UNSET
     gender: None | str | Unset = UNSET
     avatar_url: None | str | Unset = UNSET
-    joined_date: datetime.date | Unset = UNSET
     notes: None | str | Unset = UNSET
-    is_active: bool | Unset = UNSET
-    subscriptions: list[SubscriptionSummaryDto] | None | Unset = UNSET
-    created_at: datetime.datetime | Unset = UNSET
-    updated_at: datetime.datetime | Unset = UNSET
     identity_number: None | str | Unset = UNSET
     identity_issued_date: datetime.date | None | Unset = UNSET
     identity_issued_place: None | str | Unset = UNSET
@@ -84,35 +84,39 @@ class MemberDetailDto:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.subscription_summary_dto import SubscriptionSummaryDto # noqa: PLC0415
-        id: str | Unset = UNSET
-        if not isinstance(self.id, Unset):
-            id = str(self.id)
+        id = str(self.id)
 
-        branch_id: str | Unset = UNSET
-        if not isinstance(self.branch_id, Unset):
-            branch_id = str(self.branch_id)
+        branch_id = str(self.branch_id)
 
-        contact_id: str | Unset = UNSET
-        if not isinstance(self.contact_id, Unset):
-            contact_id = str(self.contact_id)
+        contact_id = str(self.contact_id)
 
-        member_code: None | str | Unset
-        if isinstance(self.member_code, Unset):
-            member_code = UNSET
+        member_code: None | str
+        member_code = self.member_code
+
+        full_name: None | str
+        full_name = self.full_name
+
+        phone: None | str
+        phone = self.phone
+
+        joined_date = self.joined_date.isoformat()
+
+        is_active = self.is_active
+
+        subscriptions: list[dict[str, Any]] | None
+        if isinstance(self.subscriptions, list):
+            subscriptions = []
+            for subscriptions_type_0_item_data in self.subscriptions:
+                subscriptions_type_0_item = subscriptions_type_0_item_data.to_dict()
+                subscriptions.append(subscriptions_type_0_item)
+
+
         else:
-            member_code = self.member_code
+            subscriptions = self.subscriptions
 
-        full_name: None | str | Unset
-        if isinstance(self.full_name, Unset):
-            full_name = UNSET
-        else:
-            full_name = self.full_name
+        created_at = self.created_at.isoformat()
 
-        phone: None | str | Unset
-        if isinstance(self.phone, Unset):
-            phone = UNSET
-        else:
-            phone = self.phone
+        updated_at = self.updated_at.isoformat()
 
         email: None | str | Unset
         if isinstance(self.email, Unset):
@@ -140,38 +144,11 @@ class MemberDetailDto:
         else:
             avatar_url = self.avatar_url
 
-        joined_date: str | Unset = UNSET
-        if not isinstance(self.joined_date, Unset):
-            joined_date = self.joined_date.isoformat()
-
         notes: None | str | Unset
         if isinstance(self.notes, Unset):
             notes = UNSET
         else:
             notes = self.notes
-
-        is_active = self.is_active
-
-        subscriptions: list[dict[str, Any]] | None | Unset
-        if isinstance(self.subscriptions, Unset):
-            subscriptions = UNSET
-        elif isinstance(self.subscriptions, list):
-            subscriptions = []
-            for subscriptions_type_0_item_data in self.subscriptions:
-                subscriptions_type_0_item = subscriptions_type_0_item_data.to_dict()
-                subscriptions.append(subscriptions_type_0_item)
-
-
-        else:
-            subscriptions = self.subscriptions
-
-        created_at: str | Unset = UNSET
-        if not isinstance(self.created_at, Unset):
-            created_at = self.created_at.isoformat()
-
-        updated_at: str | Unset = UNSET
-        if not isinstance(self.updated_at, Unset):
-            updated_at = self.updated_at.isoformat()
 
         identity_number: None | str | Unset
         if isinstance(self.identity_number, Unset):
@@ -394,19 +371,18 @@ class MemberDetailDto:
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
+            "id": id,
+            "branchId": branch_id,
+            "contactId": contact_id,
+            "memberCode": member_code,
+            "fullName": full_name,
+            "phone": phone,
+            "joinedDate": joined_date,
+            "isActive": is_active,
+            "subscriptions": subscriptions,
+            "createdAt": created_at,
+            "updatedAt": updated_at,
         })
-        if id is not UNSET:
-            field_dict["id"] = id
-        if branch_id is not UNSET:
-            field_dict["branchId"] = branch_id
-        if contact_id is not UNSET:
-            field_dict["contactId"] = contact_id
-        if member_code is not UNSET:
-            field_dict["memberCode"] = member_code
-        if full_name is not UNSET:
-            field_dict["fullName"] = full_name
-        if phone is not UNSET:
-            field_dict["phone"] = phone
         if email is not UNSET:
             field_dict["email"] = email
         if date_of_birth is not UNSET:
@@ -415,18 +391,8 @@ class MemberDetailDto:
             field_dict["gender"] = gender
         if avatar_url is not UNSET:
             field_dict["avatarUrl"] = avatar_url
-        if joined_date is not UNSET:
-            field_dict["joinedDate"] = joined_date
         if notes is not UNSET:
             field_dict["notes"] = notes
-        if is_active is not UNSET:
-            field_dict["isActive"] = is_active
-        if subscriptions is not UNSET:
-            field_dict["subscriptions"] = subscriptions
-        if created_at is not UNSET:
-            field_dict["createdAt"] = created_at
-        if updated_at is not UNSET:
-            field_dict["updatedAt"] = updated_at
         if identity_number is not UNSET:
             field_dict["identityNumber"] = identity_number
         if identity_issued_date is not UNSET:
@@ -502,64 +468,83 @@ class MemberDetailDto:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.subscription_summary_dto import SubscriptionSummaryDto # noqa: PLC0415
         d = dict(src_dict)
-        _id = d.pop("id", UNSET)
-        id: UUID | Unset
-        if isinstance(_id,  Unset):
-            id = UNSET
-        else:
-            id = UUID(_id)
+        id = UUID(d.pop("id"))
 
 
 
 
-        _branch_id = d.pop("branchId", UNSET)
-        branch_id: UUID | Unset
-        if isinstance(_branch_id,  Unset):
-            branch_id = UNSET
-        else:
-            branch_id = UUID(_branch_id)
+        branch_id = UUID(d.pop("branchId"))
 
 
 
 
-        _contact_id = d.pop("contactId", UNSET)
-        contact_id: UUID | Unset
-        if isinstance(_contact_id,  Unset):
-            contact_id = UNSET
-        else:
-            contact_id = UUID(_contact_id)
+        contact_id = UUID(d.pop("contactId"))
 
 
 
 
-        def _parse_member_code(data: object) -> None | str | Unset:
+        def _parse_member_code(data: object) -> None | str:
             if data is None:
                 return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
+            return cast(None | str, data)
 
-        member_code = _parse_member_code(d.pop("memberCode", UNSET))
+        member_code = _parse_member_code(d.pop("memberCode"))
 
 
-        def _parse_full_name(data: object) -> None | str | Unset:
+        def _parse_full_name(data: object) -> None | str:
             if data is None:
                 return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
+            return cast(None | str, data)
 
-        full_name = _parse_full_name(d.pop("fullName", UNSET))
+        full_name = _parse_full_name(d.pop("fullName"))
 
 
-        def _parse_phone(data: object) -> None | str | Unset:
+        def _parse_phone(data: object) -> None | str:
             if data is None:
                 return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
+            return cast(None | str, data)
 
-        phone = _parse_phone(d.pop("phone", UNSET))
+        phone = _parse_phone(d.pop("phone"))
+
+
+        joined_date = datetime.date.fromisoformat(d.pop("joinedDate"))
+
+
+
+
+        is_active = d.pop("isActive")
+
+        def _parse_subscriptions(data: object) -> list[SubscriptionSummaryDto] | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                subscriptions_type_0 = []
+                _subscriptions_type_0 = data
+                for subscriptions_type_0_item_data in (_subscriptions_type_0):
+                    subscriptions_type_0_item = SubscriptionSummaryDto.from_dict(subscriptions_type_0_item_data)
+
+
+
+                    subscriptions_type_0.append(subscriptions_type_0_item)
+
+                return subscriptions_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[SubscriptionSummaryDto] | None, data)
+
+        subscriptions = _parse_subscriptions(d.pop("subscriptions"))
+
+
+        created_at = datetime.datetime.fromisoformat(d.pop("createdAt"))
+
+
+
+
+        updated_at = datetime.datetime.fromisoformat(d.pop("updatedAt"))
+
+
 
 
         def _parse_email(data: object) -> None | str | Unset:
@@ -612,16 +597,6 @@ class MemberDetailDto:
         avatar_url = _parse_avatar_url(d.pop("avatarUrl", UNSET))
 
 
-        _joined_date = d.pop("joinedDate", UNSET)
-        joined_date: datetime.date | Unset
-        if isinstance(_joined_date,  Unset):
-            joined_date = UNSET
-        else:
-            joined_date = datetime.date.fromisoformat(_joined_date)
-
-
-
-
         def _parse_notes(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -630,53 +605,6 @@ class MemberDetailDto:
             return cast(None | str | Unset, data)
 
         notes = _parse_notes(d.pop("notes", UNSET))
-
-
-        is_active = d.pop("isActive", UNSET)
-
-        def _parse_subscriptions(data: object) -> list[SubscriptionSummaryDto] | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, list):
-                    raise TypeError()
-                subscriptions_type_0 = []
-                _subscriptions_type_0 = data
-                for subscriptions_type_0_item_data in (_subscriptions_type_0):
-                    subscriptions_type_0_item = SubscriptionSummaryDto.from_dict(subscriptions_type_0_item_data)
-
-
-
-                    subscriptions_type_0.append(subscriptions_type_0_item)
-
-                return subscriptions_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(list[SubscriptionSummaryDto] | None | Unset, data)
-
-        subscriptions = _parse_subscriptions(d.pop("subscriptions", UNSET))
-
-
-        _created_at = d.pop("createdAt", UNSET)
-        created_at: datetime.datetime | Unset
-        if isinstance(_created_at,  Unset):
-            created_at = UNSET
-        else:
-            created_at = datetime.datetime.fromisoformat(_created_at)
-
-
-
-
-        _updated_at = d.pop("updatedAt", UNSET)
-        updated_at: datetime.datetime | Unset
-        if isinstance(_updated_at,  Unset):
-            updated_at = UNSET
-        else:
-            updated_at = datetime.datetime.fromisoformat(_updated_at)
-
-
 
 
         def _parse_identity_number(data: object) -> None | str | Unset:
@@ -1091,16 +1019,16 @@ class MemberDetailDto:
             member_code=member_code,
             full_name=full_name,
             phone=phone,
-            email=email,
-            date_of_birth=date_of_birth,
-            gender=gender,
-            avatar_url=avatar_url,
             joined_date=joined_date,
-            notes=notes,
             is_active=is_active,
             subscriptions=subscriptions,
             created_at=created_at,
             updated_at=updated_at,
+            email=email,
+            date_of_birth=date_of_birth,
+            gender=gender,
+            avatar_url=avatar_url,
+            notes=notes,
             identity_number=identity_number,
             identity_issued_date=identity_issued_date,
             identity_issued_place=identity_issued_place,

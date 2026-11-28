@@ -67,6 +67,10 @@ class OrderItemDto:
     sku_id: None | Unset | UUID = UNSET
     lots: list[OrderItemReturnLotDto] | None | Unset = UNSET
     price_includes_vat: bool | Unset = UNSET
+    promo_discount_amount: float | Unset = UNSET
+    total_before_order_discount: float | None | Unset = UNSET
+    tax_before_order_discount: float | None | Unset = UNSET
+    conversion_to_base: float | Unset = UNSET
 
 
 
@@ -258,6 +262,22 @@ class OrderItemDto:
 
         price_includes_vat = self.price_includes_vat
 
+        promo_discount_amount = self.promo_discount_amount
+
+        total_before_order_discount: float | None | Unset
+        if isinstance(self.total_before_order_discount, Unset):
+            total_before_order_discount = UNSET
+        else:
+            total_before_order_discount = self.total_before_order_discount
+
+        tax_before_order_discount: float | None | Unset
+        if isinstance(self.tax_before_order_discount, Unset):
+            tax_before_order_discount = UNSET
+        else:
+            tax_before_order_discount = self.tax_before_order_discount
+
+        conversion_to_base = self.conversion_to_base
+
 
         field_dict: dict[str, Any] = {}
 
@@ -335,6 +355,14 @@ class OrderItemDto:
             field_dict["lots"] = lots
         if price_includes_vat is not UNSET:
             field_dict["priceIncludesVat"] = price_includes_vat
+        if promo_discount_amount is not UNSET:
+            field_dict["promoDiscountAmount"] = promo_discount_amount
+        if total_before_order_discount is not UNSET:
+            field_dict["totalBeforeOrderDiscount"] = total_before_order_discount
+        if tax_before_order_discount is not UNSET:
+            field_dict["taxBeforeOrderDiscount"] = tax_before_order_discount
+        if conversion_to_base is not UNSET:
+            field_dict["conversionToBase"] = conversion_to_base
 
         return field_dict
 
@@ -670,6 +698,30 @@ class OrderItemDto:
 
         price_includes_vat = d.pop("priceIncludesVat", UNSET)
 
+        promo_discount_amount = d.pop("promoDiscountAmount", UNSET)
+
+        def _parse_total_before_order_discount(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        total_before_order_discount = _parse_total_before_order_discount(d.pop("totalBeforeOrderDiscount", UNSET))
+
+
+        def _parse_tax_before_order_discount(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        tax_before_order_discount = _parse_tax_before_order_discount(d.pop("taxBeforeOrderDiscount", UNSET))
+
+
+        conversion_to_base = d.pop("conversionToBase", UNSET)
+
         order_item_dto = cls(
             id=id,
             product_id=product_id,
@@ -707,6 +759,10 @@ class OrderItemDto:
             sku_id=sku_id,
             lots=lots,
             price_includes_vat=price_includes_vat,
+            promo_discount_amount=promo_discount_amount,
+            total_before_order_discount=total_before_order_discount,
+            tax_before_order_discount=tax_before_order_discount,
+            conversion_to_base=conversion_to_base,
         )
 
         return order_item_dto

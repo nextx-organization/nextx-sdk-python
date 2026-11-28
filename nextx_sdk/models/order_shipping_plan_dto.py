@@ -36,6 +36,9 @@ class OrderShippingPlanDto:
     estimated_fee: float | None | Unset = UNSET
     freeship_code: None | str | Unset = UNSET
     note: None | str | Unset = UNSET
+    sender_name: None | str | Unset = UNSET
+    sender_phone: None | str | Unset = UNSET
+    pickup_address_id: None | Unset | UUID = UNSET
 
 
 
@@ -106,6 +109,26 @@ class OrderShippingPlanDto:
         else:
             note = self.note
 
+        sender_name: None | str | Unset
+        if isinstance(self.sender_name, Unset):
+            sender_name = UNSET
+        else:
+            sender_name = self.sender_name
+
+        sender_phone: None | str | Unset
+        if isinstance(self.sender_phone, Unset):
+            sender_phone = UNSET
+        else:
+            sender_phone = self.sender_phone
+
+        pickup_address_id: None | str | Unset
+        if isinstance(self.pickup_address_id, Unset):
+            pickup_address_id = UNSET
+        elif isinstance(self.pickup_address_id, UUID):
+            pickup_address_id = str(self.pickup_address_id)
+        else:
+            pickup_address_id = self.pickup_address_id
+
 
         field_dict: dict[str, Any] = {}
 
@@ -133,6 +156,12 @@ class OrderShippingPlanDto:
             field_dict["freeshipCode"] = freeship_code
         if note is not UNSET:
             field_dict["note"] = note
+        if sender_name is not UNSET:
+            field_dict["senderName"] = sender_name
+        if sender_phone is not UNSET:
+            field_dict["senderPhone"] = sender_phone
+        if pickup_address_id is not UNSET:
+            field_dict["pickupAddressId"] = pickup_address_id
 
         return field_dict
 
@@ -253,6 +282,46 @@ class OrderShippingPlanDto:
         note = _parse_note(d.pop("note", UNSET))
 
 
+        def _parse_sender_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        sender_name = _parse_sender_name(d.pop("senderName", UNSET))
+
+
+        def _parse_sender_phone(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        sender_phone = _parse_sender_phone(d.pop("senderPhone", UNSET))
+
+
+        def _parse_pickup_address_id(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                pickup_address_id_type_0 = UUID(data)
+
+
+
+                return pickup_address_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        pickup_address_id = _parse_pickup_address_id(d.pop("pickupAddressId", UNSET))
+
+
         order_shipping_plan_dto = cls(
             carrier_code=carrier_code,
             carrier_config_id=carrier_config_id,
@@ -265,6 +334,9 @@ class OrderShippingPlanDto:
             estimated_fee=estimated_fee,
             freeship_code=freeship_code,
             note=note,
+            sender_name=sender_name,
+            sender_phone=sender_phone,
+            pickup_address_id=pickup_address_id,
         )
 
         return order_shipping_plan_dto

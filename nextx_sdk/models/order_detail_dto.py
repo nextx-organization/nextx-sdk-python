@@ -17,11 +17,13 @@ if TYPE_CHECKING:
   from ..models.delivery_address_dto import DeliveryAddressDto
   from ..models.order_assignee_dto import OrderAssigneeDto
   from ..models.order_detail_dto_custom_fields_type_0 import OrderDetailDtoCustomFieldsType0
+  from ..models.order_discount_breakdown_dto import OrderDiscountBreakdownDto
   from ..models.order_discount_dto import OrderDiscountDto
   from ..models.order_item_dto import OrderItemDto
   from ..models.order_return_summary_dto import OrderReturnSummaryDto
   from ..models.order_shipping_plan_dto import OrderShippingPlanDto
   from ..models.order_vat_dto import OrderVatDto
+  from ..models.order_voucher_dto import OrderVoucherDto
   from ..models.payment_row_dto import PaymentRowDto
   from ..models.pre_order_child_order_dto import PreOrderChildOrderDto
   from ..models.user_ref_dto import UserRefDto
@@ -106,6 +108,8 @@ class OrderDetailDto:
     delivered_at: datetime.datetime | None | Unset = UNSET
     idempotent_replay: bool | Unset = UNSET
     shipping_plan: OrderShippingPlanDto | Unset = UNSET
+    vouchers: list[OrderVoucherDto] | None | Unset = UNSET
+    discount_breakdown: OrderDiscountBreakdownDto | Unset = UNSET
     discount_amount: float | Unset = UNSET
     tax_amount: float | Unset = UNSET
 
@@ -117,11 +121,13 @@ class OrderDetailDto:
         from ..models.delivery_address_dto import DeliveryAddressDto # noqa: PLC0415
         from ..models.order_assignee_dto import OrderAssigneeDto # noqa: PLC0415
         from ..models.order_detail_dto_custom_fields_type_0 import OrderDetailDtoCustomFieldsType0 # noqa: PLC0415
+        from ..models.order_discount_breakdown_dto import OrderDiscountBreakdownDto # noqa: PLC0415
         from ..models.order_discount_dto import OrderDiscountDto # noqa: PLC0415
         from ..models.order_item_dto import OrderItemDto # noqa: PLC0415
         from ..models.order_return_summary_dto import OrderReturnSummaryDto # noqa: PLC0415
         from ..models.order_shipping_plan_dto import OrderShippingPlanDto # noqa: PLC0415
         from ..models.order_vat_dto import OrderVatDto # noqa: PLC0415
+        from ..models.order_voucher_dto import OrderVoucherDto # noqa: PLC0415
         from ..models.payment_row_dto import PaymentRowDto # noqa: PLC0415
         from ..models.pre_order_child_order_dto import PreOrderChildOrderDto # noqa: PLC0415
         from ..models.user_ref_dto import UserRefDto # noqa: PLC0415
@@ -541,6 +547,23 @@ class OrderDetailDto:
         if not isinstance(self.shipping_plan, Unset):
             shipping_plan = self.shipping_plan.to_dict()
 
+        vouchers: list[dict[str, Any]] | None | Unset
+        if isinstance(self.vouchers, Unset):
+            vouchers = UNSET
+        elif isinstance(self.vouchers, list):
+            vouchers = []
+            for vouchers_type_0_item_data in self.vouchers:
+                vouchers_type_0_item = vouchers_type_0_item_data.to_dict()
+                vouchers.append(vouchers_type_0_item)
+
+
+        else:
+            vouchers = self.vouchers
+
+        discount_breakdown: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.discount_breakdown, Unset):
+            discount_breakdown = self.discount_breakdown.to_dict()
+
         discount_amount = self.discount_amount
 
         tax_amount = self.tax_amount
@@ -686,6 +709,10 @@ class OrderDetailDto:
             field_dict["idempotentReplay"] = idempotent_replay
         if shipping_plan is not UNSET:
             field_dict["shippingPlan"] = shipping_plan
+        if vouchers is not UNSET:
+            field_dict["vouchers"] = vouchers
+        if discount_breakdown is not UNSET:
+            field_dict["discountBreakdown"] = discount_breakdown
         if discount_amount is not UNSET:
             field_dict["discountAmount"] = discount_amount
         if tax_amount is not UNSET:
@@ -700,11 +727,13 @@ class OrderDetailDto:
         from ..models.delivery_address_dto import DeliveryAddressDto # noqa: PLC0415
         from ..models.order_assignee_dto import OrderAssigneeDto # noqa: PLC0415
         from ..models.order_detail_dto_custom_fields_type_0 import OrderDetailDtoCustomFieldsType0 # noqa: PLC0415
+        from ..models.order_discount_breakdown_dto import OrderDiscountBreakdownDto # noqa: PLC0415
         from ..models.order_discount_dto import OrderDiscountDto # noqa: PLC0415
         from ..models.order_item_dto import OrderItemDto # noqa: PLC0415
         from ..models.order_return_summary_dto import OrderReturnSummaryDto # noqa: PLC0415
         from ..models.order_shipping_plan_dto import OrderShippingPlanDto # noqa: PLC0415
         from ..models.order_vat_dto import OrderVatDto # noqa: PLC0415
+        from ..models.order_voucher_dto import OrderVoucherDto # noqa: PLC0415
         from ..models.payment_row_dto import PaymentRowDto # noqa: PLC0415
         from ..models.pre_order_child_order_dto import PreOrderChildOrderDto # noqa: PLC0415
         from ..models.user_ref_dto import UserRefDto # noqa: PLC0415
@@ -1561,6 +1590,41 @@ class OrderDetailDto:
 
 
 
+        def _parse_vouchers(data: object) -> list[OrderVoucherDto] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                vouchers_type_0 = []
+                _vouchers_type_0 = data
+                for vouchers_type_0_item_data in (_vouchers_type_0):
+                    vouchers_type_0_item = OrderVoucherDto.from_dict(vouchers_type_0_item_data)
+
+
+
+                    vouchers_type_0.append(vouchers_type_0_item)
+
+                return vouchers_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[OrderVoucherDto] | None | Unset, data)
+
+        vouchers = _parse_vouchers(d.pop("vouchers", UNSET))
+
+
+        _discount_breakdown = d.pop("discountBreakdown", UNSET)
+        discount_breakdown: OrderDiscountBreakdownDto | Unset
+        if isinstance(_discount_breakdown,  Unset):
+            discount_breakdown = UNSET
+        else:
+            discount_breakdown = OrderDiscountBreakdownDto.from_dict(_discount_breakdown)
+
+
+
+
         discount_amount = d.pop("discountAmount", UNSET)
 
         tax_amount = d.pop("taxAmount", UNSET)
@@ -1634,6 +1698,8 @@ class OrderDetailDto:
             delivered_at=delivered_at,
             idempotent_replay=idempotent_replay,
             shipping_plan=shipping_plan,
+            vouchers=vouchers,
+            discount_breakdown=discount_breakdown,
             discount_amount=discount_amount,
             tax_amount=tax_amount,
         )

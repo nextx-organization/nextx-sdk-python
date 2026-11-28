@@ -14,6 +14,7 @@ from uuid import UUID
 import datetime
 
 if TYPE_CHECKING:
+  from ..models.open_api_converted_order_dto import OpenApiConvertedOrderDto
   from ..models.open_api_order_shipment_dto import OpenApiOrderShipmentDto
 
 
@@ -42,12 +43,20 @@ class OpenApiOrderStatusDto:
     created_at: datetime.datetime | Unset = UNSET
     updated_at: datetime.datetime | None | Unset = UNSET
     idempotent_replay: bool | Unset = UNSET
+    order_type: None | str | Unset = UNSET
+    deposit_amount: float | Unset = UNSET
+    expected_delivery_date: datetime.datetime | None | Unset = UNSET
+    converted_orders: list[OpenApiConvertedOrderDto] | None | Unset = UNSET
+    subtotal: float | Unset = UNSET
+    discount_amount: float | Unset = UNSET
+    shipping_fee: float | Unset = UNSET
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.open_api_converted_order_dto import OpenApiConvertedOrderDto # noqa: PLC0415
         from ..models.open_api_order_shipment_dto import OpenApiOrderShipmentDto # noqa: PLC0415
         order_id: str | Unset = UNSET
         if not isinstance(self.order_id, Unset):
@@ -115,6 +124,41 @@ class OpenApiOrderStatusDto:
 
         idempotent_replay = self.idempotent_replay
 
+        order_type: None | str | Unset
+        if isinstance(self.order_type, Unset):
+            order_type = UNSET
+        else:
+            order_type = self.order_type
+
+        deposit_amount = self.deposit_amount
+
+        expected_delivery_date: None | str | Unset
+        if isinstance(self.expected_delivery_date, Unset):
+            expected_delivery_date = UNSET
+        elif isinstance(self.expected_delivery_date, datetime.datetime):
+            expected_delivery_date = self.expected_delivery_date.isoformat()
+        else:
+            expected_delivery_date = self.expected_delivery_date
+
+        converted_orders: list[dict[str, Any]] | None | Unset
+        if isinstance(self.converted_orders, Unset):
+            converted_orders = UNSET
+        elif isinstance(self.converted_orders, list):
+            converted_orders = []
+            for converted_orders_type_0_item_data in self.converted_orders:
+                converted_orders_type_0_item = converted_orders_type_0_item_data.to_dict()
+                converted_orders.append(converted_orders_type_0_item)
+
+
+        else:
+            converted_orders = self.converted_orders
+
+        subtotal = self.subtotal
+
+        discount_amount = self.discount_amount
+
+        shipping_fee = self.shipping_fee
+
 
         field_dict: dict[str, Any] = {}
 
@@ -148,6 +192,20 @@ class OpenApiOrderStatusDto:
             field_dict["updatedAt"] = updated_at
         if idempotent_replay is not UNSET:
             field_dict["idempotentReplay"] = idempotent_replay
+        if order_type is not UNSET:
+            field_dict["orderType"] = order_type
+        if deposit_amount is not UNSET:
+            field_dict["depositAmount"] = deposit_amount
+        if expected_delivery_date is not UNSET:
+            field_dict["expectedDeliveryDate"] = expected_delivery_date
+        if converted_orders is not UNSET:
+            field_dict["convertedOrders"] = converted_orders
+        if subtotal is not UNSET:
+            field_dict["subtotal"] = subtotal
+        if discount_amount is not UNSET:
+            field_dict["discountAmount"] = discount_amount
+        if shipping_fee is not UNSET:
+            field_dict["shippingFee"] = shipping_fee
 
         return field_dict
 
@@ -155,6 +213,7 @@ class OpenApiOrderStatusDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.open_api_converted_order_dto import OpenApiConvertedOrderDto # noqa: PLC0415
         from ..models.open_api_order_shipment_dto import OpenApiOrderShipmentDto # noqa: PLC0415
         d = dict(src_dict)
         _order_id = d.pop("orderId", UNSET)
@@ -285,6 +344,69 @@ class OpenApiOrderStatusDto:
 
         idempotent_replay = d.pop("idempotentReplay", UNSET)
 
+        def _parse_order_type(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        order_type = _parse_order_type(d.pop("orderType", UNSET))
+
+
+        deposit_amount = d.pop("depositAmount", UNSET)
+
+        def _parse_expected_delivery_date(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                expected_delivery_date_type_0 = datetime.datetime.fromisoformat(data)
+
+
+
+                return expected_delivery_date_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        expected_delivery_date = _parse_expected_delivery_date(d.pop("expectedDeliveryDate", UNSET))
+
+
+        def _parse_converted_orders(data: object) -> list[OpenApiConvertedOrderDto] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                converted_orders_type_0 = []
+                _converted_orders_type_0 = data
+                for converted_orders_type_0_item_data in (_converted_orders_type_0):
+                    converted_orders_type_0_item = OpenApiConvertedOrderDto.from_dict(converted_orders_type_0_item_data)
+
+
+
+                    converted_orders_type_0.append(converted_orders_type_0_item)
+
+                return converted_orders_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[OpenApiConvertedOrderDto] | None | Unset, data)
+
+        converted_orders = _parse_converted_orders(d.pop("convertedOrders", UNSET))
+
+
+        subtotal = d.pop("subtotal", UNSET)
+
+        discount_amount = d.pop("discountAmount", UNSET)
+
+        shipping_fee = d.pop("shippingFee", UNSET)
+
         open_api_order_status_dto = cls(
             order_id=order_id,
             order_code=order_code,
@@ -300,6 +422,13 @@ class OpenApiOrderStatusDto:
             created_at=created_at,
             updated_at=updated_at,
             idempotent_replay=idempotent_replay,
+            order_type=order_type,
+            deposit_amount=deposit_amount,
+            expected_delivery_date=expected_delivery_date,
+            converted_orders=converted_orders,
+            subtotal=subtotal,
+            discount_amount=discount_amount,
+            shipping_fee=shipping_fee,
         )
 
         return open_api_order_status_dto

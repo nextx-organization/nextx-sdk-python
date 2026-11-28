@@ -44,6 +44,7 @@ class LotExpiryReportDto:
     variant_id: None | Unset | UUID = UNSET
     variant_name: None | str | Unset = UNSET
     branch_id: None | Unset | UUID = UNSET
+    image_url: None | str | Unset = UNSET
 
 
 
@@ -156,6 +157,12 @@ class LotExpiryReportDto:
         else:
             branch_id = self.branch_id
 
+        image_url: None | str | Unset
+        if isinstance(self.image_url, Unset):
+            image_url = UNSET
+        else:
+            image_url = self.image_url
+
 
         field_dict: dict[str, Any] = {}
 
@@ -197,6 +204,8 @@ class LotExpiryReportDto:
             field_dict["variantName"] = variant_name
         if branch_id is not UNSET:
             field_dict["branchId"] = branch_id
+        if image_url is not UNSET:
+            field_dict["imageUrl"] = image_url
 
         return field_dict
 
@@ -409,6 +418,16 @@ class LotExpiryReportDto:
         branch_id = _parse_branch_id(d.pop("branchId", UNSET))
 
 
+        def _parse_image_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        image_url = _parse_image_url(d.pop("imageUrl", UNSET))
+
+
         lot_expiry_report_dto = cls(
             lot_id=lot_id,
             product_name=product_name,
@@ -428,6 +447,7 @@ class LotExpiryReportDto:
             variant_id=variant_id,
             variant_name=variant_name,
             branch_id=branch_id,
+            image_url=image_url,
         )
 
         return lot_expiry_report_dto

@@ -30,6 +30,7 @@ class OpenApiOrderItemRequest:
     quantity: float | Unset = UNSET
     unit_price: float | None | Unset = UNSET
     note: None | str | Unset = UNSET
+    unit_code: None | str | Unset = UNSET
 
 
 
@@ -64,6 +65,12 @@ class OpenApiOrderItemRequest:
         else:
             note = self.note
 
+        unit_code: None | str | Unset
+        if isinstance(self.unit_code, Unset):
+            unit_code = UNSET
+        else:
+            unit_code = self.unit_code
+
 
         field_dict: dict[str, Any] = {}
 
@@ -79,6 +86,8 @@ class OpenApiOrderItemRequest:
             field_dict["unitPrice"] = unit_price
         if note is not UNSET:
             field_dict["note"] = note
+        if unit_code is not UNSET:
+            field_dict["unitCode"] = unit_code
 
         return field_dict
 
@@ -139,12 +148,23 @@ class OpenApiOrderItemRequest:
         note = _parse_note(d.pop("note", UNSET))
 
 
+        def _parse_unit_code(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        unit_code = _parse_unit_code(d.pop("unitCode", UNSET))
+
+
         open_api_order_item_request = cls(
             product_id=product_id,
             sku=sku,
             quantity=quantity,
             unit_price=unit_price,
             note=note,
+            unit_code=unit_code,
         )
 
         return open_api_order_item_request

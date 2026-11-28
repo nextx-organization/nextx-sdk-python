@@ -41,6 +41,11 @@ class CampaignSummaryDto:
     start_date: datetime.date | None | Unset = UNSET
     end_date: datetime.date | None | Unset = UNSET
     created_at: datetime.datetime | Unset = UNSET
+    queue_id: None | Unset | UUID = UNSET
+    queue_name: None | str | Unset = UNSET
+    done_contacts: int | Unset = UNSET
+    active_run_id: None | Unset | UUID = UNSET
+    needs_update: bool | Unset = UNSET
 
 
 
@@ -113,6 +118,32 @@ class CampaignSummaryDto:
         if not isinstance(self.created_at, Unset):
             created_at = self.created_at.isoformat()
 
+        queue_id: None | str | Unset
+        if isinstance(self.queue_id, Unset):
+            queue_id = UNSET
+        elif isinstance(self.queue_id, UUID):
+            queue_id = str(self.queue_id)
+        else:
+            queue_id = self.queue_id
+
+        queue_name: None | str | Unset
+        if isinstance(self.queue_name, Unset):
+            queue_name = UNSET
+        else:
+            queue_name = self.queue_name
+
+        done_contacts = self.done_contacts
+
+        active_run_id: None | str | Unset
+        if isinstance(self.active_run_id, Unset):
+            active_run_id = UNSET
+        elif isinstance(self.active_run_id, UUID):
+            active_run_id = str(self.active_run_id)
+        else:
+            active_run_id = self.active_run_id
+
+        needs_update = self.needs_update
+
 
         field_dict: dict[str, Any] = {}
 
@@ -148,6 +179,16 @@ class CampaignSummaryDto:
             field_dict["endDate"] = end_date
         if created_at is not UNSET:
             field_dict["createdAt"] = created_at
+        if queue_id is not UNSET:
+            field_dict["queueId"] = queue_id
+        if queue_name is not UNSET:
+            field_dict["queueName"] = queue_name
+        if done_contacts is not UNSET:
+            field_dict["doneContacts"] = done_contacts
+        if active_run_id is not UNSET:
+            field_dict["activeRunId"] = active_run_id
+        if needs_update is not UNSET:
+            field_dict["needsUpdate"] = needs_update
 
         return field_dict
 
@@ -278,6 +319,60 @@ class CampaignSummaryDto:
 
 
 
+        def _parse_queue_id(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                queue_id_type_0 = UUID(data)
+
+
+
+                return queue_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        queue_id = _parse_queue_id(d.pop("queueId", UNSET))
+
+
+        def _parse_queue_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        queue_name = _parse_queue_name(d.pop("queueName", UNSET))
+
+
+        done_contacts = d.pop("doneContacts", UNSET)
+
+        def _parse_active_run_id(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                active_run_id_type_0 = UUID(data)
+
+
+
+                return active_run_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        active_run_id = _parse_active_run_id(d.pop("activeRunId", UNSET))
+
+
+        needs_update = d.pop("needsUpdate", UNSET)
+
         campaign_summary_dto = cls(
             id=id,
             name=name,
@@ -294,6 +389,11 @@ class CampaignSummaryDto:
             start_date=start_date,
             end_date=end_date,
             created_at=created_at,
+            queue_id=queue_id,
+            queue_name=queue_name,
+            done_contacts=done_contacts,
+            active_run_id=active_run_id,
+            needs_update=needs_update,
         )
 
         return campaign_summary_dto

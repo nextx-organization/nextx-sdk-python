@@ -38,6 +38,10 @@ class ContactFirstTouchDto:
     landing_url: None | str | Unset = UNSET
     referral_raw: None | str | Unset = UNSET
     referral_match: None | str | Unset = UNSET
+    ad_platform: None | str | Unset = UNSET
+    ad_campaign_id: None | str | Unset = UNSET
+    adset_id: None | str | Unset = UNSET
+    ad_id: None | str | Unset = UNSET
 
 
 
@@ -118,6 +122,30 @@ class ContactFirstTouchDto:
         else:
             referral_match = self.referral_match
 
+        ad_platform: None | str | Unset
+        if isinstance(self.ad_platform, Unset):
+            ad_platform = UNSET
+        else:
+            ad_platform = self.ad_platform
+
+        ad_campaign_id: None | str | Unset
+        if isinstance(self.ad_campaign_id, Unset):
+            ad_campaign_id = UNSET
+        else:
+            ad_campaign_id = self.ad_campaign_id
+
+        adset_id: None | str | Unset
+        if isinstance(self.adset_id, Unset):
+            adset_id = UNSET
+        else:
+            adset_id = self.adset_id
+
+        ad_id: None | str | Unset
+        if isinstance(self.ad_id, Unset):
+            ad_id = UNSET
+        else:
+            ad_id = self.ad_id
+
 
         field_dict: dict[str, Any] = {}
 
@@ -147,6 +175,14 @@ class ContactFirstTouchDto:
             field_dict["referralRaw"] = referral_raw
         if referral_match is not UNSET:
             field_dict["referralMatch"] = referral_match
+        if ad_platform is not UNSET:
+            field_dict["adPlatform"] = ad_platform
+        if ad_campaign_id is not UNSET:
+            field_dict["adCampaignId"] = ad_campaign_id
+        if adset_id is not UNSET:
+            field_dict["adsetId"] = adset_id
+        if ad_id is not UNSET:
+            field_dict["adId"] = ad_id
 
         return field_dict
 
@@ -295,6 +331,46 @@ class ContactFirstTouchDto:
         referral_match = _parse_referral_match(d.pop("referralMatch", UNSET))
 
 
+        def _parse_ad_platform(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        ad_platform = _parse_ad_platform(d.pop("adPlatform", UNSET))
+
+
+        def _parse_ad_campaign_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        ad_campaign_id = _parse_ad_campaign_id(d.pop("adCampaignId", UNSET))
+
+
+        def _parse_adset_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        adset_id = _parse_adset_id(d.pop("adsetId", UNSET))
+
+
+        def _parse_ad_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        ad_id = _parse_ad_id(d.pop("adId", UNSET))
+
+
         contact_first_touch_dto = cls(
             intake_event_id=intake_event_id,
             received_at=received_at,
@@ -308,6 +384,10 @@ class ContactFirstTouchDto:
             landing_url=landing_url,
             referral_raw=referral_raw,
             referral_match=referral_match,
+            ad_platform=ad_platform,
+            ad_campaign_id=ad_campaign_id,
+            adset_id=adset_id,
+            ad_id=ad_id,
         )
 
         return contact_first_touch_dto

@@ -28,6 +28,7 @@ class OrderVatDto:
     included: bool | Unset = UNSET
     mode: None | str | Unset = UNSET
     amount: float | Unset = UNSET
+    discount_after_vat: bool | Unset = UNSET
 
 
 
@@ -50,6 +51,8 @@ class OrderVatDto:
 
         amount = self.amount
 
+        discount_after_vat = self.discount_after_vat
+
 
         field_dict: dict[str, Any] = {}
 
@@ -63,6 +66,8 @@ class OrderVatDto:
             field_dict["mode"] = mode
         if amount is not UNSET:
             field_dict["amount"] = amount
+        if discount_after_vat is not UNSET:
+            field_dict["discountAfterVat"] = discount_after_vat
 
         return field_dict
 
@@ -95,11 +100,14 @@ class OrderVatDto:
 
         amount = d.pop("amount", UNSET)
 
+        discount_after_vat = d.pop("discountAfterVat", UNSET)
+
         order_vat_dto = cls(
             percent=percent,
             included=included,
             mode=mode,
             amount=amount,
+            discount_after_vat=discount_after_vat,
         )
 
         return order_vat_dto

@@ -32,6 +32,8 @@ def _get_kwargs(
     order_ids: list[UUID] | Unset = UNSET,
     outlet_id: UUID | Unset = UNSET,
     delivery_employee_id: UUID | Unset = UNSET,
+    has_vat: bool | Unset = UNSET,
+    vat_export_status: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -102,6 +104,10 @@ def _get_kwargs(
         json_delivery_employee_id = str(delivery_employee_id)
     params["deliveryEmployeeId"] = json_delivery_employee_id
 
+    params["hasVat"] = has_vat
+
+    params["vatExportStatus"] = vat_export_status
+
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -157,6 +163,8 @@ def sync_detailed(
     order_ids: list[UUID] | Unset = UNSET,
     outlet_id: UUID | Unset = UNSET,
     delivery_employee_id: UUID | Unset = UNSET,
+    has_vat: bool | Unset = UNSET,
+    vat_export_status: str | Unset = UNSET,
 
 ) -> Response[ExportOrdersResult]:
     """ Xuất danh sách đơn hàng ra Excel
@@ -179,6 +187,8 @@ def sync_detailed(
         order_ids (list[UUID] | Unset):
         outlet_id (UUID | Unset):
         delivery_employee_id (UUID | Unset):
+        has_vat (bool | Unset):
+        vat_export_status (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -204,6 +214,8 @@ columns=columns,
 order_ids=order_ids,
 outlet_id=outlet_id,
 delivery_employee_id=delivery_employee_id,
+has_vat=has_vat,
+vat_export_status=vat_export_status,
 
     )
 
@@ -230,6 +242,8 @@ def sync(
     order_ids: list[UUID] | Unset = UNSET,
     outlet_id: UUID | Unset = UNSET,
     delivery_employee_id: UUID | Unset = UNSET,
+    has_vat: bool | Unset = UNSET,
+    vat_export_status: str | Unset = UNSET,
 
 ) -> ExportOrdersResult | None:
     """ Xuất danh sách đơn hàng ra Excel
@@ -252,6 +266,8 @@ def sync(
         order_ids (list[UUID] | Unset):
         outlet_id (UUID | Unset):
         delivery_employee_id (UUID | Unset):
+        has_vat (bool | Unset):
+        vat_export_status (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -278,6 +294,8 @@ columns=columns,
 order_ids=order_ids,
 outlet_id=outlet_id,
 delivery_employee_id=delivery_employee_id,
+has_vat=has_vat,
+vat_export_status=vat_export_status,
 
     ).parsed
 
@@ -298,6 +316,8 @@ async def asyncio_detailed(
     order_ids: list[UUID] | Unset = UNSET,
     outlet_id: UUID | Unset = UNSET,
     delivery_employee_id: UUID | Unset = UNSET,
+    has_vat: bool | Unset = UNSET,
+    vat_export_status: str | Unset = UNSET,
 
 ) -> Response[ExportOrdersResult]:
     """ Xuất danh sách đơn hàng ra Excel
@@ -320,6 +340,8 @@ async def asyncio_detailed(
         order_ids (list[UUID] | Unset):
         outlet_id (UUID | Unset):
         delivery_employee_id (UUID | Unset):
+        has_vat (bool | Unset):
+        vat_export_status (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -345,6 +367,8 @@ columns=columns,
 order_ids=order_ids,
 outlet_id=outlet_id,
 delivery_employee_id=delivery_employee_id,
+has_vat=has_vat,
+vat_export_status=vat_export_status,
 
     )
 
@@ -371,6 +395,8 @@ async def asyncio(
     order_ids: list[UUID] | Unset = UNSET,
     outlet_id: UUID | Unset = UNSET,
     delivery_employee_id: UUID | Unset = UNSET,
+    has_vat: bool | Unset = UNSET,
+    vat_export_status: str | Unset = UNSET,
 
 ) -> ExportOrdersResult | None:
     """ Xuất danh sách đơn hàng ra Excel
@@ -393,6 +419,8 @@ async def asyncio(
         order_ids (list[UUID] | Unset):
         outlet_id (UUID | Unset):
         delivery_employee_id (UUID | Unset):
+        has_vat (bool | Unset):
+        vat_export_status (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -419,5 +447,7 @@ columns=columns,
 order_ids=order_ids,
 outlet_id=outlet_id,
 delivery_employee_id=delivery_employee_id,
+has_vat=has_vat,
+vat_export_status=vat_export_status,
 
     )).parsed

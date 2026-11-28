@@ -96,6 +96,13 @@ class ContactDetailDto:
     referral_code_kind: None | str | Unset = UNSET
     referral_code: None | str | Unset = UNSET
     first_touch: ContactFirstTouchDto | Unset = UNSET
+    campaign_id: None | Unset | UUID = UNSET
+    campaign_name: None | str | Unset = UNSET
+    campaign_touchpoint_id: None | Unset | UUID = UNSET
+    campaign_touchpoint_name: None | str | Unset = UNSET
+    campaign_touched_at: datetime.datetime | None | Unset = UNSET
+    province_source: None | str | Unset = UNSET
+    region: None | str | Unset = UNSET
 
 
 
@@ -500,6 +507,54 @@ class ContactDetailDto:
         if not isinstance(self.first_touch, Unset):
             first_touch = self.first_touch.to_dict()
 
+        campaign_id: None | str | Unset
+        if isinstance(self.campaign_id, Unset):
+            campaign_id = UNSET
+        elif isinstance(self.campaign_id, UUID):
+            campaign_id = str(self.campaign_id)
+        else:
+            campaign_id = self.campaign_id
+
+        campaign_name: None | str | Unset
+        if isinstance(self.campaign_name, Unset):
+            campaign_name = UNSET
+        else:
+            campaign_name = self.campaign_name
+
+        campaign_touchpoint_id: None | str | Unset
+        if isinstance(self.campaign_touchpoint_id, Unset):
+            campaign_touchpoint_id = UNSET
+        elif isinstance(self.campaign_touchpoint_id, UUID):
+            campaign_touchpoint_id = str(self.campaign_touchpoint_id)
+        else:
+            campaign_touchpoint_id = self.campaign_touchpoint_id
+
+        campaign_touchpoint_name: None | str | Unset
+        if isinstance(self.campaign_touchpoint_name, Unset):
+            campaign_touchpoint_name = UNSET
+        else:
+            campaign_touchpoint_name = self.campaign_touchpoint_name
+
+        campaign_touched_at: None | str | Unset
+        if isinstance(self.campaign_touched_at, Unset):
+            campaign_touched_at = UNSET
+        elif isinstance(self.campaign_touched_at, datetime.datetime):
+            campaign_touched_at = self.campaign_touched_at.isoformat()
+        else:
+            campaign_touched_at = self.campaign_touched_at
+
+        province_source: None | str | Unset
+        if isinstance(self.province_source, Unset):
+            province_source = UNSET
+        else:
+            province_source = self.province_source
+
+        region: None | str | Unset
+        if isinstance(self.region, Unset):
+            region = UNSET
+        else:
+            region = self.region
+
 
         field_dict: dict[str, Any] = {}
 
@@ -633,6 +688,20 @@ class ContactDetailDto:
             field_dict["referralCode"] = referral_code
         if first_touch is not UNSET:
             field_dict["firstTouch"] = first_touch
+        if campaign_id is not UNSET:
+            field_dict["campaignId"] = campaign_id
+        if campaign_name is not UNSET:
+            field_dict["campaignName"] = campaign_name
+        if campaign_touchpoint_id is not UNSET:
+            field_dict["campaignTouchpointId"] = campaign_touchpoint_id
+        if campaign_touchpoint_name is not UNSET:
+            field_dict["campaignTouchpointName"] = campaign_touchpoint_name
+        if campaign_touched_at is not UNSET:
+            field_dict["campaignTouchedAt"] = campaign_touched_at
+        if province_source is not UNSET:
+            field_dict["provinceSource"] = province_source
+        if region is not UNSET:
+            field_dict["region"] = region
 
         return field_dict
 
@@ -1395,6 +1464,106 @@ class ContactDetailDto:
 
 
 
+        def _parse_campaign_id(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                campaign_id_type_0 = UUID(data)
+
+
+
+                return campaign_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        campaign_id = _parse_campaign_id(d.pop("campaignId", UNSET))
+
+
+        def _parse_campaign_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        campaign_name = _parse_campaign_name(d.pop("campaignName", UNSET))
+
+
+        def _parse_campaign_touchpoint_id(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                campaign_touchpoint_id_type_0 = UUID(data)
+
+
+
+                return campaign_touchpoint_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        campaign_touchpoint_id = _parse_campaign_touchpoint_id(d.pop("campaignTouchpointId", UNSET))
+
+
+        def _parse_campaign_touchpoint_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        campaign_touchpoint_name = _parse_campaign_touchpoint_name(d.pop("campaignTouchpointName", UNSET))
+
+
+        def _parse_campaign_touched_at(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                campaign_touched_at_type_0 = datetime.datetime.fromisoformat(data)
+
+
+
+                return campaign_touched_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        campaign_touched_at = _parse_campaign_touched_at(d.pop("campaignTouchedAt", UNSET))
+
+
+        def _parse_province_source(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        province_source = _parse_province_source(d.pop("provinceSource", UNSET))
+
+
+        def _parse_region(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        region = _parse_region(d.pop("region", UNSET))
+
+
         contact_detail_dto = cls(
             id=id,
             code=code,
@@ -1460,6 +1629,13 @@ class ContactDetailDto:
             referral_code_kind=referral_code_kind,
             referral_code=referral_code,
             first_touch=first_touch,
+            campaign_id=campaign_id,
+            campaign_name=campaign_name,
+            campaign_touchpoint_id=campaign_touchpoint_id,
+            campaign_touchpoint_name=campaign_touchpoint_name,
+            campaign_touched_at=campaign_touched_at,
+            province_source=province_source,
+            region=region,
         )
 
         return contact_detail_dto

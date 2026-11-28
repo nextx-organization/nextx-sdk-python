@@ -75,6 +75,7 @@ class ProductListDto:
     package_kind: None | str | Unset = UNSET
     duration_months: int | None | Unset = UNSET
     package_services_json: None | str | Unset = UNSET
+    purchase_price: float | None | Unset = UNSET
 
 
 
@@ -318,6 +319,12 @@ class ProductListDto:
         else:
             package_services_json = self.package_services_json
 
+        purchase_price: float | None | Unset
+        if isinstance(self.purchase_price, Unset):
+            purchase_price = UNSET
+        else:
+            purchase_price = self.purchase_price
+
 
         field_dict: dict[str, Any] = {}
 
@@ -411,6 +418,8 @@ class ProductListDto:
             field_dict["durationMonths"] = duration_months
         if package_services_json is not UNSET:
             field_dict["packageServicesJson"] = package_services_json
+        if purchase_price is not UNSET:
+            field_dict["purchasePrice"] = purchase_price
 
         return field_dict
 
@@ -836,6 +845,16 @@ class ProductListDto:
         package_services_json = _parse_package_services_json(d.pop("packageServicesJson", UNSET))
 
 
+        def _parse_purchase_price(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        purchase_price = _parse_purchase_price(d.pop("purchasePrice", UNSET))
+
+
         product_list_dto = cls(
             id=id,
             code=code,
@@ -881,6 +900,7 @@ class ProductListDto:
             package_kind=package_kind,
             duration_months=duration_months,
             package_services_json=package_services_json,
+            purchase_price=purchase_price,
         )
 
         return product_list_dto

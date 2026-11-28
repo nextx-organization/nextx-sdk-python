@@ -14,6 +14,7 @@ from uuid import UUID
 import datetime
 
 if TYPE_CHECKING:
+  from ..models.create_open_api_order_request_custom_fields_type_0 import CreateOpenApiOrderRequestCustomFieldsType0
   from ..models.open_api_order_customer_request import OpenApiOrderCustomerRequest
   from ..models.open_api_order_item_request import OpenApiOrderItemRequest
 
@@ -45,12 +46,20 @@ class CreateOpenApiOrderRequest:
     delivery_district: None | str | Unset = UNSET
     delivery_ward: None | str | Unset = UNSET
     order_date: datetime.datetime | None | Unset = UNSET
+    customer_source: None | str | Unset = UNSET
+    custom_fields: CreateOpenApiOrderRequestCustomFieldsType0 | None | Unset = UNSET
+    discount_amount: float | None | Unset = UNSET
+    shipping_discount: float | None | Unset = UNSET
+    delivery_province_code: None | str | Unset = UNSET
+    delivery_district_code: None | str | Unset = UNSET
+    delivery_ward_code: None | str | Unset = UNSET
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.create_open_api_order_request_custom_fields_type_0 import CreateOpenApiOrderRequestCustomFieldsType0 # noqa: PLC0415
         from ..models.open_api_order_customer_request import OpenApiOrderCustomerRequest # noqa: PLC0415
         from ..models.open_api_order_item_request import OpenApiOrderItemRequest # noqa: PLC0415
         external_order_id: None | str | Unset
@@ -158,6 +167,50 @@ class CreateOpenApiOrderRequest:
         else:
             order_date = self.order_date
 
+        customer_source: None | str | Unset
+        if isinstance(self.customer_source, Unset):
+            customer_source = UNSET
+        else:
+            customer_source = self.customer_source
+
+        custom_fields: dict[str, Any] | None | Unset
+        if isinstance(self.custom_fields, Unset):
+            custom_fields = UNSET
+        elif isinstance(self.custom_fields, CreateOpenApiOrderRequestCustomFieldsType0):
+            custom_fields = self.custom_fields.to_dict()
+        else:
+            custom_fields = self.custom_fields
+
+        discount_amount: float | None | Unset
+        if isinstance(self.discount_amount, Unset):
+            discount_amount = UNSET
+        else:
+            discount_amount = self.discount_amount
+
+        shipping_discount: float | None | Unset
+        if isinstance(self.shipping_discount, Unset):
+            shipping_discount = UNSET
+        else:
+            shipping_discount = self.shipping_discount
+
+        delivery_province_code: None | str | Unset
+        if isinstance(self.delivery_province_code, Unset):
+            delivery_province_code = UNSET
+        else:
+            delivery_province_code = self.delivery_province_code
+
+        delivery_district_code: None | str | Unset
+        if isinstance(self.delivery_district_code, Unset):
+            delivery_district_code = UNSET
+        else:
+            delivery_district_code = self.delivery_district_code
+
+        delivery_ward_code: None | str | Unset
+        if isinstance(self.delivery_ward_code, Unset):
+            delivery_ward_code = UNSET
+        else:
+            delivery_ward_code = self.delivery_ward_code
+
 
         field_dict: dict[str, Any] = {}
 
@@ -195,6 +248,20 @@ class CreateOpenApiOrderRequest:
             field_dict["deliveryWard"] = delivery_ward
         if order_date is not UNSET:
             field_dict["orderDate"] = order_date
+        if customer_source is not UNSET:
+            field_dict["customerSource"] = customer_source
+        if custom_fields is not UNSET:
+            field_dict["customFields"] = custom_fields
+        if discount_amount is not UNSET:
+            field_dict["discountAmount"] = discount_amount
+        if shipping_discount is not UNSET:
+            field_dict["shippingDiscount"] = shipping_discount
+        if delivery_province_code is not UNSET:
+            field_dict["deliveryProvinceCode"] = delivery_province_code
+        if delivery_district_code is not UNSET:
+            field_dict["deliveryDistrictCode"] = delivery_district_code
+        if delivery_ward_code is not UNSET:
+            field_dict["deliveryWardCode"] = delivery_ward_code
 
         return field_dict
 
@@ -202,6 +269,7 @@ class CreateOpenApiOrderRequest:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.create_open_api_order_request_custom_fields_type_0 import CreateOpenApiOrderRequestCustomFieldsType0 # noqa: PLC0415
         from ..models.open_api_order_customer_request import OpenApiOrderCustomerRequest # noqa: PLC0415
         from ..models.open_api_order_item_request import OpenApiOrderItemRequest # noqa: PLC0415
         d = dict(src_dict)
@@ -400,6 +468,86 @@ class CreateOpenApiOrderRequest:
         order_date = _parse_order_date(d.pop("orderDate", UNSET))
 
 
+        def _parse_customer_source(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        customer_source = _parse_customer_source(d.pop("customerSource", UNSET))
+
+
+        def _parse_custom_fields(data: object) -> CreateOpenApiOrderRequestCustomFieldsType0 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                custom_fields_type_0 = CreateOpenApiOrderRequestCustomFieldsType0.from_dict(data)
+
+
+
+                return custom_fields_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(CreateOpenApiOrderRequestCustomFieldsType0 | None | Unset, data)
+
+        custom_fields = _parse_custom_fields(d.pop("customFields", UNSET))
+
+
+        def _parse_discount_amount(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        discount_amount = _parse_discount_amount(d.pop("discountAmount", UNSET))
+
+
+        def _parse_shipping_discount(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        shipping_discount = _parse_shipping_discount(d.pop("shippingDiscount", UNSET))
+
+
+        def _parse_delivery_province_code(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        delivery_province_code = _parse_delivery_province_code(d.pop("deliveryProvinceCode", UNSET))
+
+
+        def _parse_delivery_district_code(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        delivery_district_code = _parse_delivery_district_code(d.pop("deliveryDistrictCode", UNSET))
+
+
+        def _parse_delivery_ward_code(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        delivery_ward_code = _parse_delivery_ward_code(d.pop("deliveryWardCode", UNSET))
+
+
         create_open_api_order_request = cls(
             external_order_id=external_order_id,
             branch_id=branch_id,
@@ -417,6 +565,13 @@ class CreateOpenApiOrderRequest:
             delivery_district=delivery_district,
             delivery_ward=delivery_ward,
             order_date=order_date,
+            customer_source=customer_source,
+            custom_fields=custom_fields,
+            discount_amount=discount_amount,
+            shipping_discount=shipping_discount,
+            delivery_province_code=delivery_province_code,
+            delivery_district_code=delivery_district_code,
+            delivery_ward_code=delivery_ward_code,
         )
 
         return create_open_api_order_request
