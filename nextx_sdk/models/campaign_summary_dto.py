@@ -46,6 +46,7 @@ class CampaignSummaryDto:
     done_contacts: int | Unset = UNSET
     active_run_id: None | Unset | UUID = UNSET
     needs_update: bool | Unset = UNSET
+    connect_mode: None | str | Unset = UNSET
 
 
 
@@ -144,6 +145,12 @@ class CampaignSummaryDto:
 
         needs_update = self.needs_update
 
+        connect_mode: None | str | Unset
+        if isinstance(self.connect_mode, Unset):
+            connect_mode = UNSET
+        else:
+            connect_mode = self.connect_mode
+
 
         field_dict: dict[str, Any] = {}
 
@@ -189,6 +196,8 @@ class CampaignSummaryDto:
             field_dict["activeRunId"] = active_run_id
         if needs_update is not UNSET:
             field_dict["needsUpdate"] = needs_update
+        if connect_mode is not UNSET:
+            field_dict["connectMode"] = connect_mode
 
         return field_dict
 
@@ -373,6 +382,16 @@ class CampaignSummaryDto:
 
         needs_update = d.pop("needsUpdate", UNSET)
 
+        def _parse_connect_mode(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        connect_mode = _parse_connect_mode(d.pop("connectMode", UNSET))
+
+
         campaign_summary_dto = cls(
             id=id,
             name=name,
@@ -394,6 +413,7 @@ class CampaignSummaryDto:
             done_contacts=done_contacts,
             active_run_id=active_run_id,
             needs_update=needs_update,
+            connect_mode=connect_mode,
         )
 
         return campaign_summary_dto
