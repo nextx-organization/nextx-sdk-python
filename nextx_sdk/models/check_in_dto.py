@@ -13,6 +13,8 @@ from typing import cast
 from uuid import UUID
 import datetime
 
+if TYPE_CHECKING:
+  from ..models.check_in_active_rental_dto import CheckInActiveRentalDto
 
 
 
@@ -26,20 +28,22 @@ T = TypeVar("T", bound="CheckInDto")
 class CheckInDto:
     
 
-    id: UUID | Unset = UNSET
+    id: UUID
+    gym_profile_id: UUID
+    member_code: None | str
+    member_name: None | str
+    checkin_type: None | str
+    checkin_time: datetime.datetime
+    is_valid: bool
+    is_manual_override: bool
+    created_at: datetime.datetime
+    has_photo: bool
+    count_for_commission: bool
     branch_id: None | Unset | UUID = UNSET
-    gym_profile_id: UUID | Unset = UNSET
-    member_code: None | str | Unset = UNSET
-    member_name: None | str | Unset = UNSET
-    checkin_type: None | str | Unset = UNSET
     credential_type: None | str | Unset = UNSET
-    checkin_time: datetime.datetime | Unset = UNSET
     checkout_time: datetime.datetime | None | Unset = UNSET
-    is_valid: bool | Unset = UNSET
     invalid_reason: None | str | Unset = UNSET
-    is_manual_override: bool | Unset = UNSET
     device_name: None | str | Unset = UNSET
-    created_at: datetime.datetime | Unset = UNSET
     zone_id: None | Unset | UUID = UNSET
     access_decision: None | str | Unset = UNSET
     deny_reason: None | str | Unset = UNSET
@@ -68,7 +72,6 @@ class CheckInDto:
     package_type: None | str | Unset = UNSET
     group_member_allocation: int | None | Unset = UNSET
     group_member_remaining: int | None | Unset = UNSET
-    has_photo: bool | Unset = UNSET
     photo_url: None | str | Unset = UNSET
     registered_face_url: None | str | Unset = UNSET
     phone: None | str | Unset = UNSET
@@ -82,15 +85,42 @@ class CheckInDto:
     gym_hours: None | str | Unset = UNSET
     sale_staff_name: None | str | Unset = UNSET
     days_remaining: int | None | Unset = UNSET
+    subscription_start_date: datetime.date | None | Unset = UNSET
+    commission_removed_reason: None | str | Unset = UNSET
+    commission_changed_at: datetime.datetime | None | Unset = UNSET
+    commission_changed_by_name: None | str | Unset = UNSET
+    active_rentals: list[CheckInActiveRentalDto] | None | Unset = UNSET
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
-        id: str | Unset = UNSET
-        if not isinstance(self.id, Unset):
-            id = str(self.id)
+        from ..models.check_in_active_rental_dto import CheckInActiveRentalDto # noqa: PLC0415
+        id = str(self.id)
+
+        gym_profile_id = str(self.gym_profile_id)
+
+        member_code: None | str
+        member_code = self.member_code
+
+        member_name: None | str
+        member_name = self.member_name
+
+        checkin_type: None | str
+        checkin_type = self.checkin_type
+
+        checkin_time = self.checkin_time.isoformat()
+
+        is_valid = self.is_valid
+
+        is_manual_override = self.is_manual_override
+
+        created_at = self.created_at.isoformat()
+
+        has_photo = self.has_photo
+
+        count_for_commission = self.count_for_commission
 
         branch_id: None | str | Unset
         if isinstance(self.branch_id, Unset):
@@ -100,37 +130,11 @@ class CheckInDto:
         else:
             branch_id = self.branch_id
 
-        gym_profile_id: str | Unset = UNSET
-        if not isinstance(self.gym_profile_id, Unset):
-            gym_profile_id = str(self.gym_profile_id)
-
-        member_code: None | str | Unset
-        if isinstance(self.member_code, Unset):
-            member_code = UNSET
-        else:
-            member_code = self.member_code
-
-        member_name: None | str | Unset
-        if isinstance(self.member_name, Unset):
-            member_name = UNSET
-        else:
-            member_name = self.member_name
-
-        checkin_type: None | str | Unset
-        if isinstance(self.checkin_type, Unset):
-            checkin_type = UNSET
-        else:
-            checkin_type = self.checkin_type
-
         credential_type: None | str | Unset
         if isinstance(self.credential_type, Unset):
             credential_type = UNSET
         else:
             credential_type = self.credential_type
-
-        checkin_time: str | Unset = UNSET
-        if not isinstance(self.checkin_time, Unset):
-            checkin_time = self.checkin_time.isoformat()
 
         checkout_time: None | str | Unset
         if isinstance(self.checkout_time, Unset):
@@ -140,25 +144,17 @@ class CheckInDto:
         else:
             checkout_time = self.checkout_time
 
-        is_valid = self.is_valid
-
         invalid_reason: None | str | Unset
         if isinstance(self.invalid_reason, Unset):
             invalid_reason = UNSET
         else:
             invalid_reason = self.invalid_reason
 
-        is_manual_override = self.is_manual_override
-
         device_name: None | str | Unset
         if isinstance(self.device_name, Unset):
             device_name = UNSET
         else:
             device_name = self.device_name
-
-        created_at: str | Unset = UNSET
-        if not isinstance(self.created_at, Unset):
-            created_at = self.created_at.isoformat()
 
         zone_id: None | str | Unset
         if isinstance(self.zone_id, Unset):
@@ -338,8 +334,6 @@ class CheckInDto:
         else:
             group_member_remaining = self.group_member_remaining
 
-        has_photo = self.has_photo
-
         photo_url: None | str | Unset
         if isinstance(self.photo_url, Unset):
             photo_url = UNSET
@@ -418,39 +412,73 @@ class CheckInDto:
         else:
             days_remaining = self.days_remaining
 
+        subscription_start_date: None | str | Unset
+        if isinstance(self.subscription_start_date, Unset):
+            subscription_start_date = UNSET
+        elif isinstance(self.subscription_start_date, datetime.date):
+            subscription_start_date = self.subscription_start_date.isoformat()
+        else:
+            subscription_start_date = self.subscription_start_date
+
+        commission_removed_reason: None | str | Unset
+        if isinstance(self.commission_removed_reason, Unset):
+            commission_removed_reason = UNSET
+        else:
+            commission_removed_reason = self.commission_removed_reason
+
+        commission_changed_at: None | str | Unset
+        if isinstance(self.commission_changed_at, Unset):
+            commission_changed_at = UNSET
+        elif isinstance(self.commission_changed_at, datetime.datetime):
+            commission_changed_at = self.commission_changed_at.isoformat()
+        else:
+            commission_changed_at = self.commission_changed_at
+
+        commission_changed_by_name: None | str | Unset
+        if isinstance(self.commission_changed_by_name, Unset):
+            commission_changed_by_name = UNSET
+        else:
+            commission_changed_by_name = self.commission_changed_by_name
+
+        active_rentals: list[dict[str, Any]] | None | Unset
+        if isinstance(self.active_rentals, Unset):
+            active_rentals = UNSET
+        elif isinstance(self.active_rentals, list):
+            active_rentals = []
+            for active_rentals_type_0_item_data in self.active_rentals:
+                active_rentals_type_0_item = active_rentals_type_0_item_data.to_dict()
+                active_rentals.append(active_rentals_type_0_item)
+
+
+        else:
+            active_rentals = self.active_rentals
+
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
+            "id": id,
+            "gymProfileId": gym_profile_id,
+            "memberCode": member_code,
+            "memberName": member_name,
+            "checkinType": checkin_type,
+            "checkinTime": checkin_time,
+            "isValid": is_valid,
+            "isManualOverride": is_manual_override,
+            "createdAt": created_at,
+            "hasPhoto": has_photo,
+            "countForCommission": count_for_commission,
         })
-        if id is not UNSET:
-            field_dict["id"] = id
         if branch_id is not UNSET:
             field_dict["branchId"] = branch_id
-        if gym_profile_id is not UNSET:
-            field_dict["gymProfileId"] = gym_profile_id
-        if member_code is not UNSET:
-            field_dict["memberCode"] = member_code
-        if member_name is not UNSET:
-            field_dict["memberName"] = member_name
-        if checkin_type is not UNSET:
-            field_dict["checkinType"] = checkin_type
         if credential_type is not UNSET:
             field_dict["credentialType"] = credential_type
-        if checkin_time is not UNSET:
-            field_dict["checkinTime"] = checkin_time
         if checkout_time is not UNSET:
             field_dict["checkoutTime"] = checkout_time
-        if is_valid is not UNSET:
-            field_dict["isValid"] = is_valid
         if invalid_reason is not UNSET:
             field_dict["invalidReason"] = invalid_reason
-        if is_manual_override is not UNSET:
-            field_dict["isManualOverride"] = is_manual_override
         if device_name is not UNSET:
             field_dict["deviceName"] = device_name
-        if created_at is not UNSET:
-            field_dict["createdAt"] = created_at
         if zone_id is not UNSET:
             field_dict["zoneId"] = zone_id
         if access_decision is not UNSET:
@@ -507,8 +535,6 @@ class CheckInDto:
             field_dict["groupMemberAllocation"] = group_member_allocation
         if group_member_remaining is not UNSET:
             field_dict["groupMemberRemaining"] = group_member_remaining
-        if has_photo is not UNSET:
-            field_dict["hasPhoto"] = has_photo
         if photo_url is not UNSET:
             field_dict["photoUrl"] = photo_url
         if registered_face_url is not UNSET:
@@ -535,6 +561,16 @@ class CheckInDto:
             field_dict["saleStaffName"] = sale_staff_name
         if days_remaining is not UNSET:
             field_dict["daysRemaining"] = days_remaining
+        if subscription_start_date is not UNSET:
+            field_dict["subscriptionStartDate"] = subscription_start_date
+        if commission_removed_reason is not UNSET:
+            field_dict["commissionRemovedReason"] = commission_removed_reason
+        if commission_changed_at is not UNSET:
+            field_dict["commissionChangedAt"] = commission_changed_at
+        if commission_changed_by_name is not UNSET:
+            field_dict["commissionChangedByName"] = commission_changed_by_name
+        if active_rentals is not UNSET:
+            field_dict["activeRentals"] = active_rentals
 
         return field_dict
 
@@ -542,16 +578,59 @@ class CheckInDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.check_in_active_rental_dto import CheckInActiveRentalDto # noqa: PLC0415
         d = dict(src_dict)
-        _id = d.pop("id", UNSET)
-        id: UUID | Unset
-        if isinstance(_id,  Unset):
-            id = UNSET
-        else:
-            id = UUID(_id)
+        id = UUID(d.pop("id"))
 
 
 
+
+        gym_profile_id = UUID(d.pop("gymProfileId"))
+
+
+
+
+        def _parse_member_code(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        member_code = _parse_member_code(d.pop("memberCode"))
+
+
+        def _parse_member_name(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        member_name = _parse_member_name(d.pop("memberName"))
+
+
+        def _parse_checkin_type(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        checkin_type = _parse_checkin_type(d.pop("checkinType"))
+
+
+        checkin_time = datetime.datetime.fromisoformat(d.pop("checkinTime"))
+
+
+
+
+        is_valid = d.pop("isValid")
+
+        is_manual_override = d.pop("isManualOverride")
+
+        created_at = datetime.datetime.fromisoformat(d.pop("createdAt"))
+
+
+
+
+        has_photo = d.pop("hasPhoto")
+
+        count_for_commission = d.pop("countForCommission")
 
         def _parse_branch_id(data: object) -> None | Unset | UUID:
             if data is None:
@@ -573,46 +652,6 @@ class CheckInDto:
         branch_id = _parse_branch_id(d.pop("branchId", UNSET))
 
 
-        _gym_profile_id = d.pop("gymProfileId", UNSET)
-        gym_profile_id: UUID | Unset
-        if isinstance(_gym_profile_id,  Unset):
-            gym_profile_id = UNSET
-        else:
-            gym_profile_id = UUID(_gym_profile_id)
-
-
-
-
-        def _parse_member_code(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        member_code = _parse_member_code(d.pop("memberCode", UNSET))
-
-
-        def _parse_member_name(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        member_name = _parse_member_name(d.pop("memberName", UNSET))
-
-
-        def _parse_checkin_type(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        checkin_type = _parse_checkin_type(d.pop("checkinType", UNSET))
-
-
         def _parse_credential_type(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -621,16 +660,6 @@ class CheckInDto:
             return cast(None | str | Unset, data)
 
         credential_type = _parse_credential_type(d.pop("credentialType", UNSET))
-
-
-        _checkin_time = d.pop("checkinTime", UNSET)
-        checkin_time: datetime.datetime | Unset
-        if isinstance(_checkin_time,  Unset):
-            checkin_time = UNSET
-        else:
-            checkin_time = datetime.datetime.fromisoformat(_checkin_time)
-
-
 
 
         def _parse_checkout_time(data: object) -> datetime.datetime | None | Unset:
@@ -653,8 +682,6 @@ class CheckInDto:
         checkout_time = _parse_checkout_time(d.pop("checkoutTime", UNSET))
 
 
-        is_valid = d.pop("isValid", UNSET)
-
         def _parse_invalid_reason(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -665,8 +692,6 @@ class CheckInDto:
         invalid_reason = _parse_invalid_reason(d.pop("invalidReason", UNSET))
 
 
-        is_manual_override = d.pop("isManualOverride", UNSET)
-
         def _parse_device_name(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -675,16 +700,6 @@ class CheckInDto:
             return cast(None | str | Unset, data)
 
         device_name = _parse_device_name(d.pop("deviceName", UNSET))
-
-
-        _created_at = d.pop("createdAt", UNSET)
-        created_at: datetime.datetime | Unset
-        if isinstance(_created_at,  Unset):
-            created_at = UNSET
-        else:
-            created_at = datetime.datetime.fromisoformat(_created_at)
-
-
 
 
         def _parse_zone_id(data: object) -> None | Unset | UUID:
@@ -1017,8 +1032,6 @@ class CheckInDto:
         group_member_remaining = _parse_group_member_remaining(d.pop("groupMemberRemaining", UNSET))
 
 
-        has_photo = d.pop("hasPhoto", UNSET)
-
         def _parse_photo_url(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -1149,21 +1162,108 @@ class CheckInDto:
         days_remaining = _parse_days_remaining(d.pop("daysRemaining", UNSET))
 
 
+        def _parse_subscription_start_date(data: object) -> datetime.date | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                subscription_start_date_type_0 = datetime.date.fromisoformat(data)
+
+
+
+                return subscription_start_date_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.date | None | Unset, data)
+
+        subscription_start_date = _parse_subscription_start_date(d.pop("subscriptionStartDate", UNSET))
+
+
+        def _parse_commission_removed_reason(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        commission_removed_reason = _parse_commission_removed_reason(d.pop("commissionRemovedReason", UNSET))
+
+
+        def _parse_commission_changed_at(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                commission_changed_at_type_0 = datetime.datetime.fromisoformat(data)
+
+
+
+                return commission_changed_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        commission_changed_at = _parse_commission_changed_at(d.pop("commissionChangedAt", UNSET))
+
+
+        def _parse_commission_changed_by_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        commission_changed_by_name = _parse_commission_changed_by_name(d.pop("commissionChangedByName", UNSET))
+
+
+        def _parse_active_rentals(data: object) -> list[CheckInActiveRentalDto] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                active_rentals_type_0 = []
+                _active_rentals_type_0 = data
+                for active_rentals_type_0_item_data in (_active_rentals_type_0):
+                    active_rentals_type_0_item = CheckInActiveRentalDto.from_dict(active_rentals_type_0_item_data)
+
+
+
+                    active_rentals_type_0.append(active_rentals_type_0_item)
+
+                return active_rentals_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[CheckInActiveRentalDto] | None | Unset, data)
+
+        active_rentals = _parse_active_rentals(d.pop("activeRentals", UNSET))
+
+
         check_in_dto = cls(
             id=id,
-            branch_id=branch_id,
             gym_profile_id=gym_profile_id,
             member_code=member_code,
             member_name=member_name,
             checkin_type=checkin_type,
-            credential_type=credential_type,
             checkin_time=checkin_time,
-            checkout_time=checkout_time,
             is_valid=is_valid,
-            invalid_reason=invalid_reason,
             is_manual_override=is_manual_override,
-            device_name=device_name,
             created_at=created_at,
+            has_photo=has_photo,
+            count_for_commission=count_for_commission,
+            branch_id=branch_id,
+            credential_type=credential_type,
+            checkout_time=checkout_time,
+            invalid_reason=invalid_reason,
+            device_name=device_name,
             zone_id=zone_id,
             access_decision=access_decision,
             deny_reason=deny_reason,
@@ -1192,7 +1292,6 @@ class CheckInDto:
             package_type=package_type,
             group_member_allocation=group_member_allocation,
             group_member_remaining=group_member_remaining,
-            has_photo=has_photo,
             photo_url=photo_url,
             registered_face_url=registered_face_url,
             phone=phone,
@@ -1206,6 +1305,11 @@ class CheckInDto:
             gym_hours=gym_hours,
             sale_staff_name=sale_staff_name,
             days_remaining=days_remaining,
+            subscription_start_date=subscription_start_date,
+            commission_removed_reason=commission_removed_reason,
+            commission_changed_at=commission_changed_at,
+            commission_changed_by_name=commission_changed_by_name,
+            active_rentals=active_rentals,
         )
 
         return check_in_dto

@@ -17,6 +17,7 @@ if TYPE_CHECKING:
   from ..models.contact_channel_origin_dto import ContactChannelOriginDto
   from ..models.contact_chat_summary_dto import ContactChatSummaryDto
   from ..models.contact_summary_dto_custom_fields_type_0 import ContactSummaryDtoCustomFieldsType0
+  from ..models.import_batch_ref_dto import ImportBatchRefDto
   from ..models.tag_dto import TagDto
 
 
@@ -91,6 +92,7 @@ class ContactSummaryDto:
     sla_stage: int | Unset = UNSET
     sla_contacted_at: datetime.datetime | None | Unset = UNSET
     updated_at: datetime.datetime | None | Unset = UNSET
+    import_batches: list[ImportBatchRefDto] | None | Unset = UNSET
 
 
 
@@ -100,6 +102,7 @@ class ContactSummaryDto:
         from ..models.contact_channel_origin_dto import ContactChannelOriginDto # noqa: PLC0415
         from ..models.contact_chat_summary_dto import ContactChatSummaryDto # noqa: PLC0415
         from ..models.contact_summary_dto_custom_fields_type_0 import ContactSummaryDtoCustomFieldsType0 # noqa: PLC0415
+        from ..models.import_batch_ref_dto import ImportBatchRefDto # noqa: PLC0415
         from ..models.tag_dto import TagDto # noqa: PLC0415
         id: str | Unset = UNSET
         if not isinstance(self.id, Unset):
@@ -468,6 +471,19 @@ class ContactSummaryDto:
         else:
             updated_at = self.updated_at
 
+        import_batches: list[dict[str, Any]] | None | Unset
+        if isinstance(self.import_batches, Unset):
+            import_batches = UNSET
+        elif isinstance(self.import_batches, list):
+            import_batches = []
+            for import_batches_type_0_item_data in self.import_batches:
+                import_batches_type_0_item = import_batches_type_0_item_data.to_dict()
+                import_batches.append(import_batches_type_0_item)
+
+
+        else:
+            import_batches = self.import_batches
+
 
         field_dict: dict[str, Any] = {}
 
@@ -593,6 +609,8 @@ class ContactSummaryDto:
             field_dict["slaContactedAt"] = sla_contacted_at
         if updated_at is not UNSET:
             field_dict["updatedAt"] = updated_at
+        if import_batches is not UNSET:
+            field_dict["importBatches"] = import_batches
 
         return field_dict
 
@@ -603,6 +621,7 @@ class ContactSummaryDto:
         from ..models.contact_channel_origin_dto import ContactChannelOriginDto # noqa: PLC0415
         from ..models.contact_chat_summary_dto import ContactChatSummaryDto # noqa: PLC0415
         from ..models.contact_summary_dto_custom_fields_type_0 import ContactSummaryDtoCustomFieldsType0 # noqa: PLC0415
+        from ..models.import_batch_ref_dto import ImportBatchRefDto # noqa: PLC0415
         from ..models.tag_dto import TagDto # noqa: PLC0415
         d = dict(src_dict)
         _id = d.pop("id", UNSET)
@@ -1320,6 +1339,31 @@ class ContactSummaryDto:
         updated_at = _parse_updated_at(d.pop("updatedAt", UNSET))
 
 
+        def _parse_import_batches(data: object) -> list[ImportBatchRefDto] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                import_batches_type_0 = []
+                _import_batches_type_0 = data
+                for import_batches_type_0_item_data in (_import_batches_type_0):
+                    import_batches_type_0_item = ImportBatchRefDto.from_dict(import_batches_type_0_item_data)
+
+
+
+                    import_batches_type_0.append(import_batches_type_0_item)
+
+                return import_batches_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[ImportBatchRefDto] | None | Unset, data)
+
+        import_batches = _parse_import_batches(d.pop("importBatches", UNSET))
+
+
         contact_summary_dto = cls(
             id=id,
             code=code,
@@ -1381,6 +1425,7 @@ class ContactSummaryDto:
             sla_stage=sla_stage,
             sla_contacted_at=sla_contacted_at,
             updated_at=updated_at,
+            import_batches=import_batches,
         )
 
         return contact_summary_dto

@@ -48,6 +48,9 @@ def _get_kwargs(
     all_branches: bool | Unset = False,
     sla_overdue: bool | Unset = UNSET,
     updated_since: datetime.datetime | Unset = UNSET,
+    interacted_from: datetime.date | Unset = UNSET,
+    interacted_to: datetime.date | Unset = UNSET,
+    import_batch_id: UUID | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -158,6 +161,21 @@ def _get_kwargs(
         json_updated_since = updated_since.isoformat()
     params["updatedSince"] = json_updated_since
 
+    json_interacted_from: str | Unset = UNSET
+    if not isinstance(interacted_from, Unset):
+        json_interacted_from = interacted_from.isoformat()
+    params["interactedFrom"] = json_interacted_from
+
+    json_interacted_to: str | Unset = UNSET
+    if not isinstance(interacted_to, Unset):
+        json_interacted_to = interacted_to.isoformat()
+    params["interactedTo"] = json_interacted_to
+
+    json_import_batch_id: str | Unset = UNSET
+    if not isinstance(import_batch_id, Unset):
+        json_import_batch_id = str(import_batch_id)
+    params["importBatchId"] = json_import_batch_id
+
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -234,6 +252,9 @@ def sync_detailed(
     all_branches: bool | Unset = False,
     sla_overdue: bool | Unset = UNSET,
     updated_since: datetime.datetime | Unset = UNSET,
+    interacted_from: datetime.date | Unset = UNSET,
+    interacted_to: datetime.date | Unset = UNSET,
+    import_batch_id: UUID | Unset = UNSET,
 
 ) -> Response[PagedResultOfContactSummaryDto | ProblemDetails]:
     """ Lấy danh sách contacts
@@ -271,6 +292,9 @@ def sync_detailed(
         all_branches (bool | Unset):  Default: False.
         sla_overdue (bool | Unset):
         updated_since (datetime.datetime | Unset):
+        interacted_from (datetime.date | Unset):
+        interacted_to (datetime.date | Unset):
+        import_batch_id (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -310,6 +334,9 @@ branch_id=branch_id,
 all_branches=all_branches,
 sla_overdue=sla_overdue,
 updated_since=updated_since,
+interacted_from=interacted_from,
+interacted_to=interacted_to,
+import_batch_id=import_batch_id,
 
     )
 
@@ -350,6 +377,9 @@ def sync(
     all_branches: bool | Unset = False,
     sla_overdue: bool | Unset = UNSET,
     updated_since: datetime.datetime | Unset = UNSET,
+    interacted_from: datetime.date | Unset = UNSET,
+    interacted_to: datetime.date | Unset = UNSET,
+    import_batch_id: UUID | Unset = UNSET,
 
 ) -> PagedResultOfContactSummaryDto | ProblemDetails | None:
     """ Lấy danh sách contacts
@@ -387,6 +417,9 @@ def sync(
         all_branches (bool | Unset):  Default: False.
         sla_overdue (bool | Unset):
         updated_since (datetime.datetime | Unset):
+        interacted_from (datetime.date | Unset):
+        interacted_to (datetime.date | Unset):
+        import_batch_id (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -427,6 +460,9 @@ branch_id=branch_id,
 all_branches=all_branches,
 sla_overdue=sla_overdue,
 updated_since=updated_since,
+interacted_from=interacted_from,
+interacted_to=interacted_to,
+import_batch_id=import_batch_id,
 
     ).parsed
 
@@ -461,6 +497,9 @@ async def asyncio_detailed(
     all_branches: bool | Unset = False,
     sla_overdue: bool | Unset = UNSET,
     updated_since: datetime.datetime | Unset = UNSET,
+    interacted_from: datetime.date | Unset = UNSET,
+    interacted_to: datetime.date | Unset = UNSET,
+    import_batch_id: UUID | Unset = UNSET,
 
 ) -> Response[PagedResultOfContactSummaryDto | ProblemDetails]:
     """ Lấy danh sách contacts
@@ -498,6 +537,9 @@ async def asyncio_detailed(
         all_branches (bool | Unset):  Default: False.
         sla_overdue (bool | Unset):
         updated_since (datetime.datetime | Unset):
+        interacted_from (datetime.date | Unset):
+        interacted_to (datetime.date | Unset):
+        import_batch_id (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -537,6 +579,9 @@ branch_id=branch_id,
 all_branches=all_branches,
 sla_overdue=sla_overdue,
 updated_since=updated_since,
+interacted_from=interacted_from,
+interacted_to=interacted_to,
+import_batch_id=import_batch_id,
 
     )
 
@@ -577,6 +622,9 @@ async def asyncio(
     all_branches: bool | Unset = False,
     sla_overdue: bool | Unset = UNSET,
     updated_since: datetime.datetime | Unset = UNSET,
+    interacted_from: datetime.date | Unset = UNSET,
+    interacted_to: datetime.date | Unset = UNSET,
+    import_batch_id: UUID | Unset = UNSET,
 
 ) -> PagedResultOfContactSummaryDto | ProblemDetails | None:
     """ Lấy danh sách contacts
@@ -614,6 +662,9 @@ async def asyncio(
         all_branches (bool | Unset):  Default: False.
         sla_overdue (bool | Unset):
         updated_since (datetime.datetime | Unset):
+        interacted_from (datetime.date | Unset):
+        interacted_to (datetime.date | Unset):
+        import_batch_id (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -654,5 +705,8 @@ branch_id=branch_id,
 all_branches=all_branches,
 sla_overdue=sla_overdue,
 updated_since=updated_since,
+interacted_from=interacted_from,
+interacted_to=interacted_to,
+import_batch_id=import_batch_id,
 
     )).parsed

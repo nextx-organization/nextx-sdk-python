@@ -25,11 +25,11 @@ T = TypeVar("T", bound="ContractCategoryDto")
 class ContractCategoryDto:
     
 
-    id: UUID | Unset = UNSET
-    name: None | str | Unset = UNSET
+    id: UUID
+    name: None | str
+    is_system: bool
     description: None | str | Unset = UNSET
     color: None | str | Unset = UNSET
-    is_system: bool | Unset = UNSET
     code: None | str | Unset = UNSET
 
 
@@ -37,15 +37,12 @@ class ContractCategoryDto:
 
 
     def to_dict(self) -> dict[str, Any]:
-        id: str | Unset = UNSET
-        if not isinstance(self.id, Unset):
-            id = str(self.id)
+        id = str(self.id)
 
-        name: None | str | Unset
-        if isinstance(self.name, Unset):
-            name = UNSET
-        else:
-            name = self.name
+        name: None | str
+        name = self.name
+
+        is_system = self.is_system
 
         description: None | str | Unset
         if isinstance(self.description, Unset):
@@ -59,8 +56,6 @@ class ContractCategoryDto:
         else:
             color = self.color
 
-        is_system = self.is_system
-
         code: None | str | Unset
         if isinstance(self.code, Unset):
             code = UNSET
@@ -71,17 +66,14 @@ class ContractCategoryDto:
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
+            "id": id,
+            "name": name,
+            "isSystem": is_system,
         })
-        if id is not UNSET:
-            field_dict["id"] = id
-        if name is not UNSET:
-            field_dict["name"] = name
         if description is not UNSET:
             field_dict["description"] = description
         if color is not UNSET:
             field_dict["color"] = color
-        if is_system is not UNSET:
-            field_dict["isSystem"] = is_system
         if code is not UNSET:
             field_dict["code"] = code
 
@@ -92,25 +84,20 @@ class ContractCategoryDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        _id = d.pop("id", UNSET)
-        id: UUID | Unset
-        if isinstance(_id,  Unset):
-            id = UNSET
-        else:
-            id = UUID(_id)
+        id = UUID(d.pop("id"))
 
 
 
 
-        def _parse_name(data: object) -> None | str | Unset:
+        def _parse_name(data: object) -> None | str:
             if data is None:
                 return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
+            return cast(None | str, data)
 
-        name = _parse_name(d.pop("name", UNSET))
+        name = _parse_name(d.pop("name"))
 
+
+        is_system = d.pop("isSystem")
 
         def _parse_description(data: object) -> None | str | Unset:
             if data is None:
@@ -132,8 +119,6 @@ class ContractCategoryDto:
         color = _parse_color(d.pop("color", UNSET))
 
 
-        is_system = d.pop("isSystem", UNSET)
-
         def _parse_code(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -147,9 +132,9 @@ class ContractCategoryDto:
         contract_category_dto = cls(
             id=id,
             name=name,
+            is_system=is_system,
             description=description,
             color=color,
-            is_system=is_system,
             code=code,
         )
 

@@ -13,12 +13,6 @@ from .attendance_device_dto import AttendanceDeviceDto
 from .attendance_raw_punch_dto import AttendanceRawPunchDto
 from .audience_filter_dto import AudienceFilterDto
 from .barcode_product_dto import BarcodeProductDto
-from .batch_delete_records_request import BatchDeleteRecordsRequest
-from .batch_update_item_request import BatchUpdateItemRequest
-from .batch_update_records_request import BatchUpdateRecordsRequest
-from .bookable_class_member_dto import BookableClassMemberDto
-from .bookable_class_subscription_dto import BookableClassSubscriptionDto
-from .branch_dto import BranchDto
 from .brand_ref_dto import BrandRefDto
 from .call_flow_list_result import CallFlowListResult
 from .call_flow_summary_dto import CallFlowSummaryDto
@@ -32,19 +26,18 @@ from .campaign_list_result import CampaignListResult
 from .campaign_summary_dto import CampaignSummaryDto
 from .campaigns_list_status import CampaignsListStatus
 from .campaigns_list_type import CampaignsListType
+from .cancel_open_api_order_request import CancelOpenApiOrderRequest
 from .catalog_product_dto import CatalogProductDto
 from .catalog_product_paged_dto import CatalogProductPagedDto
 from .catalog_product_variant_dto import CatalogProductVariantDto
 from .catalog_unit_conversion_dto import CatalogUnitConversionDto
 from .category_ref_dto import CategoryRefDto
+from .check_in_active_rental_dto import CheckInActiveRentalDto
 from .check_in_dto import CheckInDto
 from .checkin_log_dto import CheckinLogDto
 from .checkin_log_dto_paged_result import CheckinLogDtoPagedResult
 from .checkin_log_dto_type import CheckinLogDtoType
 from .comment_request import CommentRequest
-from .completed_intent_dto import CompletedIntentDto
-from .completed_intent_dto_metadata_type_0 import CompletedIntentDtoMetadataType0
-from .contact_branch_lookup_dto import ContactBranchLookupDto
 from .contact_change_dto import ContactChangeDto
 from .contact_changes_result import ContactChangesResult
 from .contact_channel_origin_dto import ContactChannelOriginDto
@@ -52,27 +45,39 @@ from .contact_chat_summary_dto import ContactChatSummaryDto
 from .contact_detail_dto import ContactDetailDto
 from .contact_detail_dto_custom_fields_type_0 import ContactDetailDtoCustomFieldsType0
 from .contact_first_touch_dto import ContactFirstTouchDto
-from .contact_list_stats_dto import ContactListStatsDto
-from .contact_list_stats_dto_by_contact_status_type_0 import ContactListStatsDtoByContactStatusType0
-from .contact_list_stats_dto_by_lifecycle_stage_type_0 import ContactListStatsDtoByLifecycleStageType0
-from .contact_list_stats_dto_by_tier_type_0 import ContactListStatsDtoByTierType0
 from .contact_summary_dto import ContactSummaryDto
 from .contact_summary_dto_custom_fields_type_0 import ContactSummaryDtoCustomFieldsType0
-from .contacts_facets_list_response_200 import ContactsFacetsListResponse200
-from .contacts_facets_list_response_200_additional_property import ContactsFacetsListResponse200AdditionalProperty
 from .contacts_list_column_filters import ContactsListColumnFilters
 from .contract_category_dto import ContractCategoryDto
 from .contract_relation_dto import ContractRelationDto
 from .contract_search_match_dto import ContractSearchMatchDto
 from .contract_summary_dto import ContractSummaryDto
+from .contract_summary_dto_blocked_reasons_type_0 import ContractSummaryDtoBlockedReasonsType0
+from .contracts_contract_summary_dto import ContractsContractSummaryDto
+from .contracts_paged_result_of_contract_summary_dto import ContractsPagedResultOfContractSummaryDto
+from .conversation_ad_context_dto import ConversationAdContextDto
+from .conversation_summary_dto import ConversationSummaryDto
+from .conversation_tag_summary_dto import ConversationTagSummaryDto
+from .conversations_list_channel_type import ConversationsListChannelType
+from .conversations_list_channel_types_item import ConversationsListChannelTypesItem
+from .conversations_list_kind import ConversationsListKind
+from .conversations_list_sales_stage import ConversationsListSalesStage
+from .conversations_list_status import ConversationsListStatus
+from .conversations_list_statuses_item import ConversationsListStatusesItem
 from .create_contact_request import CreateContactRequest
 from .create_contact_request_custom_fields_type_0 import CreateContactRequestCustomFieldsType0
 from .create_instance_request import CreateInstanceRequest
 from .create_instance_request_free_approvers_type_0 import CreateInstanceRequestFreeApproversType0
 from .create_open_api_order_request import CreateOpenApiOrderRequest
+from .create_open_api_order_request_custom_fields_type_0 import CreateOpenApiOrderRequestCustomFieldsType0
+from .create_open_api_pre_order_request import CreateOpenApiPreOrderRequest
+from .create_open_api_pre_order_request_custom_fields_type_0 import CreateOpenApiPreOrderRequestCustomFieldsType0
 from .create_record_request import CreateRecordRequest
 from .create_task_request import CreateTaskRequest
 from .create_task_request_custom_fields_type_0 import CreateTaskRequestCustomFieldsType0
+from .crm_tasks_list_column_filters import CrmTasksListColumnFilters
+from .cursor_result_of_conversation_summary_dto import CursorResultOfConversationSummaryDto
+from .custom_field_option_dto import CustomFieldOptionDto
 from .customer_list_dto import CustomerListDto
 from .customer_list_dto_custom_fields_type_0 import CustomerListDtoCustomFieldsType0
 from .customer_list_result import CustomerListResult
@@ -81,18 +86,13 @@ from .customer_profile_dto import CustomerProfileDto
 from .daily_clock_row import DailyClockRow
 from .daily_plan_dto import DailyPlanDto
 from .daily_plan_dto_paged_result import DailyPlanDtoPagedResult
-from .daily_plan_suggestion_dto import DailyPlanSuggestionDto
 from .deleted_product_dto import DeletedProductDto
 from .delivery_address_dto import DeliveryAddressDto
-from .dms_my_day_plan_dto import DmsMyDayPlanDto
-from .dms_my_day_stop_dto import DmsMyDayStopDto
+from .district_dto import DistrictDto
 from .email_campaign_dto import EmailCampaignDto
 from .email_campaign_dto_merge_tags_type_0 import EmailCampaignDtoMergeTagsType0
-from .email_merge_variable_dto import EmailMergeVariableDto
-from .email_merge_variable_group_dto import EmailMergeVariableGroupDto
 from .email_template_list_dto import EmailTemplateListDto
 from .employee_device_credential_dto import EmployeeDeviceCredentialDto
-from .enrichment_suggestion_dto import EnrichmentSuggestionDto
 from .export_orders_result import ExportOrdersResult
 from .failure_reason_dto import FailureReasonDto
 from .filter_condition import FilterCondition
@@ -103,6 +103,7 @@ from .goods_receipt_list_result import GoodsReceiptListResult
 from .goods_receipt_list_summary_dto import GoodsReceiptListSummaryDto
 from .goods_receipts_list_column_filters import GoodsReceiptsListColumnFilters
 from .google_integration_dto import GoogleIntegrationDto
+from .import_batch_ref_dto import ImportBatchRefDto
 from .inventory_item_dto import InventoryItemDto
 from .invoice_detail_dto import InvoiceDetailDto
 from .invoice_dto import InvoiceDto
@@ -119,23 +120,18 @@ from .kit_availability_dto import KitAvailabilityDto
 from .list_records_request import ListRecordsRequest
 from .location_ref_dto import LocationRefDto
 from .lot_expiry_report_dto import LotExpiryReportDto
-from .member_by_contact_dto import MemberByContactDto
 from .member_detail_dto import MemberDetailDto
-from .member_duplicate_check_dto import MemberDuplicateCheckDto
-from .member_lookup_dto import MemberLookupDto
-from .member_stats_dto import MemberStatsDto
 from .member_summary_dto import MemberSummaryDto
-from .member_totals_dto import MemberTotalsDto
 from .mention_request import MentionRequest
 from .message_button_dto import MessageButtonDto
 from .message_dto import MessageDto
 from .message_mention_dto import MessageMentionDto
 from .message_reaction_dto import MessageReactionDto
 from .move_opportunity_stage_request import MoveOpportunityStageRequest
-from .my_visit_dto import MyVisitDto
-from .my_week_day_dto import MyWeekDayDto
-from .my_week_route_dto import MyWeekRouteDto
-from .my_week_schedule_dto import MyWeekScheduleDto
+from .open_api_branch_dto import OpenApiBranchDto
+from .open_api_converted_order_dto import OpenApiConvertedOrderDto
+from .open_api_custom_field_dto import OpenApiCustomFieldDto
+from .open_api_customer_source_dto import OpenApiCustomerSourceDto
 from .open_api_order_customer_request import OpenApiOrderCustomerRequest
 from .open_api_order_item_request import OpenApiOrderItemRequest
 from .open_api_order_shipment_dto import OpenApiOrderShipmentDto
@@ -145,7 +141,6 @@ from .opportunity_changes_result import OpportunityChangesResult
 from .opportunity_detail_dto import OpportunityDetailDto
 from .opportunity_detail_dto_custom_fields_type_0 import OpportunityDetailDtoCustomFieldsType0
 from .opportunity_forecast_dto import OpportunityForecastDto
-from .opportunity_forecast_strip_dto import OpportunityForecastStripDto
 from .opportunity_stats_dto import OpportunityStatsDto
 from .opportunity_summary_dto import OpportunitySummaryDto
 from .opportunity_tag_dto import OpportunityTagDto
@@ -154,6 +149,7 @@ from .order_change_dto import OrderChangeDto
 from .order_changes_result import OrderChangesResult
 from .order_detail_dto import OrderDetailDto
 from .order_detail_dto_custom_fields_type_0 import OrderDetailDtoCustomFieldsType0
+from .order_discount_breakdown_dto import OrderDiscountBreakdownDto
 from .order_discount_dto import OrderDiscountDto
 from .order_item_component_dto import OrderItemComponentDto
 from .order_item_discount_dto import OrderItemDiscountDto
@@ -175,6 +171,7 @@ from .order_return_summary_dto import OrderReturnSummaryDto
 from .order_shipping_plan_dto import OrderShippingPlanDto
 from .order_stats_dto import OrderStatsDto
 from .order_vat_dto import OrderVatDto
+from .order_voucher_dto import OrderVoucherDto
 from .orders_list_column_filters import OrdersListColumnFilters
 from .outlet_assigned_rep_dto import OutletAssignedRepDto
 from .outlet_dto import OutletDto
@@ -195,7 +192,11 @@ from .paged_result_of_inventory_item_dto import PagedResultOfInventoryItemDto
 from .paged_result_of_lot_expiry_report_dto import PagedResultOfLotExpiryReportDto
 from .paged_result_of_member_summary_dto import PagedResultOfMemberSummaryDto
 from .paged_result_of_opportunity_summary_dto import PagedResultOfOpportunitySummaryDto
+from .paged_result_of_quotation_summary_dto import PagedResultOfQuotationSummaryDto
 from .paged_result_of_record_dto import PagedResultOfRecordDto
+from .paged_result_of_task_dto import PagedResultOfTaskDto
+from .paged_result_of_task_summary_dto import PagedResultOfTaskSummaryDto
+from .paged_result_of_ticket_summary_dto import PagedResultOfTicketSummaryDto
 from .paged_result_of_unknown_lot_report_dto import PagedResultOfUnknownLotReportDto
 from .paged_result_of_workspace_activity_dto import PagedResultOfWorkspaceActivityDto
 from .paged_subscriptions_result import PagedSubscriptionsResult
@@ -219,7 +220,6 @@ from .phone_number_dto import PhoneNumberDto
 from .phone_number_list_result import PhoneNumberListResult
 from .phone_numbers_list_direction import PhoneNumbersListDirection
 from .pipeline_stage_distribution_dto import PipelineStageDistributionDto
-from .pipeline_stage_dto import PipelineStageDto
 from .pre_order_child_order_dto import PreOrderChildOrderDto
 from .problem_details import ProblemDetails
 from .product_branch_stock_detail_dto import ProductBranchStockDetailDto
@@ -240,19 +240,21 @@ from .provider_config_dto import ProviderConfigDto
 from .provider_config_dto_config_public_type_0 import ProviderConfigDtoConfigPublicType0
 from .provider_config_dto_invoice_context import ProviderConfigDtoInvoiceContext
 from .provider_config_dto_provider_code import ProviderConfigDtoProviderCode
-from .pt_eligible_member_dto import PtEligibleMemberDto
-from .pt_member_service_line_dto import PtMemberServiceLineDto
+from .province_dto import ProvinceDto
 from .queue_list_result import QueueListResult
 from .queue_summary_dto import QueueSummaryDto
+from .quotation_summary_dto import QuotationSummaryDto
 from .record_cell_conflict_dto import RecordCellConflictDto
 from .record_color_rule import RecordColorRule
 from .record_dto import RecordDto
 from .record_filter import RecordFilter
+from .record_open_api_order_payment_request import RecordOpenApiOrderPaymentRequest
 from .record_sort import RecordSort
 from .record_update_result import RecordUpdateResult
 from .reference_type_breakdown_dto import ReferenceTypeBreakdownDto
 from .report_by_channel_dto import ReportByChannelDto
 from .report_by_day_dto import ReportByDayDto
+from .report_export_status_dto import ReportExportStatusDto
 from .report_kpi_dto import ReportKpiDto
 from .report_overview_dto import ReportOverviewDto
 from .report_period_dto import ReportPeriodDto
@@ -275,8 +277,6 @@ from .series_dto_kind import SeriesDtoKind
 from .series_dto_provider_code import SeriesDtoProviderCode
 from .series_list_provider_code import SeriesListProviderCode
 from .source_breakdown_dto import SourceBreakdownDto
-from .stale_opportunities_dto import StaleOpportunitiesDto
-from .stale_opportunity_item_dto import StaleOpportunityItemDto
 from .stock_forecast_dto import StockForecastDto
 from .stock_movement_list_dto import StockMovementListDto
 from .stock_movement_list_result import StockMovementListResult
@@ -286,9 +286,17 @@ from .supplier_info_ref_dto import SupplierInfoRefDto
 from .supplier_list_info_dto import SupplierListInfoDto
 from .tag_dto import TagDto
 from .task_detail_dto import TaskDetailDto
+from .task_dto import TaskDto
+from .task_dto_crm_custom_fields_type_0 import TaskDtoCrmCustomFieldsType0
+from .task_dto_custom_fields_type_0 import TaskDtoCustomFieldsType0
+from .task_link_dto import TaskLinkDto
+from .task_summary_dto import TaskSummaryDto
+from .task_summary_dto_custom_fields_type_0 import TaskSummaryDtoCustomFieldsType0
+from .ticket_summary_dto import TicketSummaryDto
+from .ticket_summary_dto_custom_fields_type_0 import TicketSummaryDtoCustomFieldsType0
+from .tickets_list_column_filters import TicketsListColumnFilters
 from .timeline_event_row import TimelineEventRow
 from .transcript_segment_dto import TranscriptSegmentDto
-from .unassigned_employee_dto import UnassignedEmployeeDto
 from .unit_ref_dto import UnitRefDto
 from .unknown_lot_report_dto import UnknownLotReportDto
 from .update_record_request import UpdateRecordRequest
@@ -309,12 +317,6 @@ __all__ = (
     "AttendanceRawPunchDto",
     "AudienceFilterDto",
     "BarcodeProductDto",
-    "BatchDeleteRecordsRequest",
-    "BatchUpdateItemRequest",
-    "BatchUpdateRecordsRequest",
-    "BookableClassMemberDto",
-    "BookableClassSubscriptionDto",
-    "BranchDto",
     "BrandRefDto",
     "CallFlowListResult",
     "CallFlowSummaryDto",
@@ -328,19 +330,18 @@ __all__ = (
     "CampaignsListStatus",
     "CampaignsListType",
     "CampaignSummaryDto",
+    "CancelOpenApiOrderRequest",
     "CatalogProductDto",
     "CatalogProductPagedDto",
     "CatalogProductVariantDto",
     "CatalogUnitConversionDto",
     "CategoryRefDto",
+    "CheckInActiveRentalDto",
     "CheckInDto",
     "CheckinLogDto",
     "CheckinLogDtoPagedResult",
     "CheckinLogDtoType",
     "CommentRequest",
-    "CompletedIntentDto",
-    "CompletedIntentDtoMetadataType0",
-    "ContactBranchLookupDto",
     "ContactChangeDto",
     "ContactChangesResult",
     "ContactChannelOriginDto",
@@ -348,47 +349,54 @@ __all__ = (
     "ContactDetailDto",
     "ContactDetailDtoCustomFieldsType0",
     "ContactFirstTouchDto",
-    "ContactListStatsDto",
-    "ContactListStatsDtoByContactStatusType0",
-    "ContactListStatsDtoByLifecycleStageType0",
-    "ContactListStatsDtoByTierType0",
-    "ContactsFacetsListResponse200",
-    "ContactsFacetsListResponse200AdditionalProperty",
     "ContactsListColumnFilters",
     "ContactSummaryDto",
     "ContactSummaryDtoCustomFieldsType0",
     "ContractCategoryDto",
     "ContractRelationDto",
+    "ContractsContractSummaryDto",
     "ContractSearchMatchDto",
+    "ContractsPagedResultOfContractSummaryDto",
     "ContractSummaryDto",
+    "ContractSummaryDtoBlockedReasonsType0",
+    "ConversationAdContextDto",
+    "ConversationsListChannelType",
+    "ConversationsListChannelTypesItem",
+    "ConversationsListKind",
+    "ConversationsListSalesStage",
+    "ConversationsListStatus",
+    "ConversationsListStatusesItem",
+    "ConversationSummaryDto",
+    "ConversationTagSummaryDto",
     "CreateContactRequest",
     "CreateContactRequestCustomFieldsType0",
     "CreateInstanceRequest",
     "CreateInstanceRequestFreeApproversType0",
     "CreateOpenApiOrderRequest",
+    "CreateOpenApiOrderRequestCustomFieldsType0",
+    "CreateOpenApiPreOrderRequest",
+    "CreateOpenApiPreOrderRequestCustomFieldsType0",
     "CreateRecordRequest",
     "CreateTaskRequest",
     "CreateTaskRequestCustomFieldsType0",
+    "CrmTasksListColumnFilters",
+    "CursorResultOfConversationSummaryDto",
     "CustomerListDto",
     "CustomerListDtoCustomFieldsType0",
     "CustomerListResult",
     "CustomerListSummaryDto",
     "CustomerProfileDto",
+    "CustomFieldOptionDto",
     "DailyClockRow",
     "DailyPlanDto",
     "DailyPlanDtoPagedResult",
-    "DailyPlanSuggestionDto",
     "DeletedProductDto",
     "DeliveryAddressDto",
-    "DmsMyDayPlanDto",
-    "DmsMyDayStopDto",
+    "DistrictDto",
     "EmailCampaignDto",
     "EmailCampaignDtoMergeTagsType0",
-    "EmailMergeVariableDto",
-    "EmailMergeVariableGroupDto",
     "EmailTemplateListDto",
     "EmployeeDeviceCredentialDto",
-    "EnrichmentSuggestionDto",
     "ExportOrdersResult",
     "FailureReasonDto",
     "FilterCondition",
@@ -399,6 +407,7 @@ __all__ = (
     "GoodsReceiptListSummaryDto",
     "GoodsReceiptsListColumnFilters",
     "GoogleIntegrationDto",
+    "ImportBatchRefDto",
     "InventoryItemDto",
     "InvoiceDetailDto",
     "InvoiceDto",
@@ -415,23 +424,18 @@ __all__ = (
     "ListRecordsRequest",
     "LocationRefDto",
     "LotExpiryReportDto",
-    "MemberByContactDto",
     "MemberDetailDto",
-    "MemberDuplicateCheckDto",
-    "MemberLookupDto",
-    "MemberStatsDto",
     "MemberSummaryDto",
-    "MemberTotalsDto",
     "MentionRequest",
     "MessageButtonDto",
     "MessageDto",
     "MessageMentionDto",
     "MessageReactionDto",
     "MoveOpportunityStageRequest",
-    "MyVisitDto",
-    "MyWeekDayDto",
-    "MyWeekRouteDto",
-    "MyWeekScheduleDto",
+    "OpenApiBranchDto",
+    "OpenApiConvertedOrderDto",
+    "OpenApiCustomerSourceDto",
+    "OpenApiCustomFieldDto",
     "OpenApiOrderCustomerRequest",
     "OpenApiOrderItemRequest",
     "OpenApiOrderShipmentDto",
@@ -441,7 +445,6 @@ __all__ = (
     "OpportunityDetailDto",
     "OpportunityDetailDtoCustomFieldsType0",
     "OpportunityForecastDto",
-    "OpportunityForecastStripDto",
     "OpportunityStatsDto",
     "OpportunitySummaryDto",
     "OpportunityTagDto",
@@ -450,6 +453,7 @@ __all__ = (
     "OrderChangesResult",
     "OrderDetailDto",
     "OrderDetailDtoCustomFieldsType0",
+    "OrderDiscountBreakdownDto",
     "OrderDiscountDto",
     "OrderItemComponentDto",
     "OrderItemDiscountDto",
@@ -472,6 +476,7 @@ __all__ = (
     "OrdersListColumnFilters",
     "OrderStatsDto",
     "OrderVatDto",
+    "OrderVoucherDto",
     "OutletAssignedRepDto",
     "OutletDto",
     "OutletDtoOutletStatus",
@@ -491,7 +496,11 @@ __all__ = (
     "PagedResultOfLotExpiryReportDto",
     "PagedResultOfMemberSummaryDto",
     "PagedResultOfOpportunitySummaryDto",
+    "PagedResultOfQuotationSummaryDto",
     "PagedResultOfRecordDto",
+    "PagedResultOfTaskDto",
+    "PagedResultOfTaskSummaryDto",
+    "PagedResultOfTicketSummaryDto",
     "PagedResultOfUnknownLotReportDto",
     "PagedResultOfWorkspaceActivityDto",
     "PagedSubscriptionsResult",
@@ -515,7 +524,6 @@ __all__ = (
     "PhoneNumberListResult",
     "PhoneNumbersListDirection",
     "PipelineStageDistributionDto",
-    "PipelineStageDto",
     "PreOrderChildOrderDto",
     "ProblemDetails",
     "ProductBranchStockDetailDto",
@@ -536,19 +544,21 @@ __all__ = (
     "ProviderConfigDtoConfigPublicType0",
     "ProviderConfigDtoInvoiceContext",
     "ProviderConfigDtoProviderCode",
-    "PtEligibleMemberDto",
-    "PtMemberServiceLineDto",
+    "ProvinceDto",
     "QueueListResult",
     "QueueSummaryDto",
+    "QuotationSummaryDto",
     "RecordCellConflictDto",
     "RecordColorRule",
     "RecordDto",
     "RecordFilter",
+    "RecordOpenApiOrderPaymentRequest",
     "RecordSort",
     "RecordUpdateResult",
     "ReferenceTypeBreakdownDto",
     "ReportByChannelDto",
     "ReportByDayDto",
+    "ReportExportStatusDto",
     "ReportKpiDto",
     "ReportOverviewDto",
     "ReportPeriodDto",
@@ -571,8 +581,6 @@ __all__ = (
     "SeriesDtoProviderCode",
     "SeriesListProviderCode",
     "SourceBreakdownDto",
-    "StaleOpportunitiesDto",
-    "StaleOpportunityItemDto",
     "StockForecastDto",
     "StockMovementListDto",
     "StockMovementListResult",
@@ -582,9 +590,17 @@ __all__ = (
     "SupplierListInfoDto",
     "TagDto",
     "TaskDetailDto",
+    "TaskDto",
+    "TaskDtoCrmCustomFieldsType0",
+    "TaskDtoCustomFieldsType0",
+    "TaskLinkDto",
+    "TaskSummaryDto",
+    "TaskSummaryDtoCustomFieldsType0",
+    "TicketsListColumnFilters",
+    "TicketSummaryDto",
+    "TicketSummaryDtoCustomFieldsType0",
     "TimelineEventRow",
     "TranscriptSegmentDto",
-    "UnassignedEmployeeDto",
     "UnitRefDto",
     "UnknownLotReportDto",
     "UpdateRecordRequest",

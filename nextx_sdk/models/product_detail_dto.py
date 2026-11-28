@@ -81,6 +81,8 @@ class ProductDetailDto:
     created_at: datetime.datetime | Unset = UNSET
     updated_at: datetime.datetime | Unset = UNSET
     custom_fields: None | ProductDetailDtoCustomFieldsType0 | Unset = UNSET
+    invoice_name: None | str | Unset = UNSET
+    purchase_price: float | None | Unset = UNSET
 
 
 
@@ -346,6 +348,18 @@ class ProductDetailDto:
         else:
             custom_fields = self.custom_fields
 
+        invoice_name: None | str | Unset
+        if isinstance(self.invoice_name, Unset):
+            invoice_name = UNSET
+        else:
+            invoice_name = self.invoice_name
+
+        purchase_price: float | None | Unset
+        if isinstance(self.purchase_price, Unset):
+            purchase_price = UNSET
+        else:
+            purchase_price = self.purchase_price
+
 
         field_dict: dict[str, Any] = {}
 
@@ -443,6 +457,10 @@ class ProductDetailDto:
             field_dict["updatedAt"] = updated_at
         if custom_fields is not UNSET:
             field_dict["customFields"] = custom_fields
+        if invoice_name is not UNSET:
+            field_dict["invoiceName"] = invoice_name
+        if purchase_price is not UNSET:
+            field_dict["purchasePrice"] = purchase_price
 
         return field_dict
 
@@ -911,6 +929,26 @@ class ProductDetailDto:
         custom_fields = _parse_custom_fields(d.pop("customFields", UNSET))
 
 
+        def _parse_invoice_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        invoice_name = _parse_invoice_name(d.pop("invoiceName", UNSET))
+
+
+        def _parse_purchase_price(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        purchase_price = _parse_purchase_price(d.pop("purchasePrice", UNSET))
+
+
         product_detail_dto = cls(
             id=id,
             code=code,
@@ -958,6 +996,8 @@ class ProductDetailDto:
             created_at=created_at,
             updated_at=updated_at,
             custom_fields=custom_fields,
+            invoice_name=invoice_name,
+            purchase_price=purchase_price,
         )
 
         return product_detail_dto

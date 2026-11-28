@@ -26,28 +26,35 @@ T = TypeVar("T", bound="MemberSummaryDto")
 class MemberSummaryDto:
     
 
-    id: UUID | Unset = UNSET
-    branch_id: UUID | Unset = UNSET
-    contact_id: UUID | Unset = UNSET
-    member_code: None | str | Unset = UNSET
-    full_name: None | str | Unset = UNSET
-    phone: None | str | Unset = UNSET
+    id: UUID
+    branch_id: UUID
+    contact_id: UUID
+    member_code: None | str
+    full_name: None | str
+    phone: None | str
+    joined_date: datetime.date
+    is_active: bool
+    created_at: datetime.datetime
+    is_group_membership: bool
+    training_all_branches: bool
+    total_sales: float
+    total_paid: float
+    total_debt: float
+    has_card_credential: bool
+    has_face_credential: bool
+    has_fingerprint_credential: bool
     email: None | str | Unset = UNSET
     avatar_url: None | str | Unset = UNSET
-    joined_date: datetime.date | Unset = UNSET
-    is_active: bool | Unset = UNSET
     active_subscription_type: None | str | Unset = UNSET
     active_subscription_start_date: datetime.date | None | Unset = UNSET
     active_subscription_end_date: datetime.date | None | Unset = UNSET
     source_id: None | Unset | UUID = UNSET
     source_name: None | str | Unset = UNSET
-    created_at: datetime.datetime | Unset = UNSET
     assigned_staff_id: None | Unset | UUID = UNSET
     assigned_staff_name: None | str | Unset = UNSET
     assigned_staff_code: None | str | Unset = UNSET
     date_of_birth: datetime.date | None | Unset = UNSET
     gender: None | str | Unset = UNSET
-    is_group_membership: bool | Unset = UNSET
     group_role: None | str | Unset = UNSET
     group_contract_code: None | str | Unset = UNSET
     group_package_name: None | str | Unset = UNSET
@@ -64,12 +71,8 @@ class MemberSummaryDto:
     class_expiry: datetime.date | None | Unset = UNSET
     pt_expiry: datetime.date | None | Unset = UNSET
     training_branch_names: list[str] | None | Unset = UNSET
-    training_all_branches: bool | Unset = UNSET
     member_display_status: None | str | Unset = UNSET
     tax_code: None | str | Unset = UNSET
-    total_sales: float | Unset = UNSET
-    total_paid: float | Unset = UNSET
-    total_debt: float | Unset = UNSET
     last_checkin_date: datetime.date | None | Unset = UNSET
     days_since_last_checkin: int | None | Unset = UNSET
     loyalty_tier_name: None | str | Unset = UNSET
@@ -87,44 +90,48 @@ class MemberSummaryDto:
     referrer_name: None | str | Unset = UNSET
     referrer_member_code: None | str | Unset = UNSET
     created_by_name: None | str | Unset = UNSET
-    has_card_credential: bool | Unset = UNSET
-    has_face_credential: bool | Unset = UNSET
-    has_fingerprint_credential: bool | Unset = UNSET
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
-        id: str | Unset = UNSET
-        if not isinstance(self.id, Unset):
-            id = str(self.id)
+        id = str(self.id)
 
-        branch_id: str | Unset = UNSET
-        if not isinstance(self.branch_id, Unset):
-            branch_id = str(self.branch_id)
+        branch_id = str(self.branch_id)
 
-        contact_id: str | Unset = UNSET
-        if not isinstance(self.contact_id, Unset):
-            contact_id = str(self.contact_id)
+        contact_id = str(self.contact_id)
 
-        member_code: None | str | Unset
-        if isinstance(self.member_code, Unset):
-            member_code = UNSET
-        else:
-            member_code = self.member_code
+        member_code: None | str
+        member_code = self.member_code
 
-        full_name: None | str | Unset
-        if isinstance(self.full_name, Unset):
-            full_name = UNSET
-        else:
-            full_name = self.full_name
+        full_name: None | str
+        full_name = self.full_name
 
-        phone: None | str | Unset
-        if isinstance(self.phone, Unset):
-            phone = UNSET
-        else:
-            phone = self.phone
+        phone: None | str
+        phone = self.phone
+
+        joined_date = self.joined_date.isoformat()
+
+        is_active = self.is_active
+
+        created_at = self.created_at.isoformat()
+
+        is_group_membership = self.is_group_membership
+
+        training_all_branches = self.training_all_branches
+
+        total_sales = self.total_sales
+
+        total_paid = self.total_paid
+
+        total_debt = self.total_debt
+
+        has_card_credential = self.has_card_credential
+
+        has_face_credential = self.has_face_credential
+
+        has_fingerprint_credential = self.has_fingerprint_credential
 
         email: None | str | Unset
         if isinstance(self.email, Unset):
@@ -137,12 +144,6 @@ class MemberSummaryDto:
             avatar_url = UNSET
         else:
             avatar_url = self.avatar_url
-
-        joined_date: str | Unset = UNSET
-        if not isinstance(self.joined_date, Unset):
-            joined_date = self.joined_date.isoformat()
-
-        is_active = self.is_active
 
         active_subscription_type: None | str | Unset
         if isinstance(self.active_subscription_type, Unset):
@@ -180,10 +181,6 @@ class MemberSummaryDto:
         else:
             source_name = self.source_name
 
-        created_at: str | Unset = UNSET
-        if not isinstance(self.created_at, Unset):
-            created_at = self.created_at.isoformat()
-
         assigned_staff_id: None | str | Unset
         if isinstance(self.assigned_staff_id, Unset):
             assigned_staff_id = UNSET
@@ -217,8 +214,6 @@ class MemberSummaryDto:
             gender = UNSET
         else:
             gender = self.gender
-
-        is_group_membership = self.is_group_membership
 
         group_role: None | str | Unset
         if isinstance(self.group_role, Unset):
@@ -326,8 +321,6 @@ class MemberSummaryDto:
         else:
             training_branch_names = self.training_branch_names
 
-        training_all_branches = self.training_all_branches
-
         member_display_status: None | str | Unset
         if isinstance(self.member_display_status, Unset):
             member_display_status = UNSET
@@ -339,12 +332,6 @@ class MemberSummaryDto:
             tax_code = UNSET
         else:
             tax_code = self.tax_code
-
-        total_sales = self.total_sales
-
-        total_paid = self.total_paid
-
-        total_debt = self.total_debt
 
         last_checkin_date: None | str | Unset
         if isinstance(self.last_checkin_date, Unset):
@@ -452,37 +439,32 @@ class MemberSummaryDto:
         else:
             created_by_name = self.created_by_name
 
-        has_card_credential = self.has_card_credential
-
-        has_face_credential = self.has_face_credential
-
-        has_fingerprint_credential = self.has_fingerprint_credential
-
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
+            "id": id,
+            "branchId": branch_id,
+            "contactId": contact_id,
+            "memberCode": member_code,
+            "fullName": full_name,
+            "phone": phone,
+            "joinedDate": joined_date,
+            "isActive": is_active,
+            "createdAt": created_at,
+            "isGroupMembership": is_group_membership,
+            "trainingAllBranches": training_all_branches,
+            "totalSales": total_sales,
+            "totalPaid": total_paid,
+            "totalDebt": total_debt,
+            "hasCardCredential": has_card_credential,
+            "hasFaceCredential": has_face_credential,
+            "hasFingerprintCredential": has_fingerprint_credential,
         })
-        if id is not UNSET:
-            field_dict["id"] = id
-        if branch_id is not UNSET:
-            field_dict["branchId"] = branch_id
-        if contact_id is not UNSET:
-            field_dict["contactId"] = contact_id
-        if member_code is not UNSET:
-            field_dict["memberCode"] = member_code
-        if full_name is not UNSET:
-            field_dict["fullName"] = full_name
-        if phone is not UNSET:
-            field_dict["phone"] = phone
         if email is not UNSET:
             field_dict["email"] = email
         if avatar_url is not UNSET:
             field_dict["avatarUrl"] = avatar_url
-        if joined_date is not UNSET:
-            field_dict["joinedDate"] = joined_date
-        if is_active is not UNSET:
-            field_dict["isActive"] = is_active
         if active_subscription_type is not UNSET:
             field_dict["activeSubscriptionType"] = active_subscription_type
         if active_subscription_start_date is not UNSET:
@@ -493,8 +475,6 @@ class MemberSummaryDto:
             field_dict["sourceId"] = source_id
         if source_name is not UNSET:
             field_dict["sourceName"] = source_name
-        if created_at is not UNSET:
-            field_dict["createdAt"] = created_at
         if assigned_staff_id is not UNSET:
             field_dict["assignedStaffId"] = assigned_staff_id
         if assigned_staff_name is not UNSET:
@@ -505,8 +485,6 @@ class MemberSummaryDto:
             field_dict["dateOfBirth"] = date_of_birth
         if gender is not UNSET:
             field_dict["gender"] = gender
-        if is_group_membership is not UNSET:
-            field_dict["isGroupMembership"] = is_group_membership
         if group_role is not UNSET:
             field_dict["groupRole"] = group_role
         if group_contract_code is not UNSET:
@@ -539,18 +517,10 @@ class MemberSummaryDto:
             field_dict["ptExpiry"] = pt_expiry
         if training_branch_names is not UNSET:
             field_dict["trainingBranchNames"] = training_branch_names
-        if training_all_branches is not UNSET:
-            field_dict["trainingAllBranches"] = training_all_branches
         if member_display_status is not UNSET:
             field_dict["memberDisplayStatus"] = member_display_status
         if tax_code is not UNSET:
             field_dict["taxCode"] = tax_code
-        if total_sales is not UNSET:
-            field_dict["totalSales"] = total_sales
-        if total_paid is not UNSET:
-            field_dict["totalPaid"] = total_paid
-        if total_debt is not UNSET:
-            field_dict["totalDebt"] = total_debt
         if last_checkin_date is not UNSET:
             field_dict["lastCheckinDate"] = last_checkin_date
         if days_since_last_checkin is not UNSET:
@@ -585,12 +555,6 @@ class MemberSummaryDto:
             field_dict["referrerMemberCode"] = referrer_member_code
         if created_by_name is not UNSET:
             field_dict["createdByName"] = created_by_name
-        if has_card_credential is not UNSET:
-            field_dict["hasCardCredential"] = has_card_credential
-        if has_face_credential is not UNSET:
-            field_dict["hasFaceCredential"] = has_face_credential
-        if has_fingerprint_credential is not UNSET:
-            field_dict["hasFingerprintCredential"] = has_fingerprint_credential
 
         return field_dict
 
@@ -599,65 +563,72 @@ class MemberSummaryDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        _id = d.pop("id", UNSET)
-        id: UUID | Unset
-        if isinstance(_id,  Unset):
-            id = UNSET
-        else:
-            id = UUID(_id)
+        id = UUID(d.pop("id"))
 
 
 
 
-        _branch_id = d.pop("branchId", UNSET)
-        branch_id: UUID | Unset
-        if isinstance(_branch_id,  Unset):
-            branch_id = UNSET
-        else:
-            branch_id = UUID(_branch_id)
+        branch_id = UUID(d.pop("branchId"))
 
 
 
 
-        _contact_id = d.pop("contactId", UNSET)
-        contact_id: UUID | Unset
-        if isinstance(_contact_id,  Unset):
-            contact_id = UNSET
-        else:
-            contact_id = UUID(_contact_id)
+        contact_id = UUID(d.pop("contactId"))
 
 
 
 
-        def _parse_member_code(data: object) -> None | str | Unset:
+        def _parse_member_code(data: object) -> None | str:
             if data is None:
                 return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
+            return cast(None | str, data)
 
-        member_code = _parse_member_code(d.pop("memberCode", UNSET))
+        member_code = _parse_member_code(d.pop("memberCode"))
 
 
-        def _parse_full_name(data: object) -> None | str | Unset:
+        def _parse_full_name(data: object) -> None | str:
             if data is None:
                 return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
+            return cast(None | str, data)
 
-        full_name = _parse_full_name(d.pop("fullName", UNSET))
+        full_name = _parse_full_name(d.pop("fullName"))
 
 
-        def _parse_phone(data: object) -> None | str | Unset:
+        def _parse_phone(data: object) -> None | str:
             if data is None:
                 return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
+            return cast(None | str, data)
 
-        phone = _parse_phone(d.pop("phone", UNSET))
+        phone = _parse_phone(d.pop("phone"))
 
+
+        joined_date = datetime.date.fromisoformat(d.pop("joinedDate"))
+
+
+
+
+        is_active = d.pop("isActive")
+
+        created_at = datetime.datetime.fromisoformat(d.pop("createdAt"))
+
+
+
+
+        is_group_membership = d.pop("isGroupMembership")
+
+        training_all_branches = d.pop("trainingAllBranches")
+
+        total_sales = d.pop("totalSales")
+
+        total_paid = d.pop("totalPaid")
+
+        total_debt = d.pop("totalDebt")
+
+        has_card_credential = d.pop("hasCardCredential")
+
+        has_face_credential = d.pop("hasFaceCredential")
+
+        has_fingerprint_credential = d.pop("hasFingerprintCredential")
 
         def _parse_email(data: object) -> None | str | Unset:
             if data is None:
@@ -678,18 +649,6 @@ class MemberSummaryDto:
 
         avatar_url = _parse_avatar_url(d.pop("avatarUrl", UNSET))
 
-
-        _joined_date = d.pop("joinedDate", UNSET)
-        joined_date: datetime.date | Unset
-        if isinstance(_joined_date,  Unset):
-            joined_date = UNSET
-        else:
-            joined_date = datetime.date.fromisoformat(_joined_date)
-
-
-
-
-        is_active = d.pop("isActive", UNSET)
 
         def _parse_active_subscription_type(data: object) -> None | str | Unset:
             if data is None:
@@ -771,16 +730,6 @@ class MemberSummaryDto:
         source_name = _parse_source_name(d.pop("sourceName", UNSET))
 
 
-        _created_at = d.pop("createdAt", UNSET)
-        created_at: datetime.datetime | Unset
-        if isinstance(_created_at,  Unset):
-            created_at = UNSET
-        else:
-            created_at = datetime.datetime.fromisoformat(_created_at)
-
-
-
-
         def _parse_assigned_staff_id(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
@@ -850,8 +799,6 @@ class MemberSummaryDto:
 
         gender = _parse_gender(d.pop("gender", UNSET))
 
-
-        is_group_membership = d.pop("isGroupMembership", UNSET)
 
         def _parse_group_role(data: object) -> None | str | Unset:
             if data is None:
@@ -1051,8 +998,6 @@ class MemberSummaryDto:
         training_branch_names = _parse_training_branch_names(d.pop("trainingBranchNames", UNSET))
 
 
-        training_all_branches = d.pop("trainingAllBranches", UNSET)
-
         def _parse_member_display_status(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -1072,12 +1017,6 @@ class MemberSummaryDto:
 
         tax_code = _parse_tax_code(d.pop("taxCode", UNSET))
 
-
-        total_sales = d.pop("totalSales", UNSET)
-
-        total_paid = d.pop("totalPaid", UNSET)
-
-        total_debt = d.pop("totalDebt", UNSET)
 
         def _parse_last_checkin_date(data: object) -> datetime.date | None | Unset:
             if data is None:
@@ -1269,12 +1208,6 @@ class MemberSummaryDto:
         created_by_name = _parse_created_by_name(d.pop("createdByName", UNSET))
 
 
-        has_card_credential = d.pop("hasCardCredential", UNSET)
-
-        has_face_credential = d.pop("hasFaceCredential", UNSET)
-
-        has_fingerprint_credential = d.pop("hasFingerprintCredential", UNSET)
-
         member_summary_dto = cls(
             id=id,
             branch_id=branch_id,
@@ -1282,22 +1215,29 @@ class MemberSummaryDto:
             member_code=member_code,
             full_name=full_name,
             phone=phone,
-            email=email,
-            avatar_url=avatar_url,
             joined_date=joined_date,
             is_active=is_active,
+            created_at=created_at,
+            is_group_membership=is_group_membership,
+            training_all_branches=training_all_branches,
+            total_sales=total_sales,
+            total_paid=total_paid,
+            total_debt=total_debt,
+            has_card_credential=has_card_credential,
+            has_face_credential=has_face_credential,
+            has_fingerprint_credential=has_fingerprint_credential,
+            email=email,
+            avatar_url=avatar_url,
             active_subscription_type=active_subscription_type,
             active_subscription_start_date=active_subscription_start_date,
             active_subscription_end_date=active_subscription_end_date,
             source_id=source_id,
             source_name=source_name,
-            created_at=created_at,
             assigned_staff_id=assigned_staff_id,
             assigned_staff_name=assigned_staff_name,
             assigned_staff_code=assigned_staff_code,
             date_of_birth=date_of_birth,
             gender=gender,
-            is_group_membership=is_group_membership,
             group_role=group_role,
             group_contract_code=group_contract_code,
             group_package_name=group_package_name,
@@ -1314,12 +1254,8 @@ class MemberSummaryDto:
             class_expiry=class_expiry,
             pt_expiry=pt_expiry,
             training_branch_names=training_branch_names,
-            training_all_branches=training_all_branches,
             member_display_status=member_display_status,
             tax_code=tax_code,
-            total_sales=total_sales,
-            total_paid=total_paid,
-            total_debt=total_debt,
             last_checkin_date=last_checkin_date,
             days_since_last_checkin=days_since_last_checkin,
             loyalty_tier_name=loyalty_tier_name,
@@ -1337,9 +1273,6 @@ class MemberSummaryDto:
             referrer_name=referrer_name,
             referrer_member_code=referrer_member_code,
             created_by_name=created_by_name,
-            has_card_credential=has_card_credential,
-            has_face_credential=has_face_credential,
-            has_fingerprint_credential=has_fingerprint_credential,
         )
 
         return member_summary_dto

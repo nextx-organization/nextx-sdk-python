@@ -56,7 +56,6 @@ class GoodsReceiptListDto:
     payment_breakdown: list[PaymentRowDto] | None | Unset = UNSET
     has_returnable_lines: bool | Unset = UNSET
     return_status: None | str | Unset = UNSET
-    import_cost_total: float | Unset = UNSET
     notes: None | str | Unset = UNSET
     posted_at: datetime.datetime | None | Unset = UNSET
     supplier_info: SupplierListInfoDto | Unset = UNSET
@@ -196,8 +195,6 @@ class GoodsReceiptListDto:
         else:
             return_status = self.return_status
 
-        import_cost_total = self.import_cost_total
-
         notes: None | str | Unset
         if isinstance(self.notes, Unset):
             notes = UNSET
@@ -281,8 +278,6 @@ class GoodsReceiptListDto:
             field_dict["hasReturnableLines"] = has_returnable_lines
         if return_status is not UNSET:
             field_dict["returnStatus"] = return_status
-        if import_cost_total is not UNSET:
-            field_dict["importCostTotal"] = import_cost_total
         if notes is not UNSET:
             field_dict["notes"] = notes
         if posted_at is not UNSET:
@@ -536,8 +531,6 @@ class GoodsReceiptListDto:
         return_status = _parse_return_status(d.pop("returnStatus", UNSET))
 
 
-        import_cost_total = d.pop("importCostTotal", UNSET)
-
         def _parse_notes(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -616,7 +609,6 @@ class GoodsReceiptListDto:
             payment_breakdown=payment_breakdown,
             has_returnable_lines=has_returnable_lines,
             return_status=return_status,
-            import_cost_total=import_cost_total,
             notes=notes,
             posted_at=posted_at,
             supplier_info=supplier_info,
