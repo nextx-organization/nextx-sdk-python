@@ -11,6 +11,8 @@ from ..types import UNSET, Unset
 from ..types import UNSET, Unset
 from typing import cast
 
+if TYPE_CHECKING:
+  from ..models.open_api_shipment_event_dto import OpenApiShipmentEventDto
 
 
 
@@ -29,12 +31,16 @@ class OpenApiOrderShipmentDto:
     status: None | str | Unset = UNSET
     shipping_fee: float | Unset = UNSET
     cod_amount: float | None | Unset = UNSET
+    status_text: None | str | Unset = UNSET
+    tracking_url: None | str | Unset = UNSET
+    events: list[OpenApiShipmentEventDto] | None | Unset = UNSET
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.open_api_shipment_event_dto import OpenApiShipmentEventDto # noqa: PLC0415
         carrier_code: None | str | Unset
         if isinstance(self.carrier_code, Unset):
             carrier_code = UNSET
@@ -61,6 +67,31 @@ class OpenApiOrderShipmentDto:
         else:
             cod_amount = self.cod_amount
 
+        status_text: None | str | Unset
+        if isinstance(self.status_text, Unset):
+            status_text = UNSET
+        else:
+            status_text = self.status_text
+
+        tracking_url: None | str | Unset
+        if isinstance(self.tracking_url, Unset):
+            tracking_url = UNSET
+        else:
+            tracking_url = self.tracking_url
+
+        events: list[dict[str, Any]] | None | Unset
+        if isinstance(self.events, Unset):
+            events = UNSET
+        elif isinstance(self.events, list):
+            events = []
+            for events_type_0_item_data in self.events:
+                events_type_0_item = events_type_0_item_data.to_dict()
+                events.append(events_type_0_item)
+
+
+        else:
+            events = self.events
+
 
         field_dict: dict[str, Any] = {}
 
@@ -76,6 +107,12 @@ class OpenApiOrderShipmentDto:
             field_dict["shippingFee"] = shipping_fee
         if cod_amount is not UNSET:
             field_dict["codAmount"] = cod_amount
+        if status_text is not UNSET:
+            field_dict["statusText"] = status_text
+        if tracking_url is not UNSET:
+            field_dict["trackingUrl"] = tracking_url
+        if events is not UNSET:
+            field_dict["events"] = events
 
         return field_dict
 
@@ -83,6 +120,7 @@ class OpenApiOrderShipmentDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.open_api_shipment_event_dto import OpenApiShipmentEventDto # noqa: PLC0415
         d = dict(src_dict)
         def _parse_carrier_code(data: object) -> None | str | Unset:
             if data is None:
@@ -126,12 +164,60 @@ class OpenApiOrderShipmentDto:
         cod_amount = _parse_cod_amount(d.pop("codAmount", UNSET))
 
 
+        def _parse_status_text(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        status_text = _parse_status_text(d.pop("statusText", UNSET))
+
+
+        def _parse_tracking_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        tracking_url = _parse_tracking_url(d.pop("trackingUrl", UNSET))
+
+
+        def _parse_events(data: object) -> list[OpenApiShipmentEventDto] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                events_type_0 = []
+                _events_type_0 = data
+                for events_type_0_item_data in (_events_type_0):
+                    events_type_0_item = OpenApiShipmentEventDto.from_dict(events_type_0_item_data)
+
+
+
+                    events_type_0.append(events_type_0_item)
+
+                return events_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[OpenApiShipmentEventDto] | None | Unset, data)
+
+        events = _parse_events(d.pop("events", UNSET))
+
+
         open_api_order_shipment_dto = cls(
             carrier_code=carrier_code,
             tracking_code=tracking_code,
             status=status,
             shipping_fee=shipping_fee,
             cod_amount=cod_amount,
+            status_text=status_text,
+            tracking_url=tracking_url,
+            events=events,
         )
 
         return open_api_order_shipment_dto

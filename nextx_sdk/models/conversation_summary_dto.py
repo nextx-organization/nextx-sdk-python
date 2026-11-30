@@ -91,6 +91,10 @@ class ConversationSummaryDto:
     bot_help_needed_at: datetime.datetime | None | Unset = UNSET
     bot_help_reason: None | str | Unset = UNSET
     follow_up_ended_at: datetime.datetime | None | Unset = UNSET
+    zalo_consent_status: None | str | Unset = UNSET
+    zalo_consent_until: datetime.datetime | None | Unset = UNSET
+    zalo_consent_expires_at: datetime.datetime | None | Unset = UNSET
+    zalo_phone_only: bool | Unset = UNSET
 
 
 
@@ -454,6 +458,30 @@ class ConversationSummaryDto:
         else:
             follow_up_ended_at = self.follow_up_ended_at
 
+        zalo_consent_status: None | str | Unset
+        if isinstance(self.zalo_consent_status, Unset):
+            zalo_consent_status = UNSET
+        else:
+            zalo_consent_status = self.zalo_consent_status
+
+        zalo_consent_until: None | str | Unset
+        if isinstance(self.zalo_consent_until, Unset):
+            zalo_consent_until = UNSET
+        elif isinstance(self.zalo_consent_until, datetime.datetime):
+            zalo_consent_until = self.zalo_consent_until.isoformat()
+        else:
+            zalo_consent_until = self.zalo_consent_until
+
+        zalo_consent_expires_at: None | str | Unset
+        if isinstance(self.zalo_consent_expires_at, Unset):
+            zalo_consent_expires_at = UNSET
+        elif isinstance(self.zalo_consent_expires_at, datetime.datetime):
+            zalo_consent_expires_at = self.zalo_consent_expires_at.isoformat()
+        else:
+            zalo_consent_expires_at = self.zalo_consent_expires_at
+
+        zalo_phone_only = self.zalo_phone_only
+
 
         field_dict: dict[str, Any] = {}
 
@@ -583,6 +611,14 @@ class ConversationSummaryDto:
             field_dict["botHelpReason"] = bot_help_reason
         if follow_up_ended_at is not UNSET:
             field_dict["followUpEndedAt"] = follow_up_ended_at
+        if zalo_consent_status is not UNSET:
+            field_dict["zaloConsentStatus"] = zalo_consent_status
+        if zalo_consent_until is not UNSET:
+            field_dict["zaloConsentUntil"] = zalo_consent_until
+        if zalo_consent_expires_at is not UNSET:
+            field_dict["zaloConsentExpiresAt"] = zalo_consent_expires_at
+        if zalo_phone_only is not UNSET:
+            field_dict["zaloPhoneOnly"] = zalo_phone_only
 
         return field_dict
 
@@ -1272,6 +1308,58 @@ class ConversationSummaryDto:
         follow_up_ended_at = _parse_follow_up_ended_at(d.pop("followUpEndedAt", UNSET))
 
 
+        def _parse_zalo_consent_status(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        zalo_consent_status = _parse_zalo_consent_status(d.pop("zaloConsentStatus", UNSET))
+
+
+        def _parse_zalo_consent_until(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                zalo_consent_until_type_0 = datetime.datetime.fromisoformat(data)
+
+
+
+                return zalo_consent_until_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        zalo_consent_until = _parse_zalo_consent_until(d.pop("zaloConsentUntil", UNSET))
+
+
+        def _parse_zalo_consent_expires_at(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                zalo_consent_expires_at_type_0 = datetime.datetime.fromisoformat(data)
+
+
+
+                return zalo_consent_expires_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        zalo_consent_expires_at = _parse_zalo_consent_expires_at(d.pop("zaloConsentExpiresAt", UNSET))
+
+
+        zalo_phone_only = d.pop("zaloPhoneOnly", UNSET)
+
         conversation_summary_dto = cls(
             id=id,
             contact_name=contact_name,
@@ -1335,6 +1423,10 @@ class ConversationSummaryDto:
             bot_help_needed_at=bot_help_needed_at,
             bot_help_reason=bot_help_reason,
             follow_up_ended_at=follow_up_ended_at,
+            zalo_consent_status=zalo_consent_status,
+            zalo_consent_until=zalo_consent_until,
+            zalo_consent_expires_at=zalo_consent_expires_at,
+            zalo_phone_only=zalo_phone_only,
         )
 
         return conversation_summary_dto

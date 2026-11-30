@@ -60,6 +60,7 @@ class CustomerListDto:
     advance_remaining: float | Unset = UNSET
     net_debt: float | Unset = UNSET
     branch_id: None | Unset | UUID = UNSET
+    invoice_name: None | str | Unset = UNSET
 
 
 
@@ -235,6 +236,12 @@ class CustomerListDto:
         else:
             branch_id = self.branch_id
 
+        invoice_name: None | str | Unset
+        if isinstance(self.invoice_name, Unset):
+            invoice_name = UNSET
+        else:
+            invoice_name = self.invoice_name
+
 
         field_dict: dict[str, Any] = {}
 
@@ -304,6 +311,8 @@ class CustomerListDto:
             field_dict["netDebt"] = net_debt
         if branch_id is not UNSET:
             field_dict["branchId"] = branch_id
+        if invoice_name is not UNSET:
+            field_dict["invoiceName"] = invoice_name
 
         return field_dict
 
@@ -639,6 +648,16 @@ class CustomerListDto:
         branch_id = _parse_branch_id(d.pop("branchId", UNSET))
 
 
+        def _parse_invoice_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        invoice_name = _parse_invoice_name(d.pop("invoiceName", UNSET))
+
+
         customer_list_dto = cls(
             id=id,
             customer_code=customer_code,
@@ -672,6 +691,7 @@ class CustomerListDto:
             advance_remaining=advance_remaining,
             net_debt=net_debt,
             branch_id=branch_id,
+            invoice_name=invoice_name,
         )
 
         return customer_list_dto
