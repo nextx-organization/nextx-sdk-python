@@ -136,6 +136,7 @@ from .open_api_order_customer_request import OpenApiOrderCustomerRequest
 from .open_api_order_item_request import OpenApiOrderItemRequest
 from .open_api_order_shipment_dto import OpenApiOrderShipmentDto
 from .open_api_order_status_dto import OpenApiOrderStatusDto
+from .open_api_shipment_event_dto import OpenApiShipmentEventDto
 from .opportunity_change_dto import OpportunityChangeDto
 from .opportunity_changes_result import OpportunityChangesResult
 from .opportunity_detail_dto import OpportunityDetailDto
@@ -440,6 +441,7 @@ __all__ = (
     "OpenApiOrderItemRequest",
     "OpenApiOrderShipmentDto",
     "OpenApiOrderStatusDto",
+    "OpenApiShipmentEventDto",
     "OpportunityChangeDto",
     "OpportunityChangesResult",
     "OpportunityDetailDto",
