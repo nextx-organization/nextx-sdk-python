@@ -27,17 +27,29 @@ class EmployeeDeviceCredentialDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     employee_id: UUID | Unset = UNSET
+    """ Id nhân viên """
     device_id: UUID | Unset = UNSET
+    """ Id thiết bị """
     device_user_id: None | str | Unset = UNSET
+    """ Mã người dùng trên máy """
     credential_type: None | str | Unset = UNSET
+    """ Cách nhận diện: `FACE`, `FINGERPRINT`, `CARD`, `QR_CODE`, `MIFARE` """
     finger_index: int | None | Unset = UNSET
+    """ Ngón tay thứ mấy """
     device_vendor: None | str | Unset = UNSET
+    """ Hãng thiết bị """
     sync_status: None | str | Unset = UNSET
+    """ Trạng thái đồng bộ """
     synced_at: datetime.datetime | None | Unset = UNSET
+    """ Đồng bộ lúc """
     sync_error: None | str | Unset = UNSET
+    """ Lỗi đồng bộ """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
     device_name: None | str | Unset = UNSET
+    """ Tên thiết bị """
 
 
 

@@ -24,12 +24,19 @@ class OrderDiscountBreakdownDto:
     
 
     line_manual: float | Unset = UNSET
+    """ Giảm tay trên dòng, VND """
     line_promo: float | Unset = UNSET
+    """ Khuyến mãi trên dòng, VND """
     order_promo: float | Unset = UNSET
+    """ Khuyến mãi cả đơn, VND """
     voucher: float | Unset = UNSET
+    """ Giảm bằng mã, VND """
     order_manual: float | Unset = UNSET
+    """ Giảm tay cả đơn, VND """
     points: float | Unset = UNSET
+    """ Số điểm """
     total: float | Unset = UNSET
+    """ Tổng cộng """
 
 
 

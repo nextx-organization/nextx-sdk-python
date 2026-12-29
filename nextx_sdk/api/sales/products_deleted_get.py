@@ -83,9 +83,7 @@ def sync_detailed(
     page_size: int | Unset = 50,
 
 ) -> Response[PagedResultOfDeletedProductDto]:
-    """ Danh sách sản phẩm đã xóa
-
-     Lấy sản phẩm đã soft delete. Hỗ trợ tìm kiếm theo tên/SKU. Mặc định sắp xếp theo ngày xóa mới nhất.
+    """ Sản phẩm đã xoá mềm.
 
     Args:
         search (str | Unset):
@@ -125,9 +123,7 @@ def sync(
     page_size: int | Unset = 50,
 
 ) -> PagedResultOfDeletedProductDto | None:
-    """ Danh sách sản phẩm đã xóa
-
-     Lấy sản phẩm đã soft delete. Hỗ trợ tìm kiếm theo tên/SKU. Mặc định sắp xếp theo ngày xóa mới nhất.
+    """ Sản phẩm đã xoá mềm.
 
     Args:
         search (str | Unset):
@@ -162,9 +158,7 @@ async def asyncio_detailed(
     page_size: int | Unset = 50,
 
 ) -> Response[PagedResultOfDeletedProductDto]:
-    """ Danh sách sản phẩm đã xóa
-
-     Lấy sản phẩm đã soft delete. Hỗ trợ tìm kiếm theo tên/SKU. Mặc định sắp xếp theo ngày xóa mới nhất.
+    """ Sản phẩm đã xoá mềm.
 
     Args:
         search (str | Unset):
@@ -204,9 +198,7 @@ async def asyncio(
     page_size: int | Unset = 50,
 
 ) -> PagedResultOfDeletedProductDto | None:
-    """ Danh sách sản phẩm đã xóa
-
-     Lấy sản phẩm đã soft delete. Hỗ trợ tìm kiếm theo tên/SKU. Mặc định sắp xếp theo ngày xóa mới nhất.
+    """ Sản phẩm đã xoá mềm.
 
     Args:
         search (str | Unset):

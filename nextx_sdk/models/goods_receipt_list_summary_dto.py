@@ -24,8 +24,11 @@ class GoodsReceiptListSummaryDto:
     
 
     total_amount: float | Unset = UNSET
+    """ Tổng tiền, VND """
     total_paid: float | Unset = UNSET
+    """ Tổng đã trả, VND """
     total_debt: float | Unset = UNSET
+    """ Tổng nợ, VND """
 
 
 

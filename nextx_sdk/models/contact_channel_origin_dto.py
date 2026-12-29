@@ -25,8 +25,11 @@ class ContactChannelOriginDto:
     
 
     channel_type: None | str | Unset = UNSET
+    """ Loại kênh """
     channel_account_name: None | str | Unset = UNSET
+    """ Tên tài khoản kênh """
     other_account_count: int | Unset = UNSET
+    """ Số tài khoản khác của cùng khách """
 
 
 

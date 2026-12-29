@@ -26,11 +26,17 @@ class ContractCategoryDto:
     
 
     id: UUID
+    """ Id bản ghi """
     name: None | str
+    """ Tên """
     is_system: bool
+    """ Có sẵn của hệ thống """
     description: None | str | Unset = UNSET
+    """ Mô tả """
     color: None | str | Unset = UNSET
+    """ Màu hiển thị """
     code: None | str | Unset = UNSET
+    """ Mã """
 
 
 

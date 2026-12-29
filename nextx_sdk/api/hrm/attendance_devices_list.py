@@ -76,10 +76,7 @@ def sync_detailed(
     include_inactive: bool | Unset = UNSET,
 
 ) -> Response[list[AttendanceDeviceDto]]:
-    """ Danh sách thiết bị chấm công
-
-     Mặc định chỉ máy ĐANG dùng. includeInactive=true trả thêm máy đã Ngừng sử dụng (bình thường bị query
-    filter giấu) — để màn quản trị bật lại hoặc xóa hẳn chúng.
+    """ Liệt kê thiết bị chấm công.
 
     Args:
         include_inactive (bool | Unset):
@@ -110,10 +107,7 @@ def sync(
     include_inactive: bool | Unset = UNSET,
 
 ) -> list[AttendanceDeviceDto] | None:
-    """ Danh sách thiết bị chấm công
-
-     Mặc định chỉ máy ĐANG dùng. includeInactive=true trả thêm máy đã Ngừng sử dụng (bình thường bị query
-    filter giấu) — để màn quản trị bật lại hoặc xóa hẳn chúng.
+    """ Liệt kê thiết bị chấm công.
 
     Args:
         include_inactive (bool | Unset):
@@ -139,10 +133,7 @@ async def asyncio_detailed(
     include_inactive: bool | Unset = UNSET,
 
 ) -> Response[list[AttendanceDeviceDto]]:
-    """ Danh sách thiết bị chấm công
-
-     Mặc định chỉ máy ĐANG dùng. includeInactive=true trả thêm máy đã Ngừng sử dụng (bình thường bị query
-    filter giấu) — để màn quản trị bật lại hoặc xóa hẳn chúng.
+    """ Liệt kê thiết bị chấm công.
 
     Args:
         include_inactive (bool | Unset):
@@ -173,10 +164,7 @@ async def asyncio(
     include_inactive: bool | Unset = UNSET,
 
 ) -> list[AttendanceDeviceDto] | None:
-    """ Danh sách thiết bị chấm công
-
-     Mặc định chỉ máy ĐANG dùng. includeInactive=true trả thêm máy đã Ngừng sử dụng (bình thường bị query
-    filter giấu) — để màn quản trị bật lại hoặc xóa hẳn chúng.
+    """ Liệt kê thiết bị chấm công.
 
     Args:
         include_inactive (bool | Unset):

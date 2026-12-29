@@ -24,11 +24,17 @@ class ReportKpiDto:
     
 
     total_sent: int | Unset = UNSET
+    """ Tổng số đã gửi """
     delivered_rate: float | Unset = UNSET
+    """ Tỷ lệ tới nơi, % """
     open_rate: float | Unset = UNSET
+    """ Tỷ lệ mở, % """
     click_rate: float | Unset = UNSET
+    """ Tỷ lệ bấm, % """
     conversion_rate: float | Unset = UNSET
+    """ Tỷ lệ chuyển đổi, % """
     revenue: float | Unset = UNSET
+    """ Doanh thu, VND """
 
 
 

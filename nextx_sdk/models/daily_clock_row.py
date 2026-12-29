@@ -27,14 +27,23 @@ class DailyClockRow:
     
 
     employee_id: UUID | Unset = UNSET
+    """ Id nhân viên """
     employee_code: None | str | Unset = UNSET
+    """ Mã nhân viên """
     employee_name: None | str | Unset = UNSET
+    """ Tên nhân viên """
     date: datetime.date | Unset = UNSET
+    """ Ngày """
     first_in: datetime.datetime | None | Unset = UNSET
+    """ Lượt vào đầu tiên """
     last_out: datetime.datetime | None | Unset = UNSET
+    """ Lượt ra cuối cùng """
     scan_count: int | Unset = UNSET
+    """ Số lượt quét """
     manual_entry_count: int | Unset = UNSET
+    """ Số lượt nhập tay """
     sources: None | str | Unset = UNSET
+    """ Các nguồn """
 
 
 

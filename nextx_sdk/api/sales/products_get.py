@@ -71,7 +71,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[ProblemDetails | ProductDetailDto]:
-    """ Chi tiết sản phẩm
+    """ Chi tiết sản phẩm.
 
     Args:
         id (UUID):
@@ -102,7 +102,7 @@ def sync(
     client: AuthenticatedClient | Client,
 
 ) -> ProblemDetails | ProductDetailDto | None:
-    """ Chi tiết sản phẩm
+    """ Chi tiết sản phẩm.
 
     Args:
         id (UUID):
@@ -128,7 +128,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[ProblemDetails | ProductDetailDto]:
-    """ Chi tiết sản phẩm
+    """ Chi tiết sản phẩm.
 
     Args:
         id (UUID):
@@ -159,7 +159,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
 
 ) -> ProblemDetails | ProductDetailDto | None:
-    """ Chi tiết sản phẩm
+    """ Chi tiết sản phẩm.
 
     Args:
         id (UUID):

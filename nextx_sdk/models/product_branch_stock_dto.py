@@ -27,14 +27,23 @@ class ProductBranchStockDto:
     
 
     branch_id: UUID | Unset = UNSET
+    """ Id chi nhánh """
     branch_name: None | str | Unset = UNSET
+    """ Tên chi nhánh """
     on_hand: float | Unset = UNSET
+    """ Tồn thực tế """
     reserved: float | Unset = UNSET
+    """ Số đã giữ """
     available: float | Unset = UNSET
+    """ Số người sẵn sàng nhận cuộc """
     sold: float | Unset = UNSET
+    """ Số đã bán """
     incoming: float | Unset = UNSET
+    """ Số đang về """
     days_until_stockout: int | None | Unset = UNSET
+    """ Số ngày đến khi hết hàng """
     estimated_stockout_date: datetime.datetime | None | Unset = UNSET
+    """ Ngày dự kiến hết hàng """
 
 
 

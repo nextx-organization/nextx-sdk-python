@@ -27,17 +27,29 @@ class UnknownLotReportDto:
     
 
     product_id: UUID | Unset = UNSET
+    """ Id sản phẩm """
     product_code: None | str | Unset = UNSET
+    """ Mã sản phẩm """
     product_name: None | str | Unset = UNSET
+    """ Tên sản phẩm """
     branch_id: None | Unset | UUID = UNSET
+    """ Id chi nhánh """
     remaining_quantity: float | Unset = UNSET
+    """ Số còn lại """
     sold_quantity: float | Unset = UNSET
+    """ Số đã bán """
     last_sold_at: datetime.datetime | None | Unset = UNSET
+    """ Bán gần nhất lúc """
     category_id: None | Unset | UUID = UNSET
+    """ Id danh mục """
     category_name: None | str | Unset = UNSET
+    """ Tên danh mục """
     sku_code: None | str | Unset = UNSET
+    """ Mã hàng """
     selling_price: float | None | Unset = UNSET
+    """ Giá bán, VND """
     purchase_price: float | None | Unset = UNSET
+    """ Giá nhập, VND """
 
 
 

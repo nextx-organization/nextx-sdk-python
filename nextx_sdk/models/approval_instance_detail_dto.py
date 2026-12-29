@@ -30,7 +30,9 @@ class ApprovalInstanceDetailDto:
 
     instance: ApprovalInstanceDto | Unset = UNSET
     tasks: list[ApprovalTaskDto] | None | Unset = UNSET
+    """ Các việc """
     timeline: list[ApprovalTimelineDto] | None | Unset = UNSET
+    """ Dòng thời gian """
 
 
 

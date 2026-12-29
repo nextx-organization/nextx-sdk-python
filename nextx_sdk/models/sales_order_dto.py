@@ -29,39 +29,73 @@ class SalesOrderDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     order_code: None | str | Unset = UNSET
+    """ Mã đơn hàng """
     status: None | str | Unset = UNSET
+    """ Trạng thái """
     total_amount: float | Unset = UNSET
+    """ Tổng tiền, VND """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
     payment_method: None | str | Unset = UNSET
+    """ Cách thanh toán """
     payment_status: None | str | Unset = UNSET
+    """ Tình trạng thanh toán: `UNPAID` chưa trả, `PARTIAL` một phần, `PAID` đủ """
     branch_id: None | Unset | UUID = UNSET
+    """ Id chi nhánh """
     branch_name: None | str | Unset = UNSET
+    """ Tên chi nhánh """
     assigned_to: None | Unset | UUID = UNSET
+    """ Id người phụ trách """
     assigned_to_name: None | str | Unset = UNSET
+    """ Tên người phụ trách """
     crm_contact_id: None | Unset | UUID = UNSET
+    """ Id khách hàng trong CRM """
     contact_name: None | str | Unset = UNSET
+    """ Tên khách """
     order_type: None | str | Unset = UNSET
+    """ Loại đơn, ví dụ `SALE` đơn bán, `PRE_ORDER` đơn đặt """
     outlet_id: None | Unset | UUID = UNSET
+    """ Id điểm bán """
     outlet_name: None | str | Unset = UNSET
+    """ Tên điểm bán """
     deposit_amount: float | Unset = UNSET
+    """ Tiền đặt cọc, VND """
     expected_delivery_date: datetime.datetime | None | Unset = UNSET
+    """ Ngày giao dự kiến """
     paid_amount: float | None | Unset = UNSET
+    """ Số tiền đã trả, VND """
     debt_amount: float | None | Unset = UNSET
+    """ Số tiền còn nợ, VND """
     item_count: int | None | Unset = UNSET
+    """ Số dòng hàng """
     subtotal: float | Unset = UNSET
+    """ Tạm tính, VND """
     discount_amount: float | Unset = UNSET
+    """ Tiền giảm giá, VND """
     tax_amount: float | Unset = UNSET
+    """ Tiền thuế, VND """
     shipping_fee: float | Unset = UNSET
+    """ Phí giao hàng, VND """
     total_quantity: float | Unset = UNSET
+    """ Tổng số lượng """
     customer_code: None | str | Unset = UNSET
+    """ Mã khách hàng """
     delivery_employee_id: None | Unset | UUID = UNSET
+    """ Id nhân viên giao hàng """
     delivery_employee_name: None | str | Unset = UNSET
+    """ Tên nhân viên giao """
     delivery_id: None | Unset | UUID = UNSET
+    """ Id phiếu giao """
     delivery_status: None | str | Unset = UNSET
+    """ Trạng thái giao """
     delivered_at: datetime.datetime | None | Unset = UNSET
+    """ Giao xong lúc """
     last_payment_date: datetime.datetime | None | Unset = UNSET
+    """ Thanh toán gần nhất """
     payments: list[SalesOrderPaymentDto] | None | Unset = UNSET
+    """ Các lần thanh toán """
 
 
 

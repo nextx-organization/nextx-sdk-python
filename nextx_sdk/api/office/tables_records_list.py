@@ -75,7 +75,7 @@ def sync_detailed(
     body: ListRecordsRequest | Unset = UNSET,
 
 ) -> Response[PagedResultOfRecordDto]:
-    """ Liệt kê record (phân trang + filter có cấu trúc trong body)
+    """ Liệt kê record trong 1 table.
 
     Args:
         table_id (UUID):
@@ -109,7 +109,7 @@ def sync(
     body: ListRecordsRequest | Unset = UNSET,
 
 ) -> PagedResultOfRecordDto | None:
-    """ Liệt kê record (phân trang + filter có cấu trúc trong body)
+    """ Liệt kê record trong 1 table.
 
     Args:
         table_id (UUID):
@@ -138,7 +138,7 @@ async def asyncio_detailed(
     body: ListRecordsRequest | Unset = UNSET,
 
 ) -> Response[PagedResultOfRecordDto]:
-    """ Liệt kê record (phân trang + filter có cấu trúc trong body)
+    """ Liệt kê record trong 1 table.
 
     Args:
         table_id (UUID):
@@ -172,7 +172,7 @@ async def asyncio(
     body: ListRecordsRequest | Unset = UNSET,
 
 ) -> PagedResultOfRecordDto | None:
-    """ Liệt kê record (phân trang + filter có cấu trúc trong body)
+    """ Liệt kê record trong 1 table.
 
     Args:
         table_id (UUID):

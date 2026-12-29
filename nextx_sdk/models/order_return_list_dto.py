@@ -33,49 +33,93 @@ class OrderReturnListDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     return_code: None | str | Unset = UNSET
+    """ Mã phiếu trả """
     order_id: UUID | Unset = UNSET
+    """ Id đơn hàng """
     status: None | str | Unset = UNSET
+    """ Trạng thái """
     reason: None | str | Unset = UNSET
+    """ Lý do """
     return_type: None | str | Unset = UNSET
+    """ Loại phiếu trả, ví dụ `REFUND` trả hoàn tiền, `EXCHANGE` đổi hàng """
     refund_amount: float | Unset = UNSET
+    """ Số tiền hoàn, VND """
     refund_method: None | str | Unset = UNSET
+    """ Cách hoàn tiền """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
     is_full_return: bool | Unset = UNSET
+    """ Trả toàn bộ đơn """
     notes: None | str | Unset = UNSET
+    """ Ghi chú """
     completed_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm hoàn tất """
     branch_id: None | Unset | UUID = UNSET
+    """ Id chi nhánh """
     grand_total: float | Unset = UNSET
+    """ Tổng thanh toán, VND """
     refund_percent: float | Unset = UNSET
+    """ Tỷ lệ hoàn, % """
     created_by_name: None | str | Unset = UNSET
+    """ Người tạo """
     contact_name: None | str | Unset = UNSET
+    """ Tên khách """
     contact_phone: None | str | Unset = UNSET
+    """ Số điện thoại của khách """
     refund_payment_rows: list[OrderReturnRefundPaymentRowDto] | None | Unset = UNSET
+    """ Các dòng hoàn tiền """
     settlement_amount: float | Unset = UNSET
+    """ Số tiền phải tất toán, VND """
     settlement_direction: None | str | Unset = UNSET
+    """ Ai phải trả phần chênh lệch """
     settled_amount: float | Unset = UNSET
+    """ Số tiền đã tất toán, VND """
     settled_payment_rows: list[OrderReturnRefundPaymentRowDto] | None | Unset = UNSET
+    """ Các dòng đã tất toán """
     exchange_new_order_id: None | Unset | UUID = UNSET
+    """ Id đơn đổi mới """
     exchange_grand_total: float | Unset = UNSET
+    """ Tổng tiền hàng đổi, VND """
     price_diff: float | Unset = UNSET
+    """ Chênh lệch giá, VND """
     return_date: datetime.datetime | None | Unset = UNSET
+    """ Ngày trả """
     crm_contact_id: None | Unset | UUID = UNSET
+    """ Id khách hàng trong CRM """
     outlet_id: None | Unset | UUID = UNSET
+    """ Id điểm bán """
     max_cash_refund: float | Unset = UNSET
+    """ Tiền mặt hoàn tối đa, VND """
     force_full_cash_refund: bool | Unset = UNSET
+    """ Hoàn đủ bằng tiền, không trừ nợ """
     refund_bank_account_id: None | Unset | UUID = UNSET
+    """ Id tài khoản ngân hàng dùng để hoàn tiền """
     refund_bank_account_label: None | str | Unset = UNSET
+    """ Tài khoản hoàn tiền """
     branch_name: None | str | Unset = UNSET
+    """ Tên chi nhánh """
     delivery_address: None | str | Unset = UNSET
+    """ Địa chỉ giao """
     assigned_to_name: None | str | Unset = UNSET
+    """ Tên người phụ trách """
     assignees: list[OrderAssigneeDto] | None | Unset = UNSET
+    """ Những người phụ trách """
     receiving_branch_ids: list[UUID] | None | Unset = UNSET
+    """ Id các chi nhánh nhận hàng trả """
     receiving_branch_names: list[str] | None | Unset = UNSET
+    """ Tên các chi nhánh nhận hàng trả """
     delivery_employee: UserRefDto | Unset = UNSET
     delivered_at: datetime.datetime | None | Unset = UNSET
+    """ Giao xong lúc """
     customer_code: None | str | Unset = UNSET
+    """ Mã khách hàng """
     customer_info: OrderListCustomerInfoDto | Unset = UNSET
     outlet_info: OrderListOutletInfoDto | Unset = UNSET
+    managed_by: None | str | Unset = UNSET
+    """ Phân hệ đang quản lý đơn """
+    managed_refs: None | str | Unset = UNSET
 
 
 
@@ -347,6 +391,18 @@ class OrderReturnListDto:
         if not isinstance(self.outlet_info, Unset):
             outlet_info = self.outlet_info.to_dict()
 
+        managed_by: None | str | Unset
+        if isinstance(self.managed_by, Unset):
+            managed_by = UNSET
+        else:
+            managed_by = self.managed_by
+
+        managed_refs: None | str | Unset
+        if isinstance(self.managed_refs, Unset):
+            managed_refs = UNSET
+        else:
+            managed_refs = self.managed_refs
+
 
         field_dict: dict[str, Any] = {}
 
@@ -440,6 +496,10 @@ class OrderReturnListDto:
             field_dict["customerInfo"] = customer_info
         if outlet_info is not UNSET:
             field_dict["outletInfo"] = outlet_info
+        if managed_by is not UNSET:
+            field_dict["managedBy"] = managed_by
+        if managed_refs is not UNSET:
+            field_dict["managedRefs"] = managed_refs
 
         return field_dict
 
@@ -961,6 +1021,26 @@ class OrderReturnListDto:
 
 
 
+        def _parse_managed_by(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        managed_by = _parse_managed_by(d.pop("managedBy", UNSET))
+
+
+        def _parse_managed_refs(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        managed_refs = _parse_managed_refs(d.pop("managedRefs", UNSET))
+
+
         order_return_list_dto = cls(
             id=id,
             return_code=return_code,
@@ -1006,6 +1086,8 @@ class OrderReturnListDto:
             customer_code=customer_code,
             customer_info=customer_info,
             outlet_info=outlet_info,
+            managed_by=managed_by,
+            managed_refs=managed_refs,
         )
 
         return order_return_list_dto

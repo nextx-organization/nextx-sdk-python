@@ -21,7 +21,9 @@ T = TypeVar("T", bound="TaskDtoCustomFieldsType0")
 
 @_attrs_define
 class TaskDtoCustomFieldsType0:
-    
+    """ Giá trị các trường tuỳ chỉnh, dạng mã trường và giá trị
+
+     """
 
     additional_properties: dict[str, None | str] = _attrs_field(init=False, factory=dict)
 

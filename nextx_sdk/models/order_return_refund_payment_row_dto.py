@@ -25,7 +25,9 @@ class OrderReturnRefundPaymentRowDto:
     
 
     method: None | str | Unset = UNSET
+    """ Cách thanh toán """
     amount: float | Unset = UNSET
+    """ Số tiền, VND """
 
 
 

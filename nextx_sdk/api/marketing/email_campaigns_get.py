@@ -71,9 +71,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[EmailCampaignDto | ProblemDetails]:
-    """ Lấy chi tiết email campaign
-
-     Trả về thông tin đầy đủ của một email campaign theo ID.
+    """ Chi tiết 1 chiến dịch email.
 
     Args:
         id (UUID):
@@ -104,9 +102,7 @@ def sync(
     client: AuthenticatedClient | Client,
 
 ) -> EmailCampaignDto | ProblemDetails | None:
-    """ Lấy chi tiết email campaign
-
-     Trả về thông tin đầy đủ của một email campaign theo ID.
+    """ Chi tiết 1 chiến dịch email.
 
     Args:
         id (UUID):
@@ -132,9 +128,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[EmailCampaignDto | ProblemDetails]:
-    """ Lấy chi tiết email campaign
-
-     Trả về thông tin đầy đủ của một email campaign theo ID.
+    """ Chi tiết 1 chiến dịch email.
 
     Args:
         id (UUID):
@@ -165,9 +159,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
 
 ) -> EmailCampaignDto | ProblemDetails | None:
-    """ Lấy chi tiết email campaign
-
-     Trả về thông tin đầy đủ của một email campaign theo ID.
+    """ Chi tiết 1 chiến dịch email.
 
     Args:
         id (UUID):

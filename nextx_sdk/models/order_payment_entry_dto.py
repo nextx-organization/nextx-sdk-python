@@ -27,12 +27,19 @@ class OrderPaymentEntryDto:
     
 
     receipt_id: UUID | Unset = UNSET
+    """ Id phiếu thu """
     receipt_code: None | str | Unset = UNSET
+    """ Mã phiếu thu """
     date: datetime.datetime | Unset = UNSET
+    """ Ngày """
     payment_method: None | str | Unset = UNSET
+    """ Cách thanh toán """
     amount: float | Unset = UNSET
+    """ Số tiền, VND """
     bank_account_id: None | Unset | UUID = UNSET
+    """ Id tài khoản ngân hàng nhận hoặc chi tiền """
     bank_account_label: None | str | Unset = UNSET
+    """ Tên tài khoản ngân hàng """
 
 
 

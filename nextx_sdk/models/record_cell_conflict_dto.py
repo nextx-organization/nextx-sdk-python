@@ -25,6 +25,7 @@ class RecordCellConflictDto:
     
 
     field_id: None | str | Unset = UNSET
+    """ Id cột """
     field_name: None | str | Unset = UNSET
     current_value: None | str | Unset = UNSET
     submitted_value: None | str | Unset = UNSET

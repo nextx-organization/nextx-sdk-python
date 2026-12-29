@@ -8,7 +8,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.create_record_request import CreateRecordRequest
+from ...models.office_create_record_request import OfficeCreateRecordRequest
 from ...models.problem_details import ProblemDetails
 from ...types import UNSET, Unset
 from typing import cast
@@ -19,7 +19,7 @@ from uuid import UUID
 def _get_kwargs(
     table_id: UUID,
     *,
-    body: CreateRecordRequest | Unset = UNSET,
+    body: OfficeCreateRecordRequest | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
@@ -76,14 +76,14 @@ def sync_detailed(
     table_id: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body: CreateRecordRequest | Unset = UNSET,
+    body: OfficeCreateRecordRequest | Unset = UNSET,
 
 ) -> Response[Any | ProblemDetails]:
-    """ Tạo record mới
+    """ Tạo record.
 
     Args:
         table_id (UUID):
-        body (CreateRecordRequest | Unset):
+        body (OfficeCreateRecordRequest | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -110,14 +110,14 @@ def sync(
     table_id: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body: CreateRecordRequest | Unset = UNSET,
+    body: OfficeCreateRecordRequest | Unset = UNSET,
 
 ) -> Any | ProblemDetails | None:
-    """ Tạo record mới
+    """ Tạo record.
 
     Args:
         table_id (UUID):
-        body (CreateRecordRequest | Unset):
+        body (OfficeCreateRecordRequest | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -139,14 +139,14 @@ async def asyncio_detailed(
     table_id: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body: CreateRecordRequest | Unset = UNSET,
+    body: OfficeCreateRecordRequest | Unset = UNSET,
 
 ) -> Response[Any | ProblemDetails]:
-    """ Tạo record mới
+    """ Tạo record.
 
     Args:
         table_id (UUID):
-        body (CreateRecordRequest | Unset):
+        body (OfficeCreateRecordRequest | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -173,14 +173,14 @@ async def asyncio(
     table_id: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body: CreateRecordRequest | Unset = UNSET,
+    body: OfficeCreateRecordRequest | Unset = UNSET,
 
 ) -> Any | ProblemDetails | None:
-    """ Tạo record mới
+    """ Tạo record.
 
     Args:
         table_id (UUID):
-        body (CreateRecordRequest | Unset):
+        body (OfficeCreateRecordRequest | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

@@ -30,36 +30,69 @@ class GoodsReceiptListDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     code: None | str | Unset = UNSET
+    """ Mã """
     branch_id: UUID | Unset = UNSET
+    """ Id chi nhánh """
     branch_name: None | str | Unset = UNSET
+    """ Tên chi nhánh """
     supplier_id: None | Unset | UUID = UNSET
+    """ Id nhà cung cấp """
     supplier_name: None | str | Unset = UNSET
+    """ Tên nhà cung cấp """
     purchase_order_id: None | Unset | UUID = UNSET
+    """ Id đơn mua hàng """
     receipt_date: datetime.date | Unset = UNSET
+    """ Ngày thu """
     status: None | str | Unset = UNSET
+    """ Trạng thái """
     source: None | str | Unset = UNSET
+    """ Nguồn """
     total_amount: float | Unset = UNSET
+    """ Tổng tiền, VND """
     discount_amount: float | Unset = UNSET
+    """ Tiền giảm giá, VND """
     shipping_fee: float | Unset = UNSET
+    """ Phí giao hàng, VND """
     tax_amount: float | Unset = UNSET
+    """ Tiền thuế, VND """
     grand_total: float | Unset = UNSET
+    """ Tổng thanh toán, VND """
     line_count: int | Unset = UNSET
+    """ Số dòng """
     total_quantity: int | Unset = UNSET
+    """ Tổng số lượng """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
     created_by_name: None | str | Unset = UNSET
+    """ Người tạo """
     paid_amount: float | Unset = UNSET
+    """ Số tiền đã trả, VND """
     payment_status: None | str | Unset = UNSET
+    """ Tình trạng thanh toán: `UNPAID` chưa trả, `PARTIAL` một phần, `PAID` đủ """
     payment_due_date: datetime.date | None | Unset = UNSET
+    """ Hạn thanh toán """
     payment_method: None | str | Unset = UNSET
+    """ Cách thanh toán """
     deduct_from_po: float | Unset = UNSET
     payment_breakdown: list[PaymentRowDto] | None | Unset = UNSET
+    """ Chia tiền theo cách trả """
     has_returnable_lines: bool | Unset = UNSET
+    """ Còn dòng trả được """
     return_status: None | str | Unset = UNSET
+    """ Trạng thái trả hàng """
     notes: None | str | Unset = UNSET
+    """ Ghi chú """
     posted_at: datetime.datetime | None | Unset = UNSET
+    """ Ghi sổ lúc """
     supplier_info: SupplierListInfoDto | Unset = UNSET
     payment_bank_label: None | str | Unset = UNSET
+    """ Tài khoản ngân hàng đã trả """
+    warehouse_id: None | Unset | UUID = UNSET
+    """ Id kho """
+    warehouse_name: None | str | Unset = UNSET
+    """ Tên kho """
 
 
 
@@ -219,6 +252,20 @@ class GoodsReceiptListDto:
         else:
             payment_bank_label = self.payment_bank_label
 
+        warehouse_id: None | str | Unset
+        if isinstance(self.warehouse_id, Unset):
+            warehouse_id = UNSET
+        elif isinstance(self.warehouse_id, UUID):
+            warehouse_id = str(self.warehouse_id)
+        else:
+            warehouse_id = self.warehouse_id
+
+        warehouse_name: None | str | Unset
+        if isinstance(self.warehouse_name, Unset):
+            warehouse_name = UNSET
+        else:
+            warehouse_name = self.warehouse_name
+
 
         field_dict: dict[str, Any] = {}
 
@@ -286,6 +333,10 @@ class GoodsReceiptListDto:
             field_dict["supplierInfo"] = supplier_info
         if payment_bank_label is not UNSET:
             field_dict["paymentBankLabel"] = payment_bank_label
+        if warehouse_id is not UNSET:
+            field_dict["warehouseId"] = warehouse_id
+        if warehouse_name is not UNSET:
+            field_dict["warehouseName"] = warehouse_name
 
         return field_dict
 
@@ -581,6 +632,36 @@ class GoodsReceiptListDto:
         payment_bank_label = _parse_payment_bank_label(d.pop("paymentBankLabel", UNSET))
 
 
+        def _parse_warehouse_id(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                warehouse_id_type_0 = UUID(data)
+
+
+
+                return warehouse_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        warehouse_id = _parse_warehouse_id(d.pop("warehouseId", UNSET))
+
+
+        def _parse_warehouse_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        warehouse_name = _parse_warehouse_name(d.pop("warehouseName", UNSET))
+
+
         goods_receipt_list_dto = cls(
             id=id,
             code=code,
@@ -613,6 +694,8 @@ class GoodsReceiptListDto:
             posted_at=posted_at,
             supplier_info=supplier_info,
             payment_bank_label=payment_bank_label,
+            warehouse_id=warehouse_id,
+            warehouse_name=warehouse_name,
         )
 
         return goods_receipt_list_dto

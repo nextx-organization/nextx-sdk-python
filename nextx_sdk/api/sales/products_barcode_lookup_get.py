@@ -17,7 +17,7 @@ from uuid import UUID
 
 def _get_kwargs(
     *,
-    code: str | Unset = UNSET,
+    code: str,
     branch_id: UUID | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -80,16 +80,14 @@ def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
-    code: str | Unset = UNSET,
+    code: str,
     branch_id: UUID | Unset = UNSET,
 
 ) -> Response[list[BarcodeProductDto]]:
-    """ Tra cứu sản phẩm theo mã vạch
-
-     Tìm sản phẩm theo mã sản phẩm hoặc mã SKU. Dùng cho chức năng quét mã vạch khi tạo đơn hàng.
+    """ Tra sản phẩm theo mã hoặc mã vạch. Trả mảng (có thể rỗng), không nhất thiết 404.
 
     Args:
-        code (str | Unset):
+        code (str):
         branch_id (UUID | Unset):
 
     Raises:
@@ -116,16 +114,14 @@ branch_id=branch_id,
 def sync(
     *,
     client: AuthenticatedClient | Client,
-    code: str | Unset = UNSET,
+    code: str,
     branch_id: UUID | Unset = UNSET,
 
 ) -> list[BarcodeProductDto] | None:
-    """ Tra cứu sản phẩm theo mã vạch
-
-     Tìm sản phẩm theo mã sản phẩm hoặc mã SKU. Dùng cho chức năng quét mã vạch khi tạo đơn hàng.
+    """ Tra sản phẩm theo mã hoặc mã vạch. Trả mảng (có thể rỗng), không nhất thiết 404.
 
     Args:
-        code (str | Unset):
+        code (str):
         branch_id (UUID | Unset):
 
     Raises:
@@ -147,16 +143,14 @@ branch_id=branch_id,
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
-    code: str | Unset = UNSET,
+    code: str,
     branch_id: UUID | Unset = UNSET,
 
 ) -> Response[list[BarcodeProductDto]]:
-    """ Tra cứu sản phẩm theo mã vạch
-
-     Tìm sản phẩm theo mã sản phẩm hoặc mã SKU. Dùng cho chức năng quét mã vạch khi tạo đơn hàng.
+    """ Tra sản phẩm theo mã hoặc mã vạch. Trả mảng (có thể rỗng), không nhất thiết 404.
 
     Args:
-        code (str | Unset):
+        code (str):
         branch_id (UUID | Unset):
 
     Raises:
@@ -183,16 +177,14 @@ branch_id=branch_id,
 async def asyncio(
     *,
     client: AuthenticatedClient | Client,
-    code: str | Unset = UNSET,
+    code: str,
     branch_id: UUID | Unset = UNSET,
 
 ) -> list[BarcodeProductDto] | None:
-    """ Tra cứu sản phẩm theo mã vạch
-
-     Tìm sản phẩm theo mã sản phẩm hoặc mã SKU. Dùng cho chức năng quét mã vạch khi tạo đơn hàng.
+    """ Tra sản phẩm theo mã hoặc mã vạch. Trả mảng (có thể rỗng), không nhất thiết 404.
 
     Args:
-        code (str | Unset):
+        code (str):
         branch_id (UUID | Unset):
 
     Raises:

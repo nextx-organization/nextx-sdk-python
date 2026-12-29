@@ -26,8 +26,11 @@ class SupplierInfoRefDto:
     
 
     supplier_id: UUID | Unset = UNSET
+    """ Id nhà cung cấp """
     supplier_name: None | str | Unset = UNSET
+    """ Tên nhà cung cấp """
     supplier_code: None | str | Unset = UNSET
+    """ Mã nhà cung cấp """
 
 
 

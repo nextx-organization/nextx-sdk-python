@@ -16,9 +16,16 @@ import datetime
 if TYPE_CHECKING:
   from ..models.contact_channel_origin_dto import ContactChannelOriginDto
   from ..models.contact_chat_summary_dto import ContactChatSummaryDto
+  from ..models.contact_latest_shipment_dto import ContactLatestShipmentDto
+  from ..models.contact_missing_info_dto import ContactMissingInfoDto
+  from ..models.contact_product_interest import ContactProductInterest
+  from ..models.contact_returning_of_dto import ContactReturningOfDto
+  from ..models.contact_scorecard_brief_dto import ContactScorecardBriefDto
+  from ..models.contact_stage_note_dto import ContactStageNoteDto
   from ..models.contact_summary_dto_custom_fields_type_0 import ContactSummaryDtoCustomFieldsType0
+  from ..models.contact_system_info_dto import ContactSystemInfoDto
+  from ..models.contacts_tag_dto import ContactsTagDto
   from ..models.import_batch_ref_dto import ImportBatchRefDto
-  from ..models.tag_dto import TagDto
 
 
 
@@ -33,66 +40,169 @@ class ContactSummaryDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     code: None | str | Unset = UNSET
+    """ Mã """
     contact_type: None | str | Unset = UNSET
+    """ Loại khách: `INDIVIDUAL` cá nhân, `BUSINESS` doanh nghiệp """
     full_name: None | str | Unset = UNSET
+    """ Họ và tên """
     email: None | str | Unset = UNSET
+    """ Địa chỉ email """
     phone: None | str | Unset = UNSET
+    """ Số điện thoại """
     job_title: None | str | Unset = UNSET
+    """ Chức danh """
     company_name: None | str | Unset = UNSET
+    """ Tên công ty """
     avatar_url: None | str | Unset = UNSET
+    """ Đường dẫn ảnh đại diện """
     tier: None | str | Unset = UNSET
+    """ Hạng """
     has_customer_profile: bool | Unset = UNSET
-    tags: list[TagDto] | None | Unset = UNSET
+    """ Đã có hồ sơ khách hàng """
+    tags: list[ContactsTagDto] | None | Unset = UNSET
+    """ Các nhãn """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
     lifecycle_stage: None | str | Unset = UNSET
+    """ Chặng của khách, ví dụ `Lead`, `Mql`, `Sql`, `Customer` """
     address: None | str | Unset = UNSET
+    """ Địa chỉ """
     city: None | str | Unset = UNSET
+    """ Tỉnh hoặc thành phố """
     ward: None | str | Unset = UNSET
+    """ Phường, xã """
     assignee_name: None | str | Unset = UNSET
+    """ Người phụ trách """
     assignee_id: None | Unset | UUID = UNSET
+    """ Id người được giao """
     pipeline_stage_name: None | str | Unset = UNSET
+    """ Tên bước """
     pipeline_stage_color: None | str | Unset = UNSET
+    """ Màu của bước """
     order_count: int | Unset = UNSET
+    """ Số đơn hàng """
     deal_count: int | Unset = UNSET
+    """ Số cơ hội """
     top_deal_value: float | None | Unset = UNSET
+    """ Giá trị cơ hội lớn nhất, VND """
     top_deal_stage: None | str | Unset = UNSET
+    """ Bước của cơ hội lớn nhất """
     top_deal_stage_color: None | str | Unset = UNSET
+    """ Màu bước của cơ hội lớn nhất """
     top_deal_close_date: datetime.date | None | Unset = UNSET
+    """ Ngày dự kiến chốt cơ hội lớn nhất """
     top_deal_id: None | Unset | UUID = UNSET
+    """ Id cơ hội lớn nhất """
     province_code: None | str | Unset = UNSET
+    """ Mã tỉnh, thành """
     customer_status: None | str | Unset = UNSET
+    """ Trạng thái khách hàng """
     group_name: None | str | Unset = UNSET
+    """ Tên nhóm """
     last_activity_at: datetime.datetime | None | Unset = UNSET
+    """ Hoạt động gần nhất lúc """
     group_icon: None | str | Unset = UNSET
+    """ Biểu tượng của nhóm """
     group_color: None | str | Unset = UNSET
+    """ Màu của nhóm """
     status_label: None | str | Unset = UNSET
+    """ Tên trạng thái """
     status_icon: None | str | Unset = UNSET
+    """ Biểu tượng của trạng thái """
     status_color: None | str | Unset = UNSET
+    """ Màu của trạng thái """
     custom_fields: ContactSummaryDtoCustomFieldsType0 | None | Unset = UNSET
+    """ Giá trị các trường tuỳ chỉnh, dạng mã trường và giá trị """
     source_id: None | Unset | UUID = UNSET
+    """ Id nguồn """
     assigned_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm giao """
     lead_score: int | Unset = UNSET
+    """ Điểm tiềm năng """
     lead_tier: None | str | Unset = UNSET
+    """ Hạng lead """
     latest_comment_text: None | str | Unset = UNSET
+    """ Bình luận gần nhất """
     latest_comment_at: datetime.datetime | None | Unset = UNSET
+    """ Bình luận gần nhất lúc """
     notes: None | str | Unset = UNSET
+    """ Ghi chú """
     source_name: None | str | Unset = UNSET
+    """ Tên nguồn """
     phone2: None | str | Unset = UNSET
+    """ Số điện thoại thứ hai """
     phone3: None | str | Unset = UNSET
+    """ Số điện thoại thứ ba """
     dob: datetime.date | None | Unset = UNSET
+    """ Ngày sinh """
     channel_origin: ContactChannelOriginDto | Unset = UNSET
     chat_summary: ContactChatSummaryDto | Unset = UNSET
     next_activity_at: datetime.datetime | None | Unset = UNSET
+    """ Việc kế tiếp lúc """
     next_activity_kind: None | str | Unset = UNSET
+    """ Loại việc kế tiếp """
     next_activity_title: None | str | Unset = UNSET
+    """ Việc kế tiếp """
     contact_status_id: None | Unset | UUID = UNSET
+    """ Id trạng thái khách """
     branch_id: None | Unset | UUID = UNSET
+    """ Id chi nhánh """
     branch_name: None | str | Unset = UNSET
+    """ Tên chi nhánh """
     sla_stage: int | Unset = UNSET
+    """ Tình trạng hạn liên hệ """
     sla_contacted_at: datetime.datetime | None | Unset = UNSET
+    """ Đã liên hệ lúc """
     updated_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm cập nhật gần nhất """
     import_batches: list[ImportBatchRefDto] | None | Unset = UNSET
+    """ Các lượt nhập tệp """
+    latest_note_text: None | str | Unset = UNSET
+    """ Ghi chú gần nhất """
+    last_call_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm cuộc gọi gần nhất """
+    call_count: int | Unset = UNSET
+    """ Số cuộc gọi """
+    created_by_id: None | Unset | UUID = UNSET
+    """ Id người tạo """
+    created_by_name: None | str | Unset = UNSET
+    """ Người tạo """
+    contact_status_changed_at: datetime.datetime | None | Unset = UNSET
+    """ Đổi trạng thái lúc """
+    lost_reason: None | str | Unset = UNSET
+    """ Lý do mất khách """
+    reach_status_id: None | Unset | UUID = UNSET
+    """ Id trạng thái tiếp cận """
+    returning_of: ContactReturningOfDto | Unset = UNSET
+    returning_of_count: int | Unset = UNSET
+    """ Số lần quay lại """
+    recalled_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm thu hồi """
+    previous_assignee_id: None | Unset | UUID = UNSET
+    """ Id người phụ trách trước """
+    previous_assignee_name: None | str | Unset = UNSET
+    """ Người phụ trách trước """
+    latest_shipment: ContactLatestShipmentDto | Unset = UNSET
+    stage_note: ContactStageNoteDto | Unset = UNSET
+    scorecard: ContactScorecardBriefDto | Unset = UNSET
+    first_utm_source: None | str | Unset = UNSET
+    """ `utm_source` của lần đầu """
+    first_utm_medium: None | str | Unset = UNSET
+    """ `utm_medium` của lần đầu """
+    first_utm_campaign: None | str | Unset = UNSET
+    """ `utm_campaign` của lần đầu """
+    system_info: ContactSystemInfoDto | Unset = UNSET
+    level_code: None | str | Unset = UNSET
+    """ Mã mức độ """
+    level_name: None | str | Unset = UNSET
+    """ Tên mức độ """
+    product_interests: list[ContactProductInterest] | None | Unset = UNSET
+    """ Các sản phẩm khách quan tâm """
+    missing_info: ContactMissingInfoDto | Unset = UNSET
+    care_from: datetime.datetime | None | Unset = UNSET
+    """ Bắt đầu chăm sóc từ """
 
 
 
@@ -101,9 +211,16 @@ class ContactSummaryDto:
     def to_dict(self) -> dict[str, Any]:
         from ..models.contact_channel_origin_dto import ContactChannelOriginDto # noqa: PLC0415
         from ..models.contact_chat_summary_dto import ContactChatSummaryDto # noqa: PLC0415
+        from ..models.contact_latest_shipment_dto import ContactLatestShipmentDto # noqa: PLC0415
+        from ..models.contact_missing_info_dto import ContactMissingInfoDto # noqa: PLC0415
+        from ..models.contact_product_interest import ContactProductInterest # noqa: PLC0415
+        from ..models.contact_returning_of_dto import ContactReturningOfDto # noqa: PLC0415
+        from ..models.contact_scorecard_brief_dto import ContactScorecardBriefDto # noqa: PLC0415
+        from ..models.contact_stage_note_dto import ContactStageNoteDto # noqa: PLC0415
         from ..models.contact_summary_dto_custom_fields_type_0 import ContactSummaryDtoCustomFieldsType0 # noqa: PLC0415
+        from ..models.contact_system_info_dto import ContactSystemInfoDto # noqa: PLC0415
+        from ..models.contacts_tag_dto import ContactsTagDto # noqa: PLC0415
         from ..models.import_batch_ref_dto import ImportBatchRefDto # noqa: PLC0415
-        from ..models.tag_dto import TagDto # noqa: PLC0415
         id: str | Unset = UNSET
         if not isinstance(self.id, Unset):
             id = str(self.id)
@@ -484,6 +601,157 @@ class ContactSummaryDto:
         else:
             import_batches = self.import_batches
 
+        latest_note_text: None | str | Unset
+        if isinstance(self.latest_note_text, Unset):
+            latest_note_text = UNSET
+        else:
+            latest_note_text = self.latest_note_text
+
+        last_call_at: None | str | Unset
+        if isinstance(self.last_call_at, Unset):
+            last_call_at = UNSET
+        elif isinstance(self.last_call_at, datetime.datetime):
+            last_call_at = self.last_call_at.isoformat()
+        else:
+            last_call_at = self.last_call_at
+
+        call_count = self.call_count
+
+        created_by_id: None | str | Unset
+        if isinstance(self.created_by_id, Unset):
+            created_by_id = UNSET
+        elif isinstance(self.created_by_id, UUID):
+            created_by_id = str(self.created_by_id)
+        else:
+            created_by_id = self.created_by_id
+
+        created_by_name: None | str | Unset
+        if isinstance(self.created_by_name, Unset):
+            created_by_name = UNSET
+        else:
+            created_by_name = self.created_by_name
+
+        contact_status_changed_at: None | str | Unset
+        if isinstance(self.contact_status_changed_at, Unset):
+            contact_status_changed_at = UNSET
+        elif isinstance(self.contact_status_changed_at, datetime.datetime):
+            contact_status_changed_at = self.contact_status_changed_at.isoformat()
+        else:
+            contact_status_changed_at = self.contact_status_changed_at
+
+        lost_reason: None | str | Unset
+        if isinstance(self.lost_reason, Unset):
+            lost_reason = UNSET
+        else:
+            lost_reason = self.lost_reason
+
+        reach_status_id: None | str | Unset
+        if isinstance(self.reach_status_id, Unset):
+            reach_status_id = UNSET
+        elif isinstance(self.reach_status_id, UUID):
+            reach_status_id = str(self.reach_status_id)
+        else:
+            reach_status_id = self.reach_status_id
+
+        returning_of: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.returning_of, Unset):
+            returning_of = self.returning_of.to_dict()
+
+        returning_of_count = self.returning_of_count
+
+        recalled_at: None | str | Unset
+        if isinstance(self.recalled_at, Unset):
+            recalled_at = UNSET
+        elif isinstance(self.recalled_at, datetime.datetime):
+            recalled_at = self.recalled_at.isoformat()
+        else:
+            recalled_at = self.recalled_at
+
+        previous_assignee_id: None | str | Unset
+        if isinstance(self.previous_assignee_id, Unset):
+            previous_assignee_id = UNSET
+        elif isinstance(self.previous_assignee_id, UUID):
+            previous_assignee_id = str(self.previous_assignee_id)
+        else:
+            previous_assignee_id = self.previous_assignee_id
+
+        previous_assignee_name: None | str | Unset
+        if isinstance(self.previous_assignee_name, Unset):
+            previous_assignee_name = UNSET
+        else:
+            previous_assignee_name = self.previous_assignee_name
+
+        latest_shipment: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.latest_shipment, Unset):
+            latest_shipment = self.latest_shipment.to_dict()
+
+        stage_note: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.stage_note, Unset):
+            stage_note = self.stage_note.to_dict()
+
+        scorecard: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.scorecard, Unset):
+            scorecard = self.scorecard.to_dict()
+
+        first_utm_source: None | str | Unset
+        if isinstance(self.first_utm_source, Unset):
+            first_utm_source = UNSET
+        else:
+            first_utm_source = self.first_utm_source
+
+        first_utm_medium: None | str | Unset
+        if isinstance(self.first_utm_medium, Unset):
+            first_utm_medium = UNSET
+        else:
+            first_utm_medium = self.first_utm_medium
+
+        first_utm_campaign: None | str | Unset
+        if isinstance(self.first_utm_campaign, Unset):
+            first_utm_campaign = UNSET
+        else:
+            first_utm_campaign = self.first_utm_campaign
+
+        system_info: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.system_info, Unset):
+            system_info = self.system_info.to_dict()
+
+        level_code: None | str | Unset
+        if isinstance(self.level_code, Unset):
+            level_code = UNSET
+        else:
+            level_code = self.level_code
+
+        level_name: None | str | Unset
+        if isinstance(self.level_name, Unset):
+            level_name = UNSET
+        else:
+            level_name = self.level_name
+
+        product_interests: list[dict[str, Any]] | None | Unset
+        if isinstance(self.product_interests, Unset):
+            product_interests = UNSET
+        elif isinstance(self.product_interests, list):
+            product_interests = []
+            for product_interests_type_0_item_data in self.product_interests:
+                product_interests_type_0_item = product_interests_type_0_item_data.to_dict()
+                product_interests.append(product_interests_type_0_item)
+
+
+        else:
+            product_interests = self.product_interests
+
+        missing_info: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.missing_info, Unset):
+            missing_info = self.missing_info.to_dict()
+
+        care_from: None | str | Unset
+        if isinstance(self.care_from, Unset):
+            care_from = UNSET
+        elif isinstance(self.care_from, datetime.datetime):
+            care_from = self.care_from.isoformat()
+        else:
+            care_from = self.care_from
+
 
         field_dict: dict[str, Any] = {}
 
@@ -611,6 +879,56 @@ class ContactSummaryDto:
             field_dict["updatedAt"] = updated_at
         if import_batches is not UNSET:
             field_dict["importBatches"] = import_batches
+        if latest_note_text is not UNSET:
+            field_dict["latestNoteText"] = latest_note_text
+        if last_call_at is not UNSET:
+            field_dict["lastCallAt"] = last_call_at
+        if call_count is not UNSET:
+            field_dict["callCount"] = call_count
+        if created_by_id is not UNSET:
+            field_dict["createdById"] = created_by_id
+        if created_by_name is not UNSET:
+            field_dict["createdByName"] = created_by_name
+        if contact_status_changed_at is not UNSET:
+            field_dict["contactStatusChangedAt"] = contact_status_changed_at
+        if lost_reason is not UNSET:
+            field_dict["lostReason"] = lost_reason
+        if reach_status_id is not UNSET:
+            field_dict["reachStatusId"] = reach_status_id
+        if returning_of is not UNSET:
+            field_dict["returningOf"] = returning_of
+        if returning_of_count is not UNSET:
+            field_dict["returningOfCount"] = returning_of_count
+        if recalled_at is not UNSET:
+            field_dict["recalledAt"] = recalled_at
+        if previous_assignee_id is not UNSET:
+            field_dict["previousAssigneeId"] = previous_assignee_id
+        if previous_assignee_name is not UNSET:
+            field_dict["previousAssigneeName"] = previous_assignee_name
+        if latest_shipment is not UNSET:
+            field_dict["latestShipment"] = latest_shipment
+        if stage_note is not UNSET:
+            field_dict["stageNote"] = stage_note
+        if scorecard is not UNSET:
+            field_dict["scorecard"] = scorecard
+        if first_utm_source is not UNSET:
+            field_dict["firstUtmSource"] = first_utm_source
+        if first_utm_medium is not UNSET:
+            field_dict["firstUtmMedium"] = first_utm_medium
+        if first_utm_campaign is not UNSET:
+            field_dict["firstUtmCampaign"] = first_utm_campaign
+        if system_info is not UNSET:
+            field_dict["systemInfo"] = system_info
+        if level_code is not UNSET:
+            field_dict["levelCode"] = level_code
+        if level_name is not UNSET:
+            field_dict["levelName"] = level_name
+        if product_interests is not UNSET:
+            field_dict["productInterests"] = product_interests
+        if missing_info is not UNSET:
+            field_dict["missingInfo"] = missing_info
+        if care_from is not UNSET:
+            field_dict["careFrom"] = care_from
 
         return field_dict
 
@@ -620,9 +938,16 @@ class ContactSummaryDto:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.contact_channel_origin_dto import ContactChannelOriginDto # noqa: PLC0415
         from ..models.contact_chat_summary_dto import ContactChatSummaryDto # noqa: PLC0415
+        from ..models.contact_latest_shipment_dto import ContactLatestShipmentDto # noqa: PLC0415
+        from ..models.contact_missing_info_dto import ContactMissingInfoDto # noqa: PLC0415
+        from ..models.contact_product_interest import ContactProductInterest # noqa: PLC0415
+        from ..models.contact_returning_of_dto import ContactReturningOfDto # noqa: PLC0415
+        from ..models.contact_scorecard_brief_dto import ContactScorecardBriefDto # noqa: PLC0415
+        from ..models.contact_stage_note_dto import ContactStageNoteDto # noqa: PLC0415
         from ..models.contact_summary_dto_custom_fields_type_0 import ContactSummaryDtoCustomFieldsType0 # noqa: PLC0415
+        from ..models.contact_system_info_dto import ContactSystemInfoDto # noqa: PLC0415
+        from ..models.contacts_tag_dto import ContactsTagDto # noqa: PLC0415
         from ..models.import_batch_ref_dto import ImportBatchRefDto # noqa: PLC0415
-        from ..models.tag_dto import TagDto # noqa: PLC0415
         d = dict(src_dict)
         _id = d.pop("id", UNSET)
         id: UUID | Unset
@@ -726,7 +1051,7 @@ class ContactSummaryDto:
 
         has_customer_profile = d.pop("hasCustomerProfile", UNSET)
 
-        def _parse_tags(data: object) -> list[TagDto] | None | Unset:
+        def _parse_tags(data: object) -> list[ContactsTagDto] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -737,7 +1062,7 @@ class ContactSummaryDto:
                 tags_type_0 = []
                 _tags_type_0 = data
                 for tags_type_0_item_data in (_tags_type_0):
-                    tags_type_0_item = TagDto.from_dict(tags_type_0_item_data)
+                    tags_type_0_item = ContactsTagDto.from_dict(tags_type_0_item_data)
 
 
 
@@ -746,7 +1071,7 @@ class ContactSummaryDto:
                 return tags_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(list[TagDto] | None | Unset, data)
+            return cast(list[ContactsTagDto] | None | Unset, data)
 
         tags = _parse_tags(d.pop("tags", UNSET))
 
@@ -1364,6 +1689,325 @@ class ContactSummaryDto:
         import_batches = _parse_import_batches(d.pop("importBatches", UNSET))
 
 
+        def _parse_latest_note_text(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        latest_note_text = _parse_latest_note_text(d.pop("latestNoteText", UNSET))
+
+
+        def _parse_last_call_at(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                last_call_at_type_0 = datetime.datetime.fromisoformat(data)
+
+
+
+                return last_call_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        last_call_at = _parse_last_call_at(d.pop("lastCallAt", UNSET))
+
+
+        call_count = d.pop("callCount", UNSET)
+
+        def _parse_created_by_id(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                created_by_id_type_0 = UUID(data)
+
+
+
+                return created_by_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        created_by_id = _parse_created_by_id(d.pop("createdById", UNSET))
+
+
+        def _parse_created_by_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        created_by_name = _parse_created_by_name(d.pop("createdByName", UNSET))
+
+
+        def _parse_contact_status_changed_at(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                contact_status_changed_at_type_0 = datetime.datetime.fromisoformat(data)
+
+
+
+                return contact_status_changed_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        contact_status_changed_at = _parse_contact_status_changed_at(d.pop("contactStatusChangedAt", UNSET))
+
+
+        def _parse_lost_reason(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        lost_reason = _parse_lost_reason(d.pop("lostReason", UNSET))
+
+
+        def _parse_reach_status_id(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                reach_status_id_type_0 = UUID(data)
+
+
+
+                return reach_status_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        reach_status_id = _parse_reach_status_id(d.pop("reachStatusId", UNSET))
+
+
+        _returning_of = d.pop("returningOf", UNSET)
+        returning_of: ContactReturningOfDto | Unset
+        if isinstance(_returning_of,  Unset):
+            returning_of = UNSET
+        else:
+            returning_of = ContactReturningOfDto.from_dict(_returning_of)
+
+
+
+
+        returning_of_count = d.pop("returningOfCount", UNSET)
+
+        def _parse_recalled_at(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                recalled_at_type_0 = datetime.datetime.fromisoformat(data)
+
+
+
+                return recalled_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        recalled_at = _parse_recalled_at(d.pop("recalledAt", UNSET))
+
+
+        def _parse_previous_assignee_id(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                previous_assignee_id_type_0 = UUID(data)
+
+
+
+                return previous_assignee_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        previous_assignee_id = _parse_previous_assignee_id(d.pop("previousAssigneeId", UNSET))
+
+
+        def _parse_previous_assignee_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        previous_assignee_name = _parse_previous_assignee_name(d.pop("previousAssigneeName", UNSET))
+
+
+        _latest_shipment = d.pop("latestShipment", UNSET)
+        latest_shipment: ContactLatestShipmentDto | Unset
+        if isinstance(_latest_shipment,  Unset):
+            latest_shipment = UNSET
+        else:
+            latest_shipment = ContactLatestShipmentDto.from_dict(_latest_shipment)
+
+
+
+
+        _stage_note = d.pop("stageNote", UNSET)
+        stage_note: ContactStageNoteDto | Unset
+        if isinstance(_stage_note,  Unset):
+            stage_note = UNSET
+        else:
+            stage_note = ContactStageNoteDto.from_dict(_stage_note)
+
+
+
+
+        _scorecard = d.pop("scorecard", UNSET)
+        scorecard: ContactScorecardBriefDto | Unset
+        if isinstance(_scorecard,  Unset):
+            scorecard = UNSET
+        else:
+            scorecard = ContactScorecardBriefDto.from_dict(_scorecard)
+
+
+
+
+        def _parse_first_utm_source(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        first_utm_source = _parse_first_utm_source(d.pop("firstUtmSource", UNSET))
+
+
+        def _parse_first_utm_medium(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        first_utm_medium = _parse_first_utm_medium(d.pop("firstUtmMedium", UNSET))
+
+
+        def _parse_first_utm_campaign(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        first_utm_campaign = _parse_first_utm_campaign(d.pop("firstUtmCampaign", UNSET))
+
+
+        _system_info = d.pop("systemInfo", UNSET)
+        system_info: ContactSystemInfoDto | Unset
+        if isinstance(_system_info,  Unset):
+            system_info = UNSET
+        else:
+            system_info = ContactSystemInfoDto.from_dict(_system_info)
+
+
+
+
+        def _parse_level_code(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        level_code = _parse_level_code(d.pop("levelCode", UNSET))
+
+
+        def _parse_level_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        level_name = _parse_level_name(d.pop("levelName", UNSET))
+
+
+        def _parse_product_interests(data: object) -> list[ContactProductInterest] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                product_interests_type_0 = []
+                _product_interests_type_0 = data
+                for product_interests_type_0_item_data in (_product_interests_type_0):
+                    product_interests_type_0_item = ContactProductInterest.from_dict(product_interests_type_0_item_data)
+
+
+
+                    product_interests_type_0.append(product_interests_type_0_item)
+
+                return product_interests_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[ContactProductInterest] | None | Unset, data)
+
+        product_interests = _parse_product_interests(d.pop("productInterests", UNSET))
+
+
+        _missing_info = d.pop("missingInfo", UNSET)
+        missing_info: ContactMissingInfoDto | Unset
+        if isinstance(_missing_info,  Unset):
+            missing_info = UNSET
+        else:
+            missing_info = ContactMissingInfoDto.from_dict(_missing_info)
+
+
+
+
+        def _parse_care_from(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                care_from_type_0 = datetime.datetime.fromisoformat(data)
+
+
+
+                return care_from_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        care_from = _parse_care_from(d.pop("careFrom", UNSET))
+
+
         contact_summary_dto = cls(
             id=id,
             code=code,
@@ -1426,6 +2070,31 @@ class ContactSummaryDto:
             sla_contacted_at=sla_contacted_at,
             updated_at=updated_at,
             import_batches=import_batches,
+            latest_note_text=latest_note_text,
+            last_call_at=last_call_at,
+            call_count=call_count,
+            created_by_id=created_by_id,
+            created_by_name=created_by_name,
+            contact_status_changed_at=contact_status_changed_at,
+            lost_reason=lost_reason,
+            reach_status_id=reach_status_id,
+            returning_of=returning_of,
+            returning_of_count=returning_of_count,
+            recalled_at=recalled_at,
+            previous_assignee_id=previous_assignee_id,
+            previous_assignee_name=previous_assignee_name,
+            latest_shipment=latest_shipment,
+            stage_note=stage_note,
+            scorecard=scorecard,
+            first_utm_source=first_utm_source,
+            first_utm_medium=first_utm_medium,
+            first_utm_campaign=first_utm_campaign,
+            system_info=system_info,
+            level_code=level_code,
+            level_name=level_name,
+            product_interests=product_interests,
+            missing_info=missing_info,
+            care_from=care_from,
         )
 
         return contact_summary_dto

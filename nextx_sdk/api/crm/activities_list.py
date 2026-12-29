@@ -127,12 +127,7 @@ def sync_detailed(
     activity_types: list[str] | Unset = UNSET,
 
 ) -> Response[PagedResultOfWorkspaceActivityDto | ProblemDetails]:
-    """ Danh sách hoạt động workspace
-
-     Variant workspace-wide của GET /contacts/{id}/activities — filter theo activityType, khoảng thời
-    gian, contactId. Drill-down dashboard: dayOfWeek (0=Thứ Hai..6=Chủ Nhật) + hour (0-23) bucket theo
-    giờ VN (UTC+7) — dùng cho heatmap; activityTypes (lặp lại query param) lọc nhiều loại cùng lúc, ưu
-    tiên hơn activityType. Sắp theo occurredAt giảm dần. Không cache.
+    """ Hoạt động gần đây của cả workspace, sắp theo thời gian giảm dần.
 
     Args:
         page_number (int | Unset):  Default: 1.
@@ -187,12 +182,7 @@ def sync(
     activity_types: list[str] | Unset = UNSET,
 
 ) -> PagedResultOfWorkspaceActivityDto | ProblemDetails | None:
-    """ Danh sách hoạt động workspace
-
-     Variant workspace-wide của GET /contacts/{id}/activities — filter theo activityType, khoảng thời
-    gian, contactId. Drill-down dashboard: dayOfWeek (0=Thứ Hai..6=Chủ Nhật) + hour (0-23) bucket theo
-    giờ VN (UTC+7) — dùng cho heatmap; activityTypes (lặp lại query param) lọc nhiều loại cùng lúc, ưu
-    tiên hơn activityType. Sắp theo occurredAt giảm dần. Không cache.
+    """ Hoạt động gần đây của cả workspace, sắp theo thời gian giảm dần.
 
     Args:
         page_number (int | Unset):  Default: 1.
@@ -242,12 +232,7 @@ async def asyncio_detailed(
     activity_types: list[str] | Unset = UNSET,
 
 ) -> Response[PagedResultOfWorkspaceActivityDto | ProblemDetails]:
-    """ Danh sách hoạt động workspace
-
-     Variant workspace-wide của GET /contacts/{id}/activities — filter theo activityType, khoảng thời
-    gian, contactId. Drill-down dashboard: dayOfWeek (0=Thứ Hai..6=Chủ Nhật) + hour (0-23) bucket theo
-    giờ VN (UTC+7) — dùng cho heatmap; activityTypes (lặp lại query param) lọc nhiều loại cùng lúc, ưu
-    tiên hơn activityType. Sắp theo occurredAt giảm dần. Không cache.
+    """ Hoạt động gần đây của cả workspace, sắp theo thời gian giảm dần.
 
     Args:
         page_number (int | Unset):  Default: 1.
@@ -302,12 +287,7 @@ async def asyncio(
     activity_types: list[str] | Unset = UNSET,
 
 ) -> PagedResultOfWorkspaceActivityDto | ProblemDetails | None:
-    """ Danh sách hoạt động workspace
-
-     Variant workspace-wide của GET /contacts/{id}/activities — filter theo activityType, khoảng thời
-    gian, contactId. Drill-down dashboard: dayOfWeek (0=Thứ Hai..6=Chủ Nhật) + hour (0-23) bucket theo
-    giờ VN (UTC+7) — dùng cho heatmap; activityTypes (lặp lại query param) lọc nhiều loại cùng lúc, ưu
-    tiên hơn activityType. Sắp theo occurredAt giảm dần. Không cache.
+    """ Hoạt động gần đây của cả workspace, sắp theo thời gian giảm dần.
 
     Args:
         page_number (int | Unset):  Default: 1.

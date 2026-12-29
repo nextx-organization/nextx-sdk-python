@@ -73,7 +73,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[ProblemDetails | RecordDto]:
-    """ Lấy chi tiết record
+    """ Chi tiết 1 record.
 
     Args:
         table_id (UUID):
@@ -107,7 +107,7 @@ def sync(
     client: AuthenticatedClient | Client,
 
 ) -> ProblemDetails | RecordDto | None:
-    """ Lấy chi tiết record
+    """ Chi tiết 1 record.
 
     Args:
         table_id (UUID):
@@ -136,7 +136,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[ProblemDetails | RecordDto]:
-    """ Lấy chi tiết record
+    """ Chi tiết 1 record.
 
     Args:
         table_id (UUID):
@@ -170,7 +170,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
 
 ) -> ProblemDetails | RecordDto | None:
-    """ Lấy chi tiết record
+    """ Chi tiết 1 record.
 
     Args:
         table_id (UUID):

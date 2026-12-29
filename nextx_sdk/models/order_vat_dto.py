@@ -25,10 +25,15 @@ class OrderVatDto:
     
 
     percent: float | None | Unset = UNSET
+    """ Tỷ lệ, % """
     included: bool | Unset = UNSET
+    """ Đã gồm trong giá """
     mode: None | str | Unset = UNSET
+    """ Chế độ """
     amount: float | Unset = UNSET
+    """ Số tiền, VND """
     discount_after_vat: bool | Unset = UNSET
+    """ `true` giảm giá sau khi tính thuế, `false` giảm trước thuế """
 
 
 

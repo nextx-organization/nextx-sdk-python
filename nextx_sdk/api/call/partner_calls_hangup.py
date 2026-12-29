@@ -85,9 +85,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[PartnerCallDto | ProblemDetails]:
-    """ Gác máy
-
-     Cuộc đã kết thúc thì trả trạng thái hiện tại, không lỗi.
+    """ Gác máy một cuộc đang gọi. Cuộc đã kết thúc thì trả trạng thái hiện tại, không báo lỗi.
 
     Args:
         id (UUID):
@@ -118,9 +116,7 @@ def sync(
     client: AuthenticatedClient | Client,
 
 ) -> PartnerCallDto | ProblemDetails | None:
-    """ Gác máy
-
-     Cuộc đã kết thúc thì trả trạng thái hiện tại, không lỗi.
+    """ Gác máy một cuộc đang gọi. Cuộc đã kết thúc thì trả trạng thái hiện tại, không báo lỗi.
 
     Args:
         id (UUID):
@@ -146,9 +142,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[PartnerCallDto | ProblemDetails]:
-    """ Gác máy
-
-     Cuộc đã kết thúc thì trả trạng thái hiện tại, không lỗi.
+    """ Gác máy một cuộc đang gọi. Cuộc đã kết thúc thì trả trạng thái hiện tại, không báo lỗi.
 
     Args:
         id (UUID):
@@ -179,9 +173,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
 
 ) -> PartnerCallDto | ProblemDetails | None:
-    """ Gác máy
-
-     Cuộc đã kết thúc thì trả trạng thái hiện tại, không lỗi.
+    """ Gác máy một cuộc đang gọi. Cuộc đã kết thúc thì trả trạng thái hiện tại, không báo lỗi.
 
     Args:
         id (UUID):

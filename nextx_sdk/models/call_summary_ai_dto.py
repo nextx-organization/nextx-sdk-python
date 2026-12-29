@@ -28,12 +28,19 @@ class CallSummaryAiDto:
     
 
     call_id: UUID | Unset = UNSET
+    """ Id cuộc gọi """
     summary: None | str | Unset = UNSET
+    """ Phần tổng hợp """
     sentiment: None | str | Unset = UNSET
+    """ Cảm xúc của khách """
     sentiment_score: float | None | Unset = UNSET
+    """ Điểm cảm xúc """
     keywords_detected: list[str] | None | Unset = UNSET
+    """ Các từ khoá phát hiện được """
     action_items: list[ActionItemDto] | None | Unset = UNSET
+    """ Việc cần làm sau cuộc gọi """
     analysis_status: None | str | Unset = UNSET
+    """ Trạng thái phân tích """
 
 
 

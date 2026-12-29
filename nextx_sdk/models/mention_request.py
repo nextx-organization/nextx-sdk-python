@@ -24,20 +24,20 @@ T = TypeVar("T", bound="MentionRequest")
 class MentionRequest:
     
 
-    uid: None | str | Unset = UNSET
+    uid: None | str
+    """ Id người được nhắc tên trên kênh chat """
     offset: int | Unset = UNSET
+    """ Vị trí bắt đầu của đoạn được nhắc tên """
     length: int | Unset = UNSET
+    """ Độ dài đoạn được nhắc tên, số ký tự """
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
-        uid: None | str | Unset
-        if isinstance(self.uid, Unset):
-            uid = UNSET
-        else:
-            uid = self.uid
+        uid: None | str
+        uid = self.uid
 
         offset = self.offset
 
@@ -47,9 +47,8 @@ class MentionRequest:
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
+            "uid": uid,
         })
-        if uid is not UNSET:
-            field_dict["uid"] = uid
         if offset is not UNSET:
             field_dict["offset"] = offset
         if length is not UNSET:
@@ -62,14 +61,12 @@ class MentionRequest:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        def _parse_uid(data: object) -> None | str | Unset:
+        def _parse_uid(data: object) -> None | str:
             if data is None:
                 return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
+            return cast(None | str, data)
 
-        uid = _parse_uid(d.pop("uid", UNSET))
+        uid = _parse_uid(d.pop("uid"))
 
 
         offset = d.pop("offset", UNSET)

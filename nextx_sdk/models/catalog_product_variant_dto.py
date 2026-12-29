@@ -26,12 +26,19 @@ class CatalogProductVariantDto:
     
 
     variant_id: UUID | Unset = UNSET
+    """ Id biến thể sản phẩm """
     sku: None | str | Unset = UNSET
+    """ Mã hàng """
     name: None | str | Unset = UNSET
+    """ Tên """
     current_price: float | Unset = UNSET
+    """ Giá hiện tại, VND """
     qty_available: int | Unset = UNSET
+    """ Số có thể bán """
     sku_id: None | str | Unset = UNSET
+    """ Id mã hàng """
     barcode: None | str | Unset = UNSET
+    """ Mã vạch """
 
 
 

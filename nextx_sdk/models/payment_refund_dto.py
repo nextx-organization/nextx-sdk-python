@@ -27,27 +27,49 @@ class PaymentRefundDto:
     
 
     refund_id: UUID | Unset = UNSET
+    """ Id hoàn tiền """
     transaction_id: UUID | Unset = UNSET
+    """ Id giao dịch """
     amount: int | Unset = UNSET
+    """ Số tiền, VND """
     currency: None | str | Unset = UNSET
+    """ Loại tiền """
     refund_method: None | str | Unset = UNSET
+    """ Cách hoàn tiền """
     status: None | str | Unset = UNSET
+    """ Trạng thái """
     reason: None | str | Unset = UNSET
+    """ Lý do """
     requested_by: UUID | Unset = UNSET
+    """ Id người yêu cầu """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
     approved_by: None | Unset | UUID = UNSET
+    """ Id người duyệt """
     approved_at: datetime.datetime | None | Unset = UNSET
+    """ Duyệt lúc """
     rejected_by: None | Unset | UUID = UNSET
+    """ Id người từ chối """
     rejected_at: datetime.datetime | None | Unset = UNSET
+    """ Từ chối lúc """
     rejection_reason: None | str | Unset = UNSET
+    """ Lý do từ chối """
     processed_at: datetime.datetime | None | Unset = UNSET
+    """ Xử lý lúc """
     provider_refund_id: None | str | Unset = UNSET
+    """ Mã hoàn tiền bên cổng thanh toán """
     bank_transaction_ref: None | str | Unset = UNSET
+    """ Mã giao dịch ngân hàng """
     provider_code: None | str | Unset = UNSET
+    """ Mã nhà cung cấp dịch vụ """
     transaction_amount: int | None | Unset = UNSET
+    """ Số tiền giao dịch, VND """
     reference_type: None | str | Unset = UNSET
+    """ Loại chứng từ liên quan """
     reference_id: None | Unset | UUID = UNSET
+    """ Id chứng từ liên quan """
     provider_transaction_id: None | str | Unset = UNSET
+    """ Mã giao dịch bên cổng thanh toán """
 
 
 

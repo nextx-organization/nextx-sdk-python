@@ -71,9 +71,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[DailyPlanDto | ProblemDetails]:
-    """ Chi tiết kế hoạch ngày
-
-     Lấy thông tin chi tiết kế hoạch ngày bao gồm danh sách tuyến.
+    """ Chi tiết 1 kế hoạch viếng thăm.
 
     Args:
         id (UUID):
@@ -104,9 +102,7 @@ def sync(
     client: AuthenticatedClient | Client,
 
 ) -> DailyPlanDto | ProblemDetails | None:
-    """ Chi tiết kế hoạch ngày
-
-     Lấy thông tin chi tiết kế hoạch ngày bao gồm danh sách tuyến.
+    """ Chi tiết 1 kế hoạch viếng thăm.
 
     Args:
         id (UUID):
@@ -132,9 +128,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[DailyPlanDto | ProblemDetails]:
-    """ Chi tiết kế hoạch ngày
-
-     Lấy thông tin chi tiết kế hoạch ngày bao gồm danh sách tuyến.
+    """ Chi tiết 1 kế hoạch viếng thăm.
 
     Args:
         id (UUID):
@@ -165,9 +159,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
 
 ) -> DailyPlanDto | ProblemDetails | None:
-    """ Chi tiết kế hoạch ngày
-
-     Lấy thông tin chi tiết kế hoạch ngày bao gồm danh sách tuyến.
+    """ Chi tiết 1 kế hoạch viếng thăm.
 
     Args:
         id (UUID):

@@ -26,8 +26,11 @@ class OpenApiConvertedOrderDto:
     
 
     order_id: UUID | Unset = UNSET
+    """ Id đơn hàng """
     order_code: None | str | Unset = UNSET
+    """ Mã đơn hàng """
     status: None | str | Unset = UNSET
+    """ Trạng thái """
 
 
 

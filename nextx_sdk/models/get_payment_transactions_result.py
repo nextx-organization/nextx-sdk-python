@@ -27,12 +27,19 @@ class GetPaymentTransactionsResult:
     
 
     items: list[PaymentTransactionDto] | None | Unset = UNSET
+    """ Danh sách các dòng """
     page_number: int | Unset = UNSET
+    """ Trang cần lấy, bắt đầu từ 1 """
     page_size: int | Unset = UNSET
+    """ Số bản ghi mỗi trang """
     total_pages: int | Unset = UNSET
+    """ Tổng số trang """
     total_records: int | Unset = UNSET
+    """ Tổng số bản ghi """
     total_amount: int | Unset = UNSET
+    """ Tổng tiền, VND """
     total_net_amount: int | Unset = UNSET
+    """ Tổng thực nhận, VND """
 
 
 

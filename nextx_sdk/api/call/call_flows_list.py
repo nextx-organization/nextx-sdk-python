@@ -87,9 +87,7 @@ def sync_detailed(
     page_size: int | Unset = 20,
 
 ) -> Response[CallFlowListResult]:
-    """ Danh sách call flows
-
-     PagedResult với triggerType filter.
+    """ Liệt kê call flow.
 
     Args:
         status (str | Unset):
@@ -132,9 +130,7 @@ def sync(
     page_size: int | Unset = 20,
 
 ) -> CallFlowListResult | None:
-    """ Danh sách call flows
-
-     PagedResult với triggerType filter.
+    """ Liệt kê call flow.
 
     Args:
         status (str | Unset):
@@ -172,9 +168,7 @@ async def asyncio_detailed(
     page_size: int | Unset = 20,
 
 ) -> Response[CallFlowListResult]:
-    """ Danh sách call flows
-
-     PagedResult với triggerType filter.
+    """ Liệt kê call flow.
 
     Args:
         status (str | Unset):
@@ -217,9 +211,7 @@ async def asyncio(
     page_size: int | Unset = 20,
 
 ) -> CallFlowListResult | None:
-    """ Danh sách call flows
-
-     PagedResult với triggerType filter.
+    """ Liệt kê call flow.
 
     Args:
         status (str | Unset):

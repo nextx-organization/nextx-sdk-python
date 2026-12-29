@@ -99,9 +99,7 @@ def sync_detailed(
     page_size: int | Unset = 20,
 
 ) -> Response[CampaignListResult]:
-    """ Danh sách campaigns
-
-     PagedResult với filters: status, type, search. Bao gồm progress stats.
+    """ Liệt kê chiến dịch gọi.
 
     Args:
         status (CampaignsListStatus | Unset):
@@ -144,9 +142,7 @@ def sync(
     page_size: int | Unset = 20,
 
 ) -> CampaignListResult | None:
-    """ Danh sách campaigns
-
-     PagedResult với filters: status, type, search. Bao gồm progress stats.
+    """ Liệt kê chiến dịch gọi.
 
     Args:
         status (CampaignsListStatus | Unset):
@@ -184,9 +180,7 @@ async def asyncio_detailed(
     page_size: int | Unset = 20,
 
 ) -> Response[CampaignListResult]:
-    """ Danh sách campaigns
-
-     PagedResult với filters: status, type, search. Bao gồm progress stats.
+    """ Liệt kê chiến dịch gọi.
 
     Args:
         status (CampaignsListStatus | Unset):
@@ -229,9 +223,7 @@ async def asyncio(
     page_size: int | Unset = 20,
 
 ) -> CampaignListResult | None:
-    """ Danh sách campaigns
-
-     PagedResult với filters: status, type, search. Bao gồm progress stats.
+    """ Liệt kê chiến dịch gọi.
 
     Args:
         status (CampaignsListStatus | Unset):

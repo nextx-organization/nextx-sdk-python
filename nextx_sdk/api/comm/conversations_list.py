@@ -54,6 +54,7 @@ def _get_kwargs(
     f: str | Unset = UNSET,
     with_total: bool | Unset = False,
     phone: str | Unset = UNSET,
+    queue: bool | Unset = False,
 
 ) -> dict[str, Any]:
     
@@ -175,6 +176,8 @@ def _get_kwargs(
 
     params["phone"] = phone
 
+    params["queue"] = queue
+
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -240,29 +243,11 @@ def sync_detailed(
     f: str | Unset = UNSET,
     with_total: bool | Unset = False,
     phone: str | Unset = UNSET,
+    queue: bool | Unset = False,
 
 ) -> Response[CursorResultOfConversationSummaryDto]:
-    """ Danh sách hội thoại (cursor pagination)
-
-     Trả về danh sách hội thoại của workspace, sắp xếp theo tin nhắn mới nhất. MẶC ĐỊNH chỉ trả hội thoại
-    TIN NHẮN (Kind=Message) — hội thoại BÌNH LUẬN (Kind=Comment) KHÔNG hiện trong inbox (được quản lý ở
-    màn "Bài viết"). Truyền kind=Comment tường minh nếu cần liệt kê hội thoại bình luận. Hỗ trợ filter
-    theo channel, status, agent, và tìm kiếm theo tên liên hệ. Đặt adsOnly=true để chỉ lấy hội thoại đến
-    từ quảng cáo Facebook (Click-to-Messenger) — mỗi item kèm adContext (mẫu quảng cáo). commentFilter
-    (phễu bình luận, tự ép Kind=Comment): unanswered (chưa reply Out) | has_phone (có SĐT) | potential
-    (ý định mua) | complaint (khiếu nại) | leads (có SĐT HOẶC ý định mua) | no_private_reply (luồng bài
-    viết còn ít nhất 1 cụm chưa nhắn riêng). Mỗi item comment kèm extractedPhone, commentIntent,
-    commentHandlingStatus. dealStatus (None|Won|Lost): lọc hội thoại theo trạng thái chốt đơn.
-    salesStage (None|New|Consulting|Quoted|Won|Lost): lọc theo giai đoạn phễu bán hàng.
-    createdFrom/createdTo: lọc theo thời điểm tạo hội thoại [from, to) — drill-down theo ngày từ
-    dashboard. channelAccountId: lọc theo MỘT nguồn (page/OA/shop). channelAccountIds: lọc NHIỀU nguồn
-    cùng lúc (lặp query string ?channelAccountIds=..&channelAccountIds=..) — trả hội thoại thuộc BẤT KỲ
-    nguồn nào được chọn; gộp UNION với channelAccountId nếu truyền cả hai. channelTypes: lọc NHIỀU loại
-    kênh cùng lúc (?channelTypes=Facebook&channelTypes=ZaloOa) — UNION với channelType. statuses: lọc
-    NHIỀU trạng thái cùng lúc — UNION với status. assignedTo: nhận NHIỀU token
-    (?assignedTo=me&assignedTo=<agentId>) — mỗi token me/unassigned/agentId, kết hợp OR; 1 giá trị vẫn
-    chạy như cũ. adId: drill-down ĐÚNG 1 mẫu quảng cáo (khớp comm_conversation_attributions.ad_id) — hẹp
-    hơn adsOnly, truyền cùng lúc thì AND.
+    """ Danh sách hội thoại, tin mới nhất trước, phân trang bằng cursor. Mặc định chỉ gồm tin nhắn, không
+    gồm bình luận.
 
     Args:
         cursor (str | Unset):
@@ -289,6 +274,7 @@ def sync_detailed(
         f (str | Unset):
         with_total (bool | Unset):  Default: False.
         phone (str | Unset):
+        queue (bool | Unset):  Default: False.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -324,6 +310,7 @@ ad_id=ad_id,
 f=f,
 with_total=with_total,
 phone=phone,
+queue=queue,
 
     )
 
@@ -360,29 +347,11 @@ def sync(
     f: str | Unset = UNSET,
     with_total: bool | Unset = False,
     phone: str | Unset = UNSET,
+    queue: bool | Unset = False,
 
 ) -> CursorResultOfConversationSummaryDto | None:
-    """ Danh sách hội thoại (cursor pagination)
-
-     Trả về danh sách hội thoại của workspace, sắp xếp theo tin nhắn mới nhất. MẶC ĐỊNH chỉ trả hội thoại
-    TIN NHẮN (Kind=Message) — hội thoại BÌNH LUẬN (Kind=Comment) KHÔNG hiện trong inbox (được quản lý ở
-    màn "Bài viết"). Truyền kind=Comment tường minh nếu cần liệt kê hội thoại bình luận. Hỗ trợ filter
-    theo channel, status, agent, và tìm kiếm theo tên liên hệ. Đặt adsOnly=true để chỉ lấy hội thoại đến
-    từ quảng cáo Facebook (Click-to-Messenger) — mỗi item kèm adContext (mẫu quảng cáo). commentFilter
-    (phễu bình luận, tự ép Kind=Comment): unanswered (chưa reply Out) | has_phone (có SĐT) | potential
-    (ý định mua) | complaint (khiếu nại) | leads (có SĐT HOẶC ý định mua) | no_private_reply (luồng bài
-    viết còn ít nhất 1 cụm chưa nhắn riêng). Mỗi item comment kèm extractedPhone, commentIntent,
-    commentHandlingStatus. dealStatus (None|Won|Lost): lọc hội thoại theo trạng thái chốt đơn.
-    salesStage (None|New|Consulting|Quoted|Won|Lost): lọc theo giai đoạn phễu bán hàng.
-    createdFrom/createdTo: lọc theo thời điểm tạo hội thoại [from, to) — drill-down theo ngày từ
-    dashboard. channelAccountId: lọc theo MỘT nguồn (page/OA/shop). channelAccountIds: lọc NHIỀU nguồn
-    cùng lúc (lặp query string ?channelAccountIds=..&channelAccountIds=..) — trả hội thoại thuộc BẤT KỲ
-    nguồn nào được chọn; gộp UNION với channelAccountId nếu truyền cả hai. channelTypes: lọc NHIỀU loại
-    kênh cùng lúc (?channelTypes=Facebook&channelTypes=ZaloOa) — UNION với channelType. statuses: lọc
-    NHIỀU trạng thái cùng lúc — UNION với status. assignedTo: nhận NHIỀU token
-    (?assignedTo=me&assignedTo=<agentId>) — mỗi token me/unassigned/agentId, kết hợp OR; 1 giá trị vẫn
-    chạy như cũ. adId: drill-down ĐÚNG 1 mẫu quảng cáo (khớp comm_conversation_attributions.ad_id) — hẹp
-    hơn adsOnly, truyền cùng lúc thì AND.
+    """ Danh sách hội thoại, tin mới nhất trước, phân trang bằng cursor. Mặc định chỉ gồm tin nhắn, không
+    gồm bình luận.
 
     Args:
         cursor (str | Unset):
@@ -409,6 +378,7 @@ def sync(
         f (str | Unset):
         with_total (bool | Unset):  Default: False.
         phone (str | Unset):
+        queue (bool | Unset):  Default: False.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -445,6 +415,7 @@ ad_id=ad_id,
 f=f,
 with_total=with_total,
 phone=phone,
+queue=queue,
 
     ).parsed
 
@@ -475,29 +446,11 @@ async def asyncio_detailed(
     f: str | Unset = UNSET,
     with_total: bool | Unset = False,
     phone: str | Unset = UNSET,
+    queue: bool | Unset = False,
 
 ) -> Response[CursorResultOfConversationSummaryDto]:
-    """ Danh sách hội thoại (cursor pagination)
-
-     Trả về danh sách hội thoại của workspace, sắp xếp theo tin nhắn mới nhất. MẶC ĐỊNH chỉ trả hội thoại
-    TIN NHẮN (Kind=Message) — hội thoại BÌNH LUẬN (Kind=Comment) KHÔNG hiện trong inbox (được quản lý ở
-    màn "Bài viết"). Truyền kind=Comment tường minh nếu cần liệt kê hội thoại bình luận. Hỗ trợ filter
-    theo channel, status, agent, và tìm kiếm theo tên liên hệ. Đặt adsOnly=true để chỉ lấy hội thoại đến
-    từ quảng cáo Facebook (Click-to-Messenger) — mỗi item kèm adContext (mẫu quảng cáo). commentFilter
-    (phễu bình luận, tự ép Kind=Comment): unanswered (chưa reply Out) | has_phone (có SĐT) | potential
-    (ý định mua) | complaint (khiếu nại) | leads (có SĐT HOẶC ý định mua) | no_private_reply (luồng bài
-    viết còn ít nhất 1 cụm chưa nhắn riêng). Mỗi item comment kèm extractedPhone, commentIntent,
-    commentHandlingStatus. dealStatus (None|Won|Lost): lọc hội thoại theo trạng thái chốt đơn.
-    salesStage (None|New|Consulting|Quoted|Won|Lost): lọc theo giai đoạn phễu bán hàng.
-    createdFrom/createdTo: lọc theo thời điểm tạo hội thoại [from, to) — drill-down theo ngày từ
-    dashboard. channelAccountId: lọc theo MỘT nguồn (page/OA/shop). channelAccountIds: lọc NHIỀU nguồn
-    cùng lúc (lặp query string ?channelAccountIds=..&channelAccountIds=..) — trả hội thoại thuộc BẤT KỲ
-    nguồn nào được chọn; gộp UNION với channelAccountId nếu truyền cả hai. channelTypes: lọc NHIỀU loại
-    kênh cùng lúc (?channelTypes=Facebook&channelTypes=ZaloOa) — UNION với channelType. statuses: lọc
-    NHIỀU trạng thái cùng lúc — UNION với status. assignedTo: nhận NHIỀU token
-    (?assignedTo=me&assignedTo=<agentId>) — mỗi token me/unassigned/agentId, kết hợp OR; 1 giá trị vẫn
-    chạy như cũ. adId: drill-down ĐÚNG 1 mẫu quảng cáo (khớp comm_conversation_attributions.ad_id) — hẹp
-    hơn adsOnly, truyền cùng lúc thì AND.
+    """ Danh sách hội thoại, tin mới nhất trước, phân trang bằng cursor. Mặc định chỉ gồm tin nhắn, không
+    gồm bình luận.
 
     Args:
         cursor (str | Unset):
@@ -524,6 +477,7 @@ async def asyncio_detailed(
         f (str | Unset):
         with_total (bool | Unset):  Default: False.
         phone (str | Unset):
+        queue (bool | Unset):  Default: False.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -559,6 +513,7 @@ ad_id=ad_id,
 f=f,
 with_total=with_total,
 phone=phone,
+queue=queue,
 
     )
 
@@ -595,29 +550,11 @@ async def asyncio(
     f: str | Unset = UNSET,
     with_total: bool | Unset = False,
     phone: str | Unset = UNSET,
+    queue: bool | Unset = False,
 
 ) -> CursorResultOfConversationSummaryDto | None:
-    """ Danh sách hội thoại (cursor pagination)
-
-     Trả về danh sách hội thoại của workspace, sắp xếp theo tin nhắn mới nhất. MẶC ĐỊNH chỉ trả hội thoại
-    TIN NHẮN (Kind=Message) — hội thoại BÌNH LUẬN (Kind=Comment) KHÔNG hiện trong inbox (được quản lý ở
-    màn "Bài viết"). Truyền kind=Comment tường minh nếu cần liệt kê hội thoại bình luận. Hỗ trợ filter
-    theo channel, status, agent, và tìm kiếm theo tên liên hệ. Đặt adsOnly=true để chỉ lấy hội thoại đến
-    từ quảng cáo Facebook (Click-to-Messenger) — mỗi item kèm adContext (mẫu quảng cáo). commentFilter
-    (phễu bình luận, tự ép Kind=Comment): unanswered (chưa reply Out) | has_phone (có SĐT) | potential
-    (ý định mua) | complaint (khiếu nại) | leads (có SĐT HOẶC ý định mua) | no_private_reply (luồng bài
-    viết còn ít nhất 1 cụm chưa nhắn riêng). Mỗi item comment kèm extractedPhone, commentIntent,
-    commentHandlingStatus. dealStatus (None|Won|Lost): lọc hội thoại theo trạng thái chốt đơn.
-    salesStage (None|New|Consulting|Quoted|Won|Lost): lọc theo giai đoạn phễu bán hàng.
-    createdFrom/createdTo: lọc theo thời điểm tạo hội thoại [from, to) — drill-down theo ngày từ
-    dashboard. channelAccountId: lọc theo MỘT nguồn (page/OA/shop). channelAccountIds: lọc NHIỀU nguồn
-    cùng lúc (lặp query string ?channelAccountIds=..&channelAccountIds=..) — trả hội thoại thuộc BẤT KỲ
-    nguồn nào được chọn; gộp UNION với channelAccountId nếu truyền cả hai. channelTypes: lọc NHIỀU loại
-    kênh cùng lúc (?channelTypes=Facebook&channelTypes=ZaloOa) — UNION với channelType. statuses: lọc
-    NHIỀU trạng thái cùng lúc — UNION với status. assignedTo: nhận NHIỀU token
-    (?assignedTo=me&assignedTo=<agentId>) — mỗi token me/unassigned/agentId, kết hợp OR; 1 giá trị vẫn
-    chạy như cũ. adId: drill-down ĐÚNG 1 mẫu quảng cáo (khớp comm_conversation_attributions.ad_id) — hẹp
-    hơn adsOnly, truyền cùng lúc thì AND.
+    """ Danh sách hội thoại, tin mới nhất trước, phân trang bằng cursor. Mặc định chỉ gồm tin nhắn, không
+    gồm bình luận.
 
     Args:
         cursor (str | Unset):
@@ -644,6 +581,7 @@ async def asyncio(
         f (str | Unset):
         with_total (bool | Unset):  Default: False.
         phone (str | Unset):
+        queue (bool | Unset):  Default: False.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -680,5 +618,6 @@ ad_id=ad_id,
 f=f,
 with_total=with_total,
 phone=phone,
+queue=queue,
 
     )).parsed

@@ -29,19 +29,33 @@ class TicketSummaryDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     subject: None | str | Unset = UNSET
+    """ Tiêu đề """
     category: None | str | Unset = UNSET
+    """ Nhóm phân loại """
     priority: None | str | Unset = UNSET
+    """ Mức ưu tiên """
     status: None | str | Unset = UNSET
+    """ Trạng thái """
     contact_id: UUID | Unset = UNSET
+    """ Id khách hàng trong CRM """
     contact_name: None | str | Unset = UNSET
+    """ Tên khách """
     assignee_id: None | Unset | UUID = UNSET
+    """ Id người được giao """
     assignee_name: None | str | Unset = UNSET
+    """ Người phụ trách """
     first_response_at: datetime.datetime | None | Unset = UNSET
+    """ Phản hồi đầu tiên lúc """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
     due_date: datetime.datetime | None | Unset = UNSET
+    """ Ngày đến hạn """
     sla_status: None | str | Unset = UNSET
+    """ Tình trạng hạn xử lý """
     custom_fields: None | TicketSummaryDtoCustomFieldsType0 | Unset = UNSET
+    """ Giá trị các trường tuỳ chỉnh, dạng mã trường và giá trị """
 
 
 

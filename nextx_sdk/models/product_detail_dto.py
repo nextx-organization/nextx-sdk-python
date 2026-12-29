@@ -19,6 +19,7 @@ if TYPE_CHECKING:
   from ..models.brand_ref_dto import BrandRefDto
   from ..models.category_ref_dto import CategoryRefDto
   from ..models.location_ref_dto import LocationRefDto
+  from ..models.product_branch_sale_dto import ProductBranchSaleDto
   from ..models.product_branch_stock_detail_dto import ProductBranchStockDetailDto
   from ..models.product_detail_dto_custom_fields_type_0 import ProductDetailDtoCustomFieldsType0
   from ..models.unit_ref_dto import UnitRefDto
@@ -36,53 +37,107 @@ class ProductDetailDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     code: None | str | Unset = UNSET
+    """ Mã """
     name: None | str | Unset = UNSET
+    """ Tên """
     product_type: None | str | Unset = UNSET
+    """ Loại sản phẩm: `SIMPLE` đơn, `VARIANT` có biến thể """
     tracking_type: None | str | Unset = UNSET
+    """ Cách quản lý tồn, ví dụ `STANDARD` thường, `LOT` theo lô, `SERVICE` dịch vụ """
     barcode: None | str | Unset = UNSET
+    """ Mã vạch """
     category: CategoryRefDto | Unset = UNSET
     brand: BrandRefDto | Unset = UNSET
     unit: UnitRefDto | Unset = UNSET
     current_price: float | None | Unset = UNSET
+    """ Giá hiện tại, VND """
     current_cost: float | None | Unset = UNSET
+    """ Giá vốn hiện tại, VND """
     wholesale_price: float | None | Unset = UNSET
+    """ Giá sỉ, VND """
     tax_rate: float | Unset = UNSET
+    """ Thuế suất, % """
     sell_price_includes_vat: bool | Unset = UNSET
+    """ Giá bán đã gồm thuế GTGT """
     stock_quantity: float | Unset = UNSET
+    """ Số lượng tồn """
     warranty_months: int | Unset = UNSET
+    """ Bảo hành, tháng """
     status: None | str | Unset = UNSET
+    """ Trạng thái """
     description: None | str | Unset = UNSET
+    """ Mô tả """
     image_key: None | str | Unset = UNSET
+    """ Khoá ảnh """
     image_url: None | str | Unset = UNSET
+    """ Đường dẫn ảnh """
     image_keys: list[str] | None | Unset = UNSET
+    """ Khoá các ảnh """
     image_urls: list[str] | None | Unset = UNSET
+    """ Đường dẫn các ảnh """
     variant_count: int | Unset = UNSET
+    """ Số biến thể """
     attributes: None | str | Unset = UNSET
+    """ Các thuộc tính """
     min_price: float | None | Unset = UNSET
+    """ Giá thấp nhất, VND """
     max_price: float | None | Unset = UNSET
+    """ Giá cao nhất, VND """
     default_sku_id: None | Unset | UUID = UNSET
+    """ Id mã hàng mặc định """
     is_lot_tracked: bool | Unset = UNSET
+    """ Quản lý theo lô """
     is_serial_tracked: bool | Unset = UNSET
+    """ Quản lý theo serial """
     is_sold_directly: bool | Unset = UNSET
+    """ Bán trực tiếp được """
     is_delete_protected: bool | Unset = UNSET
+    """ Không cho xoá """
     notes: None | str | Unset = UNSET
+    """ Ghi chú """
     kit_price_mode: ProductDetailDtoKitPriceMode | Unset = UNSET
+    """ Giá combo: `AutoCalculate` cộng từ thành phần, `Override` đặt tay """
     kit_price_override: float | None | Unset = UNSET
+    """ Giá combo đặt tay, VND """
     stock_by_branch: list[ProductBranchStockDetailDto] | None | Unset = UNSET
+    """ Tồn theo chi nhánh """
     min_stock_level: float | None | Unset = UNSET
+    """ Tồn tối thiểu """
     max_stock_level: float | None | Unset = UNSET
+    """ Tồn tối đa """
     weight: float | None | Unset = UNSET
+    """ Khối lượng """
     weight_unit: None | str | Unset = UNSET
+    """ Đơn vị khối lượng """
     length_cm: float | None | Unset = UNSET
+    """ Chiều dài, cm """
     width_cm: float | None | Unset = UNSET
+    """ Chiều rộng, cm """
     height_cm: float | None | Unset = UNSET
+    """ Chiều cao, cm """
     locations: list[LocationRefDto] | None | Unset = UNSET
+    """ Các vị trí kho """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
     updated_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm cập nhật gần nhất """
     custom_fields: None | ProductDetailDtoCustomFieldsType0 | Unset = UNSET
+    """ Giá trị các trường tuỳ chỉnh, dạng mã trường và giá trị """
     invoice_name: None | str | Unset = UNSET
+    """ Tên trên hoá đơn """
     purchase_price: float | None | Unset = UNSET
+    """ Giá nhập, VND """
+    usage_days_per_unit: int | None | Unset = UNSET
+    """ Một đơn vị dùng trong bao nhiêu ngày """
+    item_kind: None | str | Unset = UNSET
+    """ Loại hàng """
+    item_kind_declared: bool | Unset = UNSET
+    accounting_group_id: None | Unset | UUID = UNSET
+    """ Id nhóm hạch toán """
+    branch_sales: list[ProductBranchSaleDto] | None | Unset = UNSET
+    """ Cài đặt bán theo chi nhánh """
 
 
 
@@ -92,6 +147,7 @@ class ProductDetailDto:
         from ..models.brand_ref_dto import BrandRefDto # noqa: PLC0415
         from ..models.category_ref_dto import CategoryRefDto # noqa: PLC0415
         from ..models.location_ref_dto import LocationRefDto # noqa: PLC0415
+        from ..models.product_branch_sale_dto import ProductBranchSaleDto # noqa: PLC0415
         from ..models.product_branch_stock_detail_dto import ProductBranchStockDetailDto # noqa: PLC0415
         from ..models.product_detail_dto_custom_fields_type_0 import ProductDetailDtoCustomFieldsType0 # noqa: PLC0415
         from ..models.unit_ref_dto import UnitRefDto # noqa: PLC0415
@@ -360,6 +416,41 @@ class ProductDetailDto:
         else:
             purchase_price = self.purchase_price
 
+        usage_days_per_unit: int | None | Unset
+        if isinstance(self.usage_days_per_unit, Unset):
+            usage_days_per_unit = UNSET
+        else:
+            usage_days_per_unit = self.usage_days_per_unit
+
+        item_kind: None | str | Unset
+        if isinstance(self.item_kind, Unset):
+            item_kind = UNSET
+        else:
+            item_kind = self.item_kind
+
+        item_kind_declared = self.item_kind_declared
+
+        accounting_group_id: None | str | Unset
+        if isinstance(self.accounting_group_id, Unset):
+            accounting_group_id = UNSET
+        elif isinstance(self.accounting_group_id, UUID):
+            accounting_group_id = str(self.accounting_group_id)
+        else:
+            accounting_group_id = self.accounting_group_id
+
+        branch_sales: list[dict[str, Any]] | None | Unset
+        if isinstance(self.branch_sales, Unset):
+            branch_sales = UNSET
+        elif isinstance(self.branch_sales, list):
+            branch_sales = []
+            for branch_sales_type_0_item_data in self.branch_sales:
+                branch_sales_type_0_item = branch_sales_type_0_item_data.to_dict()
+                branch_sales.append(branch_sales_type_0_item)
+
+
+        else:
+            branch_sales = self.branch_sales
+
 
         field_dict: dict[str, Any] = {}
 
@@ -461,6 +552,16 @@ class ProductDetailDto:
             field_dict["invoiceName"] = invoice_name
         if purchase_price is not UNSET:
             field_dict["purchasePrice"] = purchase_price
+        if usage_days_per_unit is not UNSET:
+            field_dict["usageDaysPerUnit"] = usage_days_per_unit
+        if item_kind is not UNSET:
+            field_dict["itemKind"] = item_kind
+        if item_kind_declared is not UNSET:
+            field_dict["itemKindDeclared"] = item_kind_declared
+        if accounting_group_id is not UNSET:
+            field_dict["accountingGroupId"] = accounting_group_id
+        if branch_sales is not UNSET:
+            field_dict["branchSales"] = branch_sales
 
         return field_dict
 
@@ -471,6 +572,7 @@ class ProductDetailDto:
         from ..models.brand_ref_dto import BrandRefDto # noqa: PLC0415
         from ..models.category_ref_dto import CategoryRefDto # noqa: PLC0415
         from ..models.location_ref_dto import LocationRefDto # noqa: PLC0415
+        from ..models.product_branch_sale_dto import ProductBranchSaleDto # noqa: PLC0415
         from ..models.product_branch_stock_detail_dto import ProductBranchStockDetailDto # noqa: PLC0415
         from ..models.product_detail_dto_custom_fields_type_0 import ProductDetailDtoCustomFieldsType0 # noqa: PLC0415
         from ..models.unit_ref_dto import UnitRefDto # noqa: PLC0415
@@ -949,6 +1051,73 @@ class ProductDetailDto:
         purchase_price = _parse_purchase_price(d.pop("purchasePrice", UNSET))
 
 
+        def _parse_usage_days_per_unit(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        usage_days_per_unit = _parse_usage_days_per_unit(d.pop("usageDaysPerUnit", UNSET))
+
+
+        def _parse_item_kind(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        item_kind = _parse_item_kind(d.pop("itemKind", UNSET))
+
+
+        item_kind_declared = d.pop("itemKindDeclared", UNSET)
+
+        def _parse_accounting_group_id(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                accounting_group_id_type_0 = UUID(data)
+
+
+
+                return accounting_group_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        accounting_group_id = _parse_accounting_group_id(d.pop("accountingGroupId", UNSET))
+
+
+        def _parse_branch_sales(data: object) -> list[ProductBranchSaleDto] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                branch_sales_type_0 = []
+                _branch_sales_type_0 = data
+                for branch_sales_type_0_item_data in (_branch_sales_type_0):
+                    branch_sales_type_0_item = ProductBranchSaleDto.from_dict(branch_sales_type_0_item_data)
+
+
+
+                    branch_sales_type_0.append(branch_sales_type_0_item)
+
+                return branch_sales_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[ProductBranchSaleDto] | None | Unset, data)
+
+        branch_sales = _parse_branch_sales(d.pop("branchSales", UNSET))
+
+
         product_detail_dto = cls(
             id=id,
             code=code,
@@ -998,6 +1167,11 @@ class ProductDetailDto:
             custom_fields=custom_fields,
             invoice_name=invoice_name,
             purchase_price=purchase_price,
+            usage_days_per_unit=usage_days_per_unit,
+            item_kind=item_kind,
+            item_kind_declared=item_kind_declared,
+            accounting_group_id=accounting_group_id,
+            branch_sales=branch_sales,
         )
 
         return product_detail_dto

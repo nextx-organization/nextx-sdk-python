@@ -192,9 +192,8 @@ def sync_detailed(
     branch_id: UUID | Unset = UNSET,
 
 ) -> Response[CustomerListResult]:
-    """ Danh sách khách hàng
-
-     Lấy danh sách khách hàng theo workspace, có hỗ trợ lọc và phân trang.
+    """ Liệt kê khách hàng. branchId chỉ có hiệu lực khi nhà bật "Phân khách theo chi nhánh" (mặc định TẮT)
+    — khi tắt, tham số bị bỏ qua.
 
     Args:
         group_id (UUID | Unset):
@@ -294,9 +293,8 @@ def sync(
     branch_id: UUID | Unset = UNSET,
 
 ) -> CustomerListResult | None:
-    """ Danh sách khách hàng
-
-     Lấy danh sách khách hàng theo workspace, có hỗ trợ lọc và phân trang.
+    """ Liệt kê khách hàng. branchId chỉ có hiệu lực khi nhà bật "Phân khách theo chi nhánh" (mặc định TẮT)
+    — khi tắt, tham số bị bỏ qua.
 
     Args:
         group_id (UUID | Unset):
@@ -391,9 +389,8 @@ async def asyncio_detailed(
     branch_id: UUID | Unset = UNSET,
 
 ) -> Response[CustomerListResult]:
-    """ Danh sách khách hàng
-
-     Lấy danh sách khách hàng theo workspace, có hỗ trợ lọc và phân trang.
+    """ Liệt kê khách hàng. branchId chỉ có hiệu lực khi nhà bật "Phân khách theo chi nhánh" (mặc định TẮT)
+    — khi tắt, tham số bị bỏ qua.
 
     Args:
         group_id (UUID | Unset):
@@ -493,9 +490,8 @@ async def asyncio(
     branch_id: UUID | Unset = UNSET,
 
 ) -> CustomerListResult | None:
-    """ Danh sách khách hàng
-
-     Lấy danh sách khách hàng theo workspace, có hỗ trợ lọc và phân trang.
+    """ Liệt kê khách hàng. branchId chỉ có hiệu lực khi nhà bật "Phân khách theo chi nhánh" (mặc định TẮT)
+    — khi tắt, tham số bị bỏ qua.
 
     Args:
         group_id (UUID | Unset):

@@ -27,10 +27,15 @@ class SalesOrderPaymentDto:
     
 
     receipt_id: UUID | Unset = UNSET
+    """ Id phiếu thu """
     receipt_code: None | str | Unset = UNSET
+    """ Mã phiếu thu """
     date: datetime.datetime | Unset = UNSET
+    """ Ngày """
     payment_method: None | str | Unset = UNSET
+    """ Cách thanh toán """
     amount: float | Unset = UNSET
+    """ Số tiền, VND """
 
 
 

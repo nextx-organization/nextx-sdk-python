@@ -26,11 +26,17 @@ class OpenApiOrderItemRequest:
     
 
     product_id: None | Unset | UUID = UNSET
+    """ Id sản phẩm """
     sku: None | str | Unset = UNSET
+    """ Mã hàng """
     quantity: float | Unset = UNSET
+    """ Số lượng """
     unit_price: float | None | Unset = UNSET
+    """ Đơn giá, VND """
     note: None | str | Unset = UNSET
+    """ Ghi chú """
     unit_code: None | str | Unset = UNSET
+    """ Mã đơn vị tính """
 
 
 

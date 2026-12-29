@@ -26,8 +26,11 @@ class LocationRefDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     name: None | str | Unset = UNSET
+    """ Tên """
     code: None | str | Unset = UNSET
+    """ Mã """
 
 
 

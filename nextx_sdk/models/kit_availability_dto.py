@@ -26,10 +26,15 @@ class KitAvailabilityDto:
     
 
     kit_sku_id: UUID | Unset = UNSET
+    """ Id mã combo """
     available_sets: float | None | Unset = UNSET
+    """ Số bộ bán được """
     component_count: int | Unset = UNSET
+    """ Số thành phần """
     limiting_component_sku_id: None | Unset | UUID = UNSET
+    """ Id mã hàng thiếu trước tiên """
     limiting_component_name: None | str | Unset = UNSET
+    """ Thành phần thiếu trước tiên """
 
 
 

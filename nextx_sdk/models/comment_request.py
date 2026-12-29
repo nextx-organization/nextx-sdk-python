@@ -25,6 +25,7 @@ class CommentRequest:
     
 
     comment: None | str | Unset = UNSET
+    """ Nhận xét """
 
 
 

@@ -101,12 +101,7 @@ def sync_detailed(
     body: CreateContactRequest | Unset = UNSET,
 
 ) -> Response[ContactDetailDto | ProblemDetails]:
-    """ Tạo contact mới
-
-     Tạo contact (ADR-CRM4 v1.3). lifecycle_stage = Lead nếu không gửi; gửi lifecycleStage = "Customer"
-    để tạo thẳng khách hàng (nút Thêm khách hàng). ContactType IMMUTABLE sau khi tạo (INV-CRM4-11).
-    referralCodeId (P5): chỉ quản lý (crm.settings.manage) — mã nhân viên + bỏ trống người phụ trách ⇒
-    chủ mã nhận lead.
+    """ Tạo liên hệ mới.
 
     Args:
         body (CreateContactRequest | Unset):
@@ -137,12 +132,7 @@ def sync(
     body: CreateContactRequest | Unset = UNSET,
 
 ) -> ContactDetailDto | ProblemDetails | None:
-    """ Tạo contact mới
-
-     Tạo contact (ADR-CRM4 v1.3). lifecycle_stage = Lead nếu không gửi; gửi lifecycleStage = "Customer"
-    để tạo thẳng khách hàng (nút Thêm khách hàng). ContactType IMMUTABLE sau khi tạo (INV-CRM4-11).
-    referralCodeId (P5): chỉ quản lý (crm.settings.manage) — mã nhân viên + bỏ trống người phụ trách ⇒
-    chủ mã nhận lead.
+    """ Tạo liên hệ mới.
 
     Args:
         body (CreateContactRequest | Unset):
@@ -168,12 +158,7 @@ async def asyncio_detailed(
     body: CreateContactRequest | Unset = UNSET,
 
 ) -> Response[ContactDetailDto | ProblemDetails]:
-    """ Tạo contact mới
-
-     Tạo contact (ADR-CRM4 v1.3). lifecycle_stage = Lead nếu không gửi; gửi lifecycleStage = "Customer"
-    để tạo thẳng khách hàng (nút Thêm khách hàng). ContactType IMMUTABLE sau khi tạo (INV-CRM4-11).
-    referralCodeId (P5): chỉ quản lý (crm.settings.manage) — mã nhân viên + bỏ trống người phụ trách ⇒
-    chủ mã nhận lead.
+    """ Tạo liên hệ mới.
 
     Args:
         body (CreateContactRequest | Unset):
@@ -204,12 +189,7 @@ async def asyncio(
     body: CreateContactRequest | Unset = UNSET,
 
 ) -> ContactDetailDto | ProblemDetails | None:
-    """ Tạo contact mới
-
-     Tạo contact (ADR-CRM4 v1.3). lifecycle_stage = Lead nếu không gửi; gửi lifecycleStage = "Customer"
-    để tạo thẳng khách hàng (nút Thêm khách hàng). ContactType IMMUTABLE sau khi tạo (INV-CRM4-11).
-    referralCodeId (P5): chỉ quản lý (crm.settings.manage) — mã nhân viên + bỏ trống người phụ trách ⇒
-    chủ mã nhận lead.
+    """ Tạo liên hệ mới.
 
     Args:
         body (CreateContactRequest | Unset):

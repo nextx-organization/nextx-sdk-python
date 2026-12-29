@@ -30,18 +30,31 @@ class SendMessageRequest:
     
 
     type_: SendMessageRequestType | Unset = UNSET
+    """ Loại """
     content: None | str | Unset = UNSET
+    """ Nội dung """
     storage_key: None | str | Unset = UNSET
+    """ Khoá tệp đã tải lên """
     file_name: None | str | Unset = UNSET
+    """ Tên tệp """
     file_size_bytes: int | None | Unset = UNSET
+    """ Dung lượng tệp, byte """
     mime_type: None | str | Unset = UNSET
+    """ Kiểu tệp, ví dụ `image/jpeg` """
     client_id: None | str | Unset = UNSET
+    """ Mã tin do bên gửi tự đặt; gửi lại cùng mã thì không tạo tin mới """
     product_snapshot: None | str | Unset = UNSET
+    """ Thông tin sản phẩm lúc gửi tin """
     visibility: None | str | Unset = UNSET
+    """ Ai thấy tin này; `private` là nhắn riêng cho người bình luận """
     mentions: list[MentionRequest] | None | Unset = UNSET
+    """ Những người được nhắc tên """
     reply_to_message_id: None | Unset | UUID = UNSET
+    """ Id tin nhắn được trả lời """
     comment_cluster_id: None | Unset | UUID = UNSET
+    """ Id cụm bình luận """
     reply_to_comment_message_id: None | Unset | UUID = UNSET
+    """ Id bình luận được trả lời """
 
 
 

@@ -69,7 +69,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[Any | ProblemDetails]:
-    """ Xoá mềm record
+    """ Xoá record.
 
     Args:
         table_id (UUID):
@@ -103,7 +103,7 @@ def sync(
     client: AuthenticatedClient | Client,
 
 ) -> Any | ProblemDetails | None:
-    """ Xoá mềm record
+    """ Xoá record.
 
     Args:
         table_id (UUID):
@@ -132,7 +132,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[Any | ProblemDetails]:
-    """ Xoá mềm record
+    """ Xoá record.
 
     Args:
         table_id (UUID):
@@ -166,7 +166,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
 
 ) -> Any | ProblemDetails | None:
-    """ Xoá mềm record
+    """ Xoá record.
 
     Args:
         table_id (UUID):

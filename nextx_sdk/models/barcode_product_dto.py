@@ -26,20 +26,35 @@ class BarcodeProductDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     code: None | str | Unset = UNSET
+    """ Mã """
     name: None | str | Unset = UNSET
+    """ Tên """
     image_url: None | str | Unset = UNSET
+    """ Đường dẫn ảnh """
     tracking_type: None | str | Unset = UNSET
+    """ Cách quản lý tồn, ví dụ `STANDARD` thường, `LOT` theo lô, `SERVICE` dịch vụ """
     selling_price: float | None | Unset = UNSET
+    """ Giá bán, VND """
     stock_quantity: float | None | Unset = UNSET
+    """ Số lượng tồn """
     barcode: None | str | Unset = UNSET
+    """ Mã vạch """
     tax_rate: float | None | Unset = UNSET
+    """ Thuế suất, % """
     unit_code: None | str | Unset = UNSET
+    """ Mã đơn vị tính """
     matched_unit_code: None | str | Unset = UNSET
+    """ Mã đơn vị ứng với mã vạch """
     variant_id: None | Unset | UUID = UNSET
+    """ Id biến thể sản phẩm """
     sku_id: None | Unset | UUID = UNSET
+    """ Id mã hàng """
     variant_name: None | str | Unset = UNSET
+    """ Tên biến thể """
     variant_is_active: bool | None | Unset = UNSET
+    """ Biến thể đang bán """
 
 
 

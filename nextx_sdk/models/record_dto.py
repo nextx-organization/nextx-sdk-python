@@ -27,11 +27,17 @@ class RecordDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     table_id: UUID | Unset = UNSET
+    """ Id bảng dữ liệu """
     data: None | str | Unset = UNSET
+    """ Giá trị từng cột của dòng, dạng mã cột và giá trị """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
     updated_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm cập nhật gần nhất """
     row_color: None | str | Unset = UNSET
+    """ Màu của dòng """
 
 
 

@@ -33,26 +33,54 @@ class ProviderConfigDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     workspace_id: UUID | Unset = UNSET
+    """ Id công ty trên NextX """
     branch_id: None | Unset | UUID = UNSET
+    """ Id chi nhánh """
     invoice_context: ProviderConfigDtoInvoiceContext | Unset = UNSET
+    """ Hoá đơn thuộc luồng nào """
     provider_code: ProviderConfigDtoProviderCode | Unset = UNSET
+    """ Mã nhà cung cấp dịch vụ """
     display_name: None | str | Unset = UNSET
+    """ Tên hiển thị """
     is_active: bool | Unset = UNSET
+    """ Đang dùng """
     is_test_mode: bool | Unset = UNSET
+    """ Đang ở môi trường thử, hoá đơn không có giá trị pháp lý """
     auto_issue_enabled: bool | Unset = UNSET
+    """ Tự phát hành hoá đơn """
     auto_issue_hour: int | None | Unset = UNSET
+    """ Giờ tự phát hành """
     issuer_tax_code: None | str | Unset = UNSET
+    """ Mã số thuế bên bán """
     issuer_name: None | str | Unset = UNSET
+    """ Tên bên bán """
     issuer_address: None | str | Unset = UNSET
+    """ Địa chỉ bên bán """
     issuer_phone: None | str | Unset = UNSET
+    """ Số điện thoại bên bán """
     issuer_email: None | str | Unset = UNSET
+    """ Email bên bán """
     issuer_bank_name: None | str | Unset = UNSET
+    """ Ngân hàng bên bán """
     issuer_bank_account: None | str | Unset = UNSET
+    """ Số tài khoản bên bán """
     default_vat_rate: float | None | Unset = UNSET
+    """ Thuế suất mặc định, % """
+    item_name_prefix: None | str | Unset = UNSET
+    """ Chữ thêm trước tên hàng """
     config_public: None | ProviderConfigDtoConfigPublicType0 | Unset = UNSET
+    """ Phần cấu hình được phép xem """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
     updated_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm cập nhật gần nhất """
+    auto_issue_mode: None | str | Unset = UNSET
+    """ Cách tự phát hành """
+    issue_per_payment: bool | Unset = UNSET
+    """ Xuất hoá đơn theo từng lần thu """
+    issue_endpoint_host: None | str | Unset = UNSET
 
 
 
@@ -152,6 +180,12 @@ class ProviderConfigDto:
         else:
             default_vat_rate = self.default_vat_rate
 
+        item_name_prefix: None | str | Unset
+        if isinstance(self.item_name_prefix, Unset):
+            item_name_prefix = UNSET
+        else:
+            item_name_prefix = self.item_name_prefix
+
         config_public: dict[str, Any] | None | Unset
         if isinstance(self.config_public, Unset):
             config_public = UNSET
@@ -167,6 +201,20 @@ class ProviderConfigDto:
         updated_at: str | Unset = UNSET
         if not isinstance(self.updated_at, Unset):
             updated_at = self.updated_at.isoformat()
+
+        auto_issue_mode: None | str | Unset
+        if isinstance(self.auto_issue_mode, Unset):
+            auto_issue_mode = UNSET
+        else:
+            auto_issue_mode = self.auto_issue_mode
+
+        issue_per_payment = self.issue_per_payment
+
+        issue_endpoint_host: None | str | Unset
+        if isinstance(self.issue_endpoint_host, Unset):
+            issue_endpoint_host = UNSET
+        else:
+            issue_endpoint_host = self.issue_endpoint_host
 
 
         field_dict: dict[str, Any] = {}
@@ -209,12 +257,20 @@ class ProviderConfigDto:
             field_dict["issuerBankAccount"] = issuer_bank_account
         if default_vat_rate is not UNSET:
             field_dict["defaultVatRate"] = default_vat_rate
+        if item_name_prefix is not UNSET:
+            field_dict["itemNamePrefix"] = item_name_prefix
         if config_public is not UNSET:
             field_dict["configPublic"] = config_public
         if created_at is not UNSET:
             field_dict["createdAt"] = created_at
         if updated_at is not UNSET:
             field_dict["updatedAt"] = updated_at
+        if auto_issue_mode is not UNSET:
+            field_dict["autoIssueMode"] = auto_issue_mode
+        if issue_per_payment is not UNSET:
+            field_dict["issuePerPayment"] = issue_per_payment
+        if issue_endpoint_host is not UNSET:
+            field_dict["issueEndpointHost"] = issue_endpoint_host
 
         return field_dict
 
@@ -390,6 +446,16 @@ class ProviderConfigDto:
         default_vat_rate = _parse_default_vat_rate(d.pop("defaultVatRate", UNSET))
 
 
+        def _parse_item_name_prefix(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        item_name_prefix = _parse_item_name_prefix(d.pop("itemNamePrefix", UNSET))
+
+
         def _parse_config_public(data: object) -> None | ProviderConfigDtoConfigPublicType0 | Unset:
             if data is None:
                 return data
@@ -430,6 +496,28 @@ class ProviderConfigDto:
 
 
 
+        def _parse_auto_issue_mode(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        auto_issue_mode = _parse_auto_issue_mode(d.pop("autoIssueMode", UNSET))
+
+
+        issue_per_payment = d.pop("issuePerPayment", UNSET)
+
+        def _parse_issue_endpoint_host(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        issue_endpoint_host = _parse_issue_endpoint_host(d.pop("issueEndpointHost", UNSET))
+
+
         provider_config_dto = cls(
             id=id,
             workspace_id=workspace_id,
@@ -449,9 +537,13 @@ class ProviderConfigDto:
             issuer_bank_name=issuer_bank_name,
             issuer_bank_account=issuer_bank_account,
             default_vat_rate=default_vat_rate,
+            item_name_prefix=item_name_prefix,
             config_public=config_public,
             created_at=created_at,
             updated_at=updated_at,
+            auto_issue_mode=auto_issue_mode,
+            issue_per_payment=issue_per_payment,
+            issue_endpoint_host=issue_endpoint_host,
         )
 
         return provider_config_dto

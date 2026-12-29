@@ -27,13 +27,21 @@ class OpenApiOrderShipmentDto:
     
 
     carrier_code: None | str | Unset = UNSET
+    """ Mã đơn vị vận chuyển """
     tracking_code: None | str | Unset = UNSET
+    """ Mã vận đơn """
     status: None | str | Unset = UNSET
+    """ Trạng thái """
     shipping_fee: float | Unset = UNSET
+    """ Phí giao hàng, VND """
     cod_amount: float | None | Unset = UNSET
+    """ Tiền thu hộ khi giao, VND """
     status_text: None | str | Unset = UNSET
+    """ Tên trạng thái """
     tracking_url: None | str | Unset = UNSET
+    """ Đường dẫn theo dõi vận đơn """
     events: list[OpenApiShipmentEventDto] | None | Unset = UNSET
+    """ Các sự kiện """
 
 
 

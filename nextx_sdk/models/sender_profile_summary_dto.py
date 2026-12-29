@@ -26,8 +26,11 @@ class SenderProfileSummaryDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     from_name: None | str | Unset = UNSET
+    """ Tên người gửi """
     from_email: None | str | Unset = UNSET
+    """ Email người gửi """
 
 
 

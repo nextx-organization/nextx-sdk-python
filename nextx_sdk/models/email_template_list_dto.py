@@ -27,12 +27,19 @@ class EmailTemplateListDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     name: None | str | Unset = UNSET
+    """ Tên """
     category: None | str | Unset = UNSET
+    """ Nhóm phân loại """
     is_system: bool | Unset = UNSET
+    """ Có sẵn của hệ thống """
     updated_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm cập nhật gần nhất """
     editor_mode: None | str | Unset = UNSET
+    """ Kiểu soạn email: `visual` kéo thả, `mjml` viết mã """
     used_in_campaigns: int | Unset = UNSET
+    """ Số chiến dịch đang dùng """
 
 
 

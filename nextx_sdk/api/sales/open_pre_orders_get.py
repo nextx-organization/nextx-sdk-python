@@ -70,10 +70,8 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[OpenApiOrderStatusDto | ProblemDetails]:
-    """ Tra đơn đặt theo mã đơn ngoài
-
-     Trạng thái đơn đặt, tiền cọc, ngày giao dự kiến và các đơn bán đã chuyển từ đơn đặt
-    (convertedOrders).
+    """ Tra đơn đặt hàng đã đẩy theo mã đơn của bạn: trạng thái, tiền cọc, ngày giao dự kiến và các đơn bán
+    đã chuyển từ đơn đặt (convertedOrders). Mã thuộc đơn bán thì 404.
 
     Args:
         external_order_id (str):
@@ -104,10 +102,8 @@ def sync(
     client: AuthenticatedClient | Client,
 
 ) -> OpenApiOrderStatusDto | ProblemDetails | None:
-    """ Tra đơn đặt theo mã đơn ngoài
-
-     Trạng thái đơn đặt, tiền cọc, ngày giao dự kiến và các đơn bán đã chuyển từ đơn đặt
-    (convertedOrders).
+    """ Tra đơn đặt hàng đã đẩy theo mã đơn của bạn: trạng thái, tiền cọc, ngày giao dự kiến và các đơn bán
+    đã chuyển từ đơn đặt (convertedOrders). Mã thuộc đơn bán thì 404.
 
     Args:
         external_order_id (str):
@@ -133,10 +129,8 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[OpenApiOrderStatusDto | ProblemDetails]:
-    """ Tra đơn đặt theo mã đơn ngoài
-
-     Trạng thái đơn đặt, tiền cọc, ngày giao dự kiến và các đơn bán đã chuyển từ đơn đặt
-    (convertedOrders).
+    """ Tra đơn đặt hàng đã đẩy theo mã đơn của bạn: trạng thái, tiền cọc, ngày giao dự kiến và các đơn bán
+    đã chuyển từ đơn đặt (convertedOrders). Mã thuộc đơn bán thì 404.
 
     Args:
         external_order_id (str):
@@ -167,10 +161,8 @@ async def asyncio(
     client: AuthenticatedClient | Client,
 
 ) -> OpenApiOrderStatusDto | ProblemDetails | None:
-    """ Tra đơn đặt theo mã đơn ngoài
-
-     Trạng thái đơn đặt, tiền cọc, ngày giao dự kiến và các đơn bán đã chuyển từ đơn đặt
-    (convertedOrders).
+    """ Tra đơn đặt hàng đã đẩy theo mã đơn của bạn: trạng thái, tiền cọc, ngày giao dự kiến và các đơn bán
+    đã chuyển từ đơn đặt (convertedOrders). Mã thuộc đơn bán thì 404.
 
     Args:
         external_order_id (str):

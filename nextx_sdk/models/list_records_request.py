@@ -29,11 +29,16 @@ class ListRecordsRequest:
     
 
     page: int | Unset = UNSET
+    """ Trang cần lấy, bắt đầu từ 1 """
     page_size: int | Unset = UNSET
+    """ Số bản ghi mỗi trang """
     filter_: RecordFilter | Unset = UNSET
     sort: list[RecordSort] | None | Unset = UNSET
+    """ Cách sắp xếp """
     color_rules: list[RecordColorRule] | None | Unset = UNSET
+    """ Luật tô màu dòng """
     group_field_id: None | str | Unset = UNSET
+    """ Id cột dùng để gộp nhóm """
 
 
 

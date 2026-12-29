@@ -26,19 +26,33 @@ class OrderShippingPlanDto:
     
 
     carrier_code: None | str | Unset = UNSET
+    """ Mã đơn vị vận chuyển """
     carrier_config_id: None | Unset | UUID = UNSET
+    """ Id cấu hình vận chuyển """
     service_type: None | str | Unset = UNSET
+    """ Loại dịch vụ """
     weight_grams: int | None | Unset = UNSET
+    """ Khối lượng, gam """
     length_cm: int | None | Unset = UNSET
+    """ Chiều dài, cm """
     width_cm: int | None | Unset = UNSET
+    """ Chiều rộng, cm """
     height_cm: int | None | Unset = UNSET
+    """ Chiều cao, cm """
     carrier_options: Any | Unset = UNSET
+    """ Tuỳ chọn của đơn vị vận chuyển """
     estimated_fee: float | None | Unset = UNSET
+    """ Phí giao ước tính, VND """
     freeship_code: None | str | Unset = UNSET
+    """ Mã miễn phí giao """
     note: None | str | Unset = UNSET
+    """ Ghi chú """
     sender_name: None | str | Unset = UNSET
+    """ Tên người gửi """
     sender_phone: None | str | Unset = UNSET
+    """ Số điện thoại người gửi """
     pickup_address_id: None | Unset | UUID = UNSET
+    """ Id địa chỉ lấy hàng """
 
 
 

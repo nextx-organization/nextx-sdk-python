@@ -90,9 +90,7 @@ def sync_detailed(
     to: datetime.date | Unset = UNSET,
 
 ) -> Response[list[TimelineEventRow]]:
-    """ P3 — Timeline 1 NV (union device + manual)
-
-     Trả mọi event chấm công theo time desc, badge source DEVICE/MANUAL.
+    """ Dòng thời gian chấm công của 1 nhân viên.
 
     Args:
         employee_id (UUID):
@@ -129,9 +127,7 @@ def sync(
     to: datetime.date | Unset = UNSET,
 
 ) -> list[TimelineEventRow] | None:
-    """ P3 — Timeline 1 NV (union device + manual)
-
-     Trả mọi event chấm công theo time desc, badge source DEVICE/MANUAL.
+    """ Dòng thời gian chấm công của 1 nhân viên.
 
     Args:
         employee_id (UUID):
@@ -163,9 +159,7 @@ async def asyncio_detailed(
     to: datetime.date | Unset = UNSET,
 
 ) -> Response[list[TimelineEventRow]]:
-    """ P3 — Timeline 1 NV (union device + manual)
-
-     Trả mọi event chấm công theo time desc, badge source DEVICE/MANUAL.
+    """ Dòng thời gian chấm công của 1 nhân viên.
 
     Args:
         employee_id (UUID):
@@ -202,9 +196,7 @@ async def asyncio(
     to: datetime.date | Unset = UNSET,
 
 ) -> list[TimelineEventRow] | None:
-    """ P3 — Timeline 1 NV (union device + manual)
-
-     Trả mọi event chấm công theo time desc, badge source DEVICE/MANUAL.
+    """ Dòng thời gian chấm công của 1 nhân viên.
 
     Args:
         employee_id (UUID):

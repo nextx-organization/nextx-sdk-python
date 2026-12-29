@@ -26,10 +26,15 @@ class OutletAssignedRepDto:
     
 
     employee_id: UUID | Unset = UNSET
+    """ Id nhân viên """
     employee_code: None | str | Unset = UNSET
+    """ Mã nhân viên """
     employee_name: None | str | Unset = UNSET
+    """ Tên nhân viên """
     role_type: None | str | Unset = UNSET
+    """ Vai trò """
     route_codes: list[str] | None | Unset = UNSET
+    """ Mã các tuyến """
 
 
 

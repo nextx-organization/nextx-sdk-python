@@ -27,11 +27,17 @@ class OpenApiCustomFieldDto:
     
 
     code: None | str | Unset = UNSET
+    """ Mã """
     name: None | str | Unset = UNSET
+    """ Tên """
     type_: None | str | Unset = UNSET
+    """ Loại """
     required: bool | Unset = UNSET
+    """ Bắt buộc """
     default_value: None | str | Unset = UNSET
+    """ Giá trị mặc định """
     options: list[CustomFieldOptionDto] | None | Unset = UNSET
+    """ Các lựa chọn """
 
 
 

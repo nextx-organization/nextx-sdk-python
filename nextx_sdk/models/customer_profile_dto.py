@@ -27,10 +27,15 @@ class CustomerProfileDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     tier: None | str | Unset = UNSET
+    """ Hạng """
     customer_status: None | str | Unset = UNSET
+    """ Trạng thái khách hàng """
     lifetime_value: float | Unset = UNSET
+    """ Tổng giá trị đã mua, VND """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
 
 
 

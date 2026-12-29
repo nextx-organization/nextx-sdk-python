@@ -24,26 +24,23 @@ T = TypeVar("T", bound="FilterConditionDto")
 class FilterConditionDto:
     
 
-    field: None | str | Unset = UNSET
-    operator: None | str | Unset = UNSET
+    field: None | str
+    """ Trường dùng để lọc """
+    operator: None | str
+    """ Phép so sánh """
     value: Any | Unset = UNSET
+    """ Giá trị """
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
-        field: None | str | Unset
-        if isinstance(self.field, Unset):
-            field = UNSET
-        else:
-            field = self.field
+        field: None | str
+        field = self.field
 
-        operator: None | str | Unset
-        if isinstance(self.operator, Unset):
-            operator = UNSET
-        else:
-            operator = self.operator
+        operator: None | str
+        operator = self.operator
 
         value = self.value
 
@@ -51,11 +48,9 @@ class FilterConditionDto:
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
+            "field": field,
+            "operator": operator,
         })
-        if field is not UNSET:
-            field_dict["field"] = field
-        if operator is not UNSET:
-            field_dict["operator"] = operator
         if value is not UNSET:
             field_dict["value"] = value
 
@@ -66,24 +61,20 @@ class FilterConditionDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        def _parse_field(data: object) -> None | str | Unset:
+        def _parse_field(data: object) -> None | str:
             if data is None:
                 return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
+            return cast(None | str, data)
 
-        field = _parse_field(d.pop("field", UNSET))
+        field = _parse_field(d.pop("field"))
 
 
-        def _parse_operator(data: object) -> None | str | Unset:
+        def _parse_operator(data: object) -> None | str:
             if data is None:
                 return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
+            return cast(None | str, data)
 
-        operator = _parse_operator(d.pop("operator", UNSET))
+        operator = _parse_operator(d.pop("operator"))
 
 
         value = d.pop("value", UNSET)

@@ -41,77 +41,157 @@ class OrderDetailDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     code: None | str | Unset = UNSET
+    """ Mã """
     order_type: None | str | Unset = UNSET
+    """ Loại đơn, ví dụ `SALE` đơn bán, `PRE_ORDER` đơn đặt """
     status: None | str | Unset = UNSET
+    """ Trạng thái """
     sales_customer_id: UUID | Unset = UNSET
+    """ Id khách trong Bán hàng """
     contact_name: None | str | Unset = UNSET
+    """ Tên khách """
     contact_phone: None | str | Unset = UNSET
+    """ Số điện thoại của khách """
     branch_id: UUID | Unset = UNSET
+    """ Id chi nhánh """
     branch_name: None | str | Unset = UNSET
+    """ Tên chi nhánh """
     subtotal: float | Unset = UNSET
+    """ Tạm tính, VND """
     shipping_fee: float | Unset = UNSET
+    """ Phí giao hàng, VND """
     total: float | Unset = UNSET
+    """ Tổng cộng """
     paid_amount: float | Unset = UNSET
+    """ Số tiền đã trả, VND """
     debt_amount: float | Unset = UNSET
+    """ Số tiền còn nợ, VND """
     payment_method: None | str | Unset = UNSET
+    """ Cách thanh toán """
     cash_account_id: None | Unset | UUID = UNSET
+    """ Id quỹ tiền mặt """
     shipment_id: None | Unset | UUID = UNSET
+    """ Id vận đơn """
     notes: None | str | Unset = UNSET
+    """ Ghi chú """
     items: list[OrderItemDto] | None | Unset = UNSET
+    """ Các dòng hàng """
     confirmed_at: datetime.datetime | None | Unset = UNSET
+    """ Xác nhận lúc """
     completed_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm hoàn tất """
     cancelled_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm huỷ """
     cancel_reason: None | str | Unset = UNSET
+    """ Lý do huỷ """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
     updated_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm cập nhật gần nhất """
     assigned_to: UserRefDto | Unset = UNSET
     assignees: list[OrderAssigneeDto] | None | Unset = UNSET
+    """ Những người phụ trách """
     created_by: UserRefDto | Unset = UNSET
     discount: OrderDiscountDto | Unset = UNSET
     vat: OrderVatDto | Unset = UNSET
     payment_status: None | str | Unset = UNSET
+    """ Tình trạng thanh toán: `UNPAID` chưa trả, `PARTIAL` một phần, `PAID` đủ """
     coupon_code: None | str | Unset = UNSET
+    """ Mã giảm giá """
     delivery: DeliveryAddressDto | Unset = UNSET
     cod_amount: float | None | Unset = UNSET
+    """ Tiền thu hộ khi giao, VND """
     channel_code: None | str | Unset = UNSET
+    """ Mã kênh bán """
     external_order_id: None | str | Unset = UNSET
+    """ Mã đơn bên hệ thống của bạn; gửi lại cùng mã thì không tạo đơn mới """
     order_date: datetime.datetime | None | Unset = UNSET
+    """ Ngày đặt hàng """
     source_order_ids: list[UUID] | None | Unset = UNSET
+    """ Id các đơn nguồn """
     converted_at: datetime.datetime | None | Unset = UNSET
+    """ Chuyển thành đơn bán lúc """
     returns: list[OrderReturnSummaryDto] | None | Unset = UNSET
+    """ Các phiếu trả """
     points_used: int | Unset = UNSET
+    """ Số điểm đã dùng """
     points_discount: float | Unset = UNSET
+    """ Tiền giảm nhờ điểm, VND """
     voucher_codes: list[str] | None | Unset = UNSET
+    """ Các mã giảm giá """
     deposit_amount: float | Unset = UNSET
+    """ Tiền đặt cọc, VND """
     deposit_payment_method: None | str | Unset = UNSET
+    """ Cách trả tiền cọc """
     deposit_deducted: float | Unset = UNSET
+    """ Tiền cọc đã trừ, VND """
     expected_delivery_date: datetime.datetime | None | Unset = UNSET
+    """ Ngày giao dự kiến """
     promotion_id: None | Unset | UUID = UNSET
+    """ Id chương trình khuyến mãi """
     payment_breakdown: list[PaymentRowDto] | None | Unset = UNSET
+    """ Chia tiền theo cách trả """
     bank_account_id: None | Unset | UUID = UNSET
+    """ Id tài khoản ngân hàng nhận hoặc chi tiền """
     customer_code: None | str | Unset = UNSET
+    """ Mã khách hàng """
     customer_address: None | str | Unset = UNSET
+    """ Địa chỉ khách """
     customer_tax_code: None | str | Unset = UNSET
+    """ Mã số thuế của khách """
     price_list_id_override: None | Unset | UUID = UNSET
+    """ Id bảng giá riêng của khách """
     source_pre_order_id: None | Unset | UUID = UNSET
+    """ Id đơn đặt trước sinh ra đơn này """
     source_pre_order_code: None | str | Unset = UNSET
+    """ Mã đơn đặt nguồn """
     customer_current_debt: float | Unset = UNSET
+    """ Nợ hiện tại của khách, VND """
     custom_fields: None | OrderDetailDtoCustomFieldsType0 | Unset = UNSET
+    """ Giá trị các trường tuỳ chỉnh, dạng mã trường và giá trị """
     approved_at: datetime.datetime | None | Unset = UNSET
+    """ Duyệt lúc """
     approved_by: None | Unset | UUID = UNSET
+    """ Id người duyệt """
     child_orders: list[PreOrderChildOrderDto] | None | Unset = UNSET
+    """ Các đơn con """
     internal_notes: None | str | Unset = UNSET
+    """ Ghi chú nội bộ """
     other_charges: float | Unset = UNSET
+    """ Các khoản thu khác """
     outlet_id: None | Unset | UUID = UNSET
+    """ Id điểm bán """
     delivery_employee: UserRefDto | Unset = UNSET
     delivered_at: datetime.datetime | None | Unset = UNSET
+    """ Giao xong lúc """
     idempotent_replay: bool | Unset = UNSET
+    """ Đơn đã có từ lần gửi trước, không tạo mới """
     shipping_plan: OrderShippingPlanDto | Unset = UNSET
     vouchers: list[OrderVoucherDto] | None | Unset = UNSET
+    """ Các phiếu giảm giá """
     discount_breakdown: OrderDiscountBreakdownDto | Unset = UNSET
+    source_code: None | str | Unset = UNSET
+    """ Mã nguồn đơn """
+    created_via: None | str | Unset = UNSET
+    """ Đơn được tạo bằng cách nào, ví dụ `OPEN_API`, `CHAT`; lặp lại tham số để chọn nhiều """
+    source_conversation_id: None | Unset | UUID = UNSET
+    """ Id hội thoại sinh ra đơn """
+    campaign_json: None | str | Unset = UNSET
+    selected_promotion_ids: list[UUID] | None | Unset = UNSET
+    """ Id các khuyến mãi đã chọn """
+    managed_by: None | str | Unset = UNSET
+    """ Phân hệ đang quản lý đơn """
+    managed_refs: None | str | Unset = UNSET
+    einvoice_lookup_code: None | str | Unset = UNSET
+    """ Mã tra cứu hoá đơn điện tử """
+    einvoice_lookup_url: None | str | Unset = UNSET
+    """ Đường dẫn tra cứu hoá đơn điện tử """
     discount_amount: float | Unset = UNSET
+    """ Tiền giảm giá, VND """
     tax_amount: float | Unset = UNSET
+    """ Tiền thuế, VND """
 
 
 
@@ -564,6 +644,69 @@ class OrderDetailDto:
         if not isinstance(self.discount_breakdown, Unset):
             discount_breakdown = self.discount_breakdown.to_dict()
 
+        source_code: None | str | Unset
+        if isinstance(self.source_code, Unset):
+            source_code = UNSET
+        else:
+            source_code = self.source_code
+
+        created_via: None | str | Unset
+        if isinstance(self.created_via, Unset):
+            created_via = UNSET
+        else:
+            created_via = self.created_via
+
+        source_conversation_id: None | str | Unset
+        if isinstance(self.source_conversation_id, Unset):
+            source_conversation_id = UNSET
+        elif isinstance(self.source_conversation_id, UUID):
+            source_conversation_id = str(self.source_conversation_id)
+        else:
+            source_conversation_id = self.source_conversation_id
+
+        campaign_json: None | str | Unset
+        if isinstance(self.campaign_json, Unset):
+            campaign_json = UNSET
+        else:
+            campaign_json = self.campaign_json
+
+        selected_promotion_ids: list[str] | None | Unset
+        if isinstance(self.selected_promotion_ids, Unset):
+            selected_promotion_ids = UNSET
+        elif isinstance(self.selected_promotion_ids, list):
+            selected_promotion_ids = []
+            for selected_promotion_ids_type_0_item_data in self.selected_promotion_ids:
+                selected_promotion_ids_type_0_item = str(selected_promotion_ids_type_0_item_data)
+                selected_promotion_ids.append(selected_promotion_ids_type_0_item)
+
+
+        else:
+            selected_promotion_ids = self.selected_promotion_ids
+
+        managed_by: None | str | Unset
+        if isinstance(self.managed_by, Unset):
+            managed_by = UNSET
+        else:
+            managed_by = self.managed_by
+
+        managed_refs: None | str | Unset
+        if isinstance(self.managed_refs, Unset):
+            managed_refs = UNSET
+        else:
+            managed_refs = self.managed_refs
+
+        einvoice_lookup_code: None | str | Unset
+        if isinstance(self.einvoice_lookup_code, Unset):
+            einvoice_lookup_code = UNSET
+        else:
+            einvoice_lookup_code = self.einvoice_lookup_code
+
+        einvoice_lookup_url: None | str | Unset
+        if isinstance(self.einvoice_lookup_url, Unset):
+            einvoice_lookup_url = UNSET
+        else:
+            einvoice_lookup_url = self.einvoice_lookup_url
+
         discount_amount = self.discount_amount
 
         tax_amount = self.tax_amount
@@ -713,6 +856,24 @@ class OrderDetailDto:
             field_dict["vouchers"] = vouchers
         if discount_breakdown is not UNSET:
             field_dict["discountBreakdown"] = discount_breakdown
+        if source_code is not UNSET:
+            field_dict["sourceCode"] = source_code
+        if created_via is not UNSET:
+            field_dict["createdVia"] = created_via
+        if source_conversation_id is not UNSET:
+            field_dict["sourceConversationId"] = source_conversation_id
+        if campaign_json is not UNSET:
+            field_dict["campaignJson"] = campaign_json
+        if selected_promotion_ids is not UNSET:
+            field_dict["selectedPromotionIds"] = selected_promotion_ids
+        if managed_by is not UNSET:
+            field_dict["managedBy"] = managed_by
+        if managed_refs is not UNSET:
+            field_dict["managedRefs"] = managed_refs
+        if einvoice_lookup_code is not UNSET:
+            field_dict["einvoiceLookupCode"] = einvoice_lookup_code
+        if einvoice_lookup_url is not UNSET:
+            field_dict["einvoiceLookupUrl"] = einvoice_lookup_url
         if discount_amount is not UNSET:
             field_dict["discountAmount"] = discount_amount
         if tax_amount is not UNSET:
@@ -1625,6 +1786,121 @@ class OrderDetailDto:
 
 
 
+        def _parse_source_code(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        source_code = _parse_source_code(d.pop("sourceCode", UNSET))
+
+
+        def _parse_created_via(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        created_via = _parse_created_via(d.pop("createdVia", UNSET))
+
+
+        def _parse_source_conversation_id(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                source_conversation_id_type_0 = UUID(data)
+
+
+
+                return source_conversation_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        source_conversation_id = _parse_source_conversation_id(d.pop("sourceConversationId", UNSET))
+
+
+        def _parse_campaign_json(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        campaign_json = _parse_campaign_json(d.pop("campaignJson", UNSET))
+
+
+        def _parse_selected_promotion_ids(data: object) -> list[UUID] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                selected_promotion_ids_type_0 = []
+                _selected_promotion_ids_type_0 = data
+                for selected_promotion_ids_type_0_item_data in (_selected_promotion_ids_type_0):
+                    selected_promotion_ids_type_0_item = UUID(selected_promotion_ids_type_0_item_data)
+
+
+
+                    selected_promotion_ids_type_0.append(selected_promotion_ids_type_0_item)
+
+                return selected_promotion_ids_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[UUID] | None | Unset, data)
+
+        selected_promotion_ids = _parse_selected_promotion_ids(d.pop("selectedPromotionIds", UNSET))
+
+
+        def _parse_managed_by(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        managed_by = _parse_managed_by(d.pop("managedBy", UNSET))
+
+
+        def _parse_managed_refs(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        managed_refs = _parse_managed_refs(d.pop("managedRefs", UNSET))
+
+
+        def _parse_einvoice_lookup_code(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        einvoice_lookup_code = _parse_einvoice_lookup_code(d.pop("einvoiceLookupCode", UNSET))
+
+
+        def _parse_einvoice_lookup_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        einvoice_lookup_url = _parse_einvoice_lookup_url(d.pop("einvoiceLookupUrl", UNSET))
+
+
         discount_amount = d.pop("discountAmount", UNSET)
 
         tax_amount = d.pop("taxAmount", UNSET)
@@ -1700,6 +1976,15 @@ class OrderDetailDto:
             shipping_plan=shipping_plan,
             vouchers=vouchers,
             discount_breakdown=discount_breakdown,
+            source_code=source_code,
+            created_via=created_via,
+            source_conversation_id=source_conversation_id,
+            campaign_json=campaign_json,
+            selected_promotion_ids=selected_promotion_ids,
+            managed_by=managed_by,
+            managed_refs=managed_refs,
+            einvoice_lookup_code=einvoice_lookup_code,
+            einvoice_lookup_url=einvoice_lookup_url,
             discount_amount=discount_amount,
             tax_amount=tax_amount,
         )

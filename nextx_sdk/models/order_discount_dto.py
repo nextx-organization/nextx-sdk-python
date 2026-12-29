@@ -25,8 +25,11 @@ class OrderDiscountDto:
     
 
     type_: None | str | Unset = UNSET
+    """ Loại """
     value: float | None | Unset = UNSET
+    """ Giá trị """
     amount: float | Unset = UNSET
+    """ Số tiền, VND """
 
 
 

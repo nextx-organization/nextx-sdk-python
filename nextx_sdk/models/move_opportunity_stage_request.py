@@ -8,7 +8,6 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
-from ..types import UNSET, Unset
 from uuid import UUID
 
 
@@ -24,24 +23,22 @@ T = TypeVar("T", bound="MoveOpportunityStageRequest")
 class MoveOpportunityStageRequest:
     
 
-    pipeline_stage_id: UUID | Unset = UNSET
+    pipeline_stage_id: UUID
+    """ Id bước trong quy trình """
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
-        pipeline_stage_id: str | Unset = UNSET
-        if not isinstance(self.pipeline_stage_id, Unset):
-            pipeline_stage_id = str(self.pipeline_stage_id)
+        pipeline_stage_id = str(self.pipeline_stage_id)
 
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
+            "pipelineStageId": pipeline_stage_id,
         })
-        if pipeline_stage_id is not UNSET:
-            field_dict["pipelineStageId"] = pipeline_stage_id
 
         return field_dict
 
@@ -50,12 +47,7 @@ class MoveOpportunityStageRequest:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        _pipeline_stage_id = d.pop("pipelineStageId", UNSET)
-        pipeline_stage_id: UUID | Unset
-        if isinstance(_pipeline_stage_id,  Unset):
-            pipeline_stage_id = UNSET
-        else:
-            pipeline_stage_id = UUID(_pipeline_stage_id)
+        pipeline_stage_id = UUID(d.pop("pipelineStageId"))
 
 
 

@@ -85,7 +85,8 @@ def sync_detailed(
     workspace_id: UUID | Unset = UNSET,
 
 ) -> Response[PaymentIntentDto | ProblemDetails]:
-    """ 
+    """ Chi tiết 1 payment intent.
+
     Args:
         id (UUID):
         workspace_id (UUID | Unset):
@@ -118,7 +119,8 @@ def sync(
     workspace_id: UUID | Unset = UNSET,
 
 ) -> PaymentIntentDto | ProblemDetails | None:
-    """ 
+    """ Chi tiết 1 payment intent.
+
     Args:
         id (UUID):
         workspace_id (UUID | Unset):
@@ -146,7 +148,8 @@ async def asyncio_detailed(
     workspace_id: UUID | Unset = UNSET,
 
 ) -> Response[PaymentIntentDto | ProblemDetails]:
-    """ 
+    """ Chi tiết 1 payment intent.
+
     Args:
         id (UUID):
         workspace_id (UUID | Unset):
@@ -179,7 +182,8 @@ async def asyncio(
     workspace_id: UUID | Unset = UNSET,
 
 ) -> PaymentIntentDto | ProblemDetails | None:
-    """ 
+    """ Chi tiết 1 payment intent.
+
     Args:
         id (UUID):
         workspace_id (UUID | Unset):

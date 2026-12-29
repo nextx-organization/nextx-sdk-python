@@ -117,7 +117,8 @@ def sync_detailed(
     page_size: int | Unset = 20,
 
 ) -> Response[GetPaymentTransactionsResult]:
-    """ 
+    """ Liệt kê giao dịch thanh toán.
+
     Args:
         provider_code (str | Unset):
         reference_type (str | Unset):
@@ -171,7 +172,8 @@ def sync(
     page_size: int | Unset = 20,
 
 ) -> GetPaymentTransactionsResult | None:
-    """ 
+    """ Liệt kê giao dịch thanh toán.
+
     Args:
         provider_code (str | Unset):
         reference_type (str | Unset):
@@ -220,7 +222,8 @@ async def asyncio_detailed(
     page_size: int | Unset = 20,
 
 ) -> Response[GetPaymentTransactionsResult]:
-    """ 
+    """ Liệt kê giao dịch thanh toán.
+
     Args:
         provider_code (str | Unset):
         reference_type (str | Unset):
@@ -274,7 +277,8 @@ async def asyncio(
     page_size: int | Unset = 20,
 
 ) -> GetPaymentTransactionsResult | None:
-    """ 
+    """ Liệt kê giao dịch thanh toán.
+
     Args:
         provider_code (str | Unset):
         reference_type (str | Unset):

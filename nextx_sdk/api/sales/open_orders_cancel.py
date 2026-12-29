@@ -89,11 +89,8 @@ def sync_detailed(
     body: CancelOpenApiOrderRequest | Unset = UNSET,
 
 ) -> Response[OpenApiOrderStatusDto | ProblemDetails]:
-    """ Huỷ đơn theo mã đơn ngoài
-
-     Huỷ đơn bán chưa giao cho hãng / chưa hoàn tất (DRAFT, CONFIRMED, PACKED) qua luồng huỷ chuẩn: nhả
-    giữ chỗ kho, huỷ vận đơn chưa lấy hàng. Đã huỷ ⇒ trả lại đơn (idempotentReplay=true). Đơn đang
-    giao/hoàn tất ⇒ 409 sales.open_order.not_cancellable. Không tự hoàn tiền đã thu.
+    """ Huỷ đơn bán đã đẩy, theo mã đơn của bạn: chỉ đơn chưa giao cho hãng vận chuyển và chưa hoàn tất. Đã
+    huỷ thì trả lại đơn (idempotentReplay=true).
 
     Args:
         external_order_id (str):
@@ -127,11 +124,8 @@ def sync(
     body: CancelOpenApiOrderRequest | Unset = UNSET,
 
 ) -> OpenApiOrderStatusDto | ProblemDetails | None:
-    """ Huỷ đơn theo mã đơn ngoài
-
-     Huỷ đơn bán chưa giao cho hãng / chưa hoàn tất (DRAFT, CONFIRMED, PACKED) qua luồng huỷ chuẩn: nhả
-    giữ chỗ kho, huỷ vận đơn chưa lấy hàng. Đã huỷ ⇒ trả lại đơn (idempotentReplay=true). Đơn đang
-    giao/hoàn tất ⇒ 409 sales.open_order.not_cancellable. Không tự hoàn tiền đã thu.
+    """ Huỷ đơn bán đã đẩy, theo mã đơn của bạn: chỉ đơn chưa giao cho hãng vận chuyển và chưa hoàn tất. Đã
+    huỷ thì trả lại đơn (idempotentReplay=true).
 
     Args:
         external_order_id (str):
@@ -160,11 +154,8 @@ async def asyncio_detailed(
     body: CancelOpenApiOrderRequest | Unset = UNSET,
 
 ) -> Response[OpenApiOrderStatusDto | ProblemDetails]:
-    """ Huỷ đơn theo mã đơn ngoài
-
-     Huỷ đơn bán chưa giao cho hãng / chưa hoàn tất (DRAFT, CONFIRMED, PACKED) qua luồng huỷ chuẩn: nhả
-    giữ chỗ kho, huỷ vận đơn chưa lấy hàng. Đã huỷ ⇒ trả lại đơn (idempotentReplay=true). Đơn đang
-    giao/hoàn tất ⇒ 409 sales.open_order.not_cancellable. Không tự hoàn tiền đã thu.
+    """ Huỷ đơn bán đã đẩy, theo mã đơn của bạn: chỉ đơn chưa giao cho hãng vận chuyển và chưa hoàn tất. Đã
+    huỷ thì trả lại đơn (idempotentReplay=true).
 
     Args:
         external_order_id (str):
@@ -198,11 +189,8 @@ async def asyncio(
     body: CancelOpenApiOrderRequest | Unset = UNSET,
 
 ) -> OpenApiOrderStatusDto | ProblemDetails | None:
-    """ Huỷ đơn theo mã đơn ngoài
-
-     Huỷ đơn bán chưa giao cho hãng / chưa hoàn tất (DRAFT, CONFIRMED, PACKED) qua luồng huỷ chuẩn: nhả
-    giữ chỗ kho, huỷ vận đơn chưa lấy hàng. Đã huỷ ⇒ trả lại đơn (idempotentReplay=true). Đơn đang
-    giao/hoàn tất ⇒ 409 sales.open_order.not_cancellable. Không tự hoàn tiền đã thu.
+    """ Huỷ đơn bán đã đẩy, theo mã đơn của bạn: chỉ đơn chưa giao cho hãng vận chuyển và chưa hoàn tất. Đã
+    huỷ thì trả lại đơn (idempotentReplay=true).
 
     Args:
         external_order_id (str):

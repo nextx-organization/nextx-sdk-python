@@ -25,12 +25,19 @@ class OrderVoucherDto:
     
 
     code: None | str | Unset = UNSET
+    """ Mã """
     effect: None | str | Unset = UNSET
+    """ Tác dụng của phiếu """
     discount_kind: None | str | Unset = UNSET
+    """ Kiểu giảm """
     discount_value: float | None | Unset = UNSET
+    """ Mức giảm, hiểu theo `discountType` """
     discount_amount: float | Unset = UNSET
+    """ Tiền giảm giá, VND """
     shipping_discount: float | Unset = UNSET
+    """ Tiền giảm phí giao, VND """
     value_amount: float | Unset = UNSET
+    """ Giá trị, VND """
 
 
 

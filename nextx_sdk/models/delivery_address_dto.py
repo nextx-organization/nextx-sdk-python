@@ -26,17 +26,29 @@ class DeliveryAddressDto:
     
 
     customer_address_id: None | Unset | UUID = UNSET
+    """ Id địa chỉ đã lưu của khách """
     name: None | str | Unset = UNSET
+    """ Tên """
     phone: None | str | Unset = UNSET
+    """ Số điện thoại """
     address_line: None | str | Unset = UNSET
+    """ Số nhà, tên đường """
     province: None | str | Unset = UNSET
+    """ Tỉnh, thành """
     province_code: None | str | Unset = UNSET
+    """ Mã tỉnh, thành """
     district: None | str | Unset = UNSET
+    """ Quận, huyện cũ """
     district_code: None | str | Unset = UNSET
+    """ Mã quận, huyện cũ """
     ward: None | str | Unset = UNSET
+    """ Phường, xã """
     ward_code: None | str | Unset = UNSET
+    """ Mã phường, xã """
     latitude: float | None | Unset = UNSET
+    """ Vĩ độ """
     longitude: float | None | Unset = UNSET
+    """ Kinh độ """
 
 
 

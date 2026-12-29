@@ -20,7 +20,9 @@ T = TypeVar("T", bound="PartnerOriginateRequestMetadataType0")
 
 @_attrs_define
 class PartnerOriginateRequestMetadataType0:
-    
+    """ Dữ liệu kèm thêm
+
+     """
 
     additional_properties: dict[str, str] = _attrs_field(init=False, factory=dict)
 

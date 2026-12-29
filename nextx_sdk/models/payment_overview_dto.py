@@ -29,16 +29,27 @@ class PaymentOverviewDto:
     
 
     from_: datetime.date | Unset = UNSET
+    """ Từ ngày """
     to: datetime.date | Unset = UNSET
+    """ Đến ngày """
     total_transactions: int | Unset = UNSET
+    """ Tổng số giao dịch """
     total_amount: int | Unset = UNSET
+    """ Tổng tiền, VND """
     total_net_amount: int | Unset = UNSET
+    """ Tổng thực nhận, VND """
     total_fees: int | Unset = UNSET
+    """ Tổng phí, VND """
     total_refunds: int | Unset = UNSET
+    """ Tổng hoàn tiền, VND """
     active_subscriptions: int | Unset = UNSET
+    """ Số gói đang hoạt động """
     pending_refunds: int | Unset = UNSET
+    """ Số hoàn tiền đang chờ """
     by_provider: list[ProviderBreakdownDto] | None | Unset = UNSET
+    """ Số liệu theo cổng thanh toán """
     by_reference_type: list[ReferenceTypeBreakdownDto] | None | Unset = UNSET
+    """ Số liệu theo loại chứng từ """
 
 
 

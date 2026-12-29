@@ -12,7 +12,7 @@ from ..types import UNSET, Unset
 from typing import cast
 
 if TYPE_CHECKING:
-  from ..models.contract_summary_dto import ContractSummaryDto
+  from ..models.contracts_contract_summary_dto import ContractsContractSummaryDto
 
 
 
@@ -26,20 +26,27 @@ T = TypeVar("T", bound="PagedResultOfContractSummaryDto")
 class PagedResultOfContractSummaryDto:
     
 
-    items: list[ContractSummaryDto] | None | Unset = UNSET
+    items: list[ContractsContractSummaryDto] | None | Unset = UNSET
+    """ Danh sách các dòng """
     total_count: int | Unset = UNSET
+    """ Tổng số bản ghi khớp bộ lọc """
     page: int | Unset = UNSET
+    """ Trang cần lấy, bắt đầu từ 1 """
     page_size: int | Unset = UNSET
+    """ Số bản ghi mỗi trang """
     total_pages: int | Unset = UNSET
+    """ Tổng số trang """
     has_next_page: bool | Unset = UNSET
+    """ Còn trang sau """
     has_previous_page: bool | Unset = UNSET
+    """ Có trang trước """
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.contract_summary_dto import ContractSummaryDto # noqa: PLC0415
+        from ..models.contracts_contract_summary_dto import ContractsContractSummaryDto # noqa: PLC0415
         items: list[dict[str, Any]] | None | Unset
         if isinstance(self.items, Unset):
             items = UNSET
@@ -91,9 +98,9 @@ class PagedResultOfContractSummaryDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.contract_summary_dto import ContractSummaryDto # noqa: PLC0415
+        from ..models.contracts_contract_summary_dto import ContractsContractSummaryDto # noqa: PLC0415
         d = dict(src_dict)
-        def _parse_items(data: object) -> list[ContractSummaryDto] | None | Unset:
+        def _parse_items(data: object) -> list[ContractsContractSummaryDto] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -104,7 +111,7 @@ class PagedResultOfContractSummaryDto:
                 items_type_0 = []
                 _items_type_0 = data
                 for items_type_0_item_data in (_items_type_0):
-                    items_type_0_item = ContractSummaryDto.from_dict(items_type_0_item_data)
+                    items_type_0_item = ContractsContractSummaryDto.from_dict(items_type_0_item_data)
 
 
 
@@ -113,7 +120,7 @@ class PagedResultOfContractSummaryDto:
                 return items_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(list[ContractSummaryDto] | None | Unset, data)
+            return cast(list[ContractsContractSummaryDto] | None | Unset, data)
 
         items = _parse_items(d.pop("items", UNSET))
 

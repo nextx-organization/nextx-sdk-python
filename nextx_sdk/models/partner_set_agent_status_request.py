@@ -8,6 +8,8 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.partner_set_agent_status_request_status import check_partner_set_agent_status_request_status
+from ..models.partner_set_agent_status_request_status import PartnerSetAgentStatusRequestStatus
 from ..types import UNSET, Unset
 from typing import cast
 
@@ -24,19 +26,17 @@ T = TypeVar("T", bound="PartnerSetAgentStatusRequest")
 class PartnerSetAgentStatusRequest:
     
 
-    status: None | str | Unset = UNSET
+    status: PartnerSetAgentStatusRequestStatus
+    """ Trạng thái """
     reason: None | str | Unset = UNSET
+    """ Lý do """
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
-        status: None | str | Unset
-        if isinstance(self.status, Unset):
-            status = UNSET
-        else:
-            status = self.status
+        status: str = self.status
 
         reason: None | str | Unset
         if isinstance(self.reason, Unset):
@@ -48,9 +48,8 @@ class PartnerSetAgentStatusRequest:
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
+            "status": status,
         })
-        if status is not UNSET:
-            field_dict["status"] = status
         if reason is not UNSET:
             field_dict["reason"] = reason
 
@@ -61,14 +60,9 @@ class PartnerSetAgentStatusRequest:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        def _parse_status(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
+        status = check_partner_set_agent_status_request_status(d.pop("status"))
 
-        status = _parse_status(d.pop("status", UNSET))
+
 
 
         def _parse_reason(data: object) -> None | str | Unset:

@@ -26,8 +26,11 @@ class OrderAssigneeDto:
     
 
     user_id: UUID | Unset = UNSET
+    """ Id tài khoản """
     name: None | str | Unset = UNSET
+    """ Tên """
     commission_percent: float | Unset = UNSET
+    """ Tỷ lệ hoa hồng, % """
 
 
 

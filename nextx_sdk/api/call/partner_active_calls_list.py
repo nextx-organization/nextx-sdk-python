@@ -65,9 +65,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[list[PartnerCallDto]]:
-    """ Cuộc gọi đang diễn ra
-
-     Khoá giới hạn tổng đài viên chỉ thấy cuộc của các tổng đài viên đó.
+    """ Các cuộc gọi đang diễn ra. Khoá giới hạn theo tổng đài viên chỉ thấy cuộc của những người đó.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -93,9 +91,7 @@ def sync(
     client: AuthenticatedClient | Client,
 
 ) -> list[PartnerCallDto] | None:
-    """ Cuộc gọi đang diễn ra
-
-     Khoá giới hạn tổng đài viên chỉ thấy cuộc của các tổng đài viên đó.
+    """ Các cuộc gọi đang diễn ra. Khoá giới hạn theo tổng đài viên chỉ thấy cuộc của những người đó.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -116,9 +112,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[list[PartnerCallDto]]:
-    """ Cuộc gọi đang diễn ra
-
-     Khoá giới hạn tổng đài viên chỉ thấy cuộc của các tổng đài viên đó.
+    """ Các cuộc gọi đang diễn ra. Khoá giới hạn theo tổng đài viên chỉ thấy cuộc của những người đó.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -144,9 +138,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
 
 ) -> list[PartnerCallDto] | None:
-    """ Cuộc gọi đang diễn ra
-
-     Khoá giới hạn tổng đài viên chỉ thấy cuộc của các tổng đài viên đó.
+    """ Các cuộc gọi đang diễn ra. Khoá giới hạn theo tổng đài viên chỉ thấy cuộc của những người đó.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

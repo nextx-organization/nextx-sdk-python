@@ -27,11 +27,16 @@ class ApprovalTimelineDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     task_id: None | Unset | UUID = UNSET
+    """ Id việc """
     action: None | str | Unset = UNSET
     actor_id: UUID | Unset = UNSET
+    """ Id người thực hiện """
     comment: None | str | Unset = UNSET
+    """ Nhận xét """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
 
 
 

@@ -21,7 +21,9 @@ T = TypeVar("T", bound="TaskDtoCrmCustomFieldsType0")
 
 @_attrs_define
 class TaskDtoCrmCustomFieldsType0:
-    
+    """ Các trường tuỳ chỉnh dùng cho CRM
+
+     """
 
     additional_properties: dict[str, None | str] = _attrs_field(init=False, factory=dict)
 

@@ -108,11 +108,9 @@ def sync_detailed(
     body: CreateOpenApiPreOrderRequest | Unset = UNSET,
 
 ) -> Response[OpenApiOrderStatusDto | ProblemDetails]:
-    """ Đẩy đơn đặt hàng từ hệ thống ngoài
-
-     Tạo ĐƠN ĐẶT (PRE_ORDER): khoá giá lúc đặt, không giữ/trừ tồn, có tiền cọc và ngày giao dự kiến; cửa
-    hàng duyệt rồi chuyển thành đơn bán. Idempotent theo externalOrderId như /open/orders. Khách theo
-    SĐT (tự tạo nếu nhà bật), sản phẩm theo productId hoặc sku.
+    """ Đẩy đơn đặt hàng (pre-order) từ web/app: khoá giá lúc đặt, chưa trừ tồn, có tiền cọc và ngày giao dự
+    kiến; cửa hàng duyệt rồi chuyển thành đơn bán. Cùng externalOrderId thì trả đơn cũ (200,
+    idempotentReplay=true).
 
     Args:
         body (CreateOpenApiPreOrderRequest | Unset):
@@ -143,11 +141,9 @@ def sync(
     body: CreateOpenApiPreOrderRequest | Unset = UNSET,
 
 ) -> OpenApiOrderStatusDto | ProblemDetails | None:
-    """ Đẩy đơn đặt hàng từ hệ thống ngoài
-
-     Tạo ĐƠN ĐẶT (PRE_ORDER): khoá giá lúc đặt, không giữ/trừ tồn, có tiền cọc và ngày giao dự kiến; cửa
-    hàng duyệt rồi chuyển thành đơn bán. Idempotent theo externalOrderId như /open/orders. Khách theo
-    SĐT (tự tạo nếu nhà bật), sản phẩm theo productId hoặc sku.
+    """ Đẩy đơn đặt hàng (pre-order) từ web/app: khoá giá lúc đặt, chưa trừ tồn, có tiền cọc và ngày giao dự
+    kiến; cửa hàng duyệt rồi chuyển thành đơn bán. Cùng externalOrderId thì trả đơn cũ (200,
+    idempotentReplay=true).
 
     Args:
         body (CreateOpenApiPreOrderRequest | Unset):
@@ -173,11 +169,9 @@ async def asyncio_detailed(
     body: CreateOpenApiPreOrderRequest | Unset = UNSET,
 
 ) -> Response[OpenApiOrderStatusDto | ProblemDetails]:
-    """ Đẩy đơn đặt hàng từ hệ thống ngoài
-
-     Tạo ĐƠN ĐẶT (PRE_ORDER): khoá giá lúc đặt, không giữ/trừ tồn, có tiền cọc và ngày giao dự kiến; cửa
-    hàng duyệt rồi chuyển thành đơn bán. Idempotent theo externalOrderId như /open/orders. Khách theo
-    SĐT (tự tạo nếu nhà bật), sản phẩm theo productId hoặc sku.
+    """ Đẩy đơn đặt hàng (pre-order) từ web/app: khoá giá lúc đặt, chưa trừ tồn, có tiền cọc và ngày giao dự
+    kiến; cửa hàng duyệt rồi chuyển thành đơn bán. Cùng externalOrderId thì trả đơn cũ (200,
+    idempotentReplay=true).
 
     Args:
         body (CreateOpenApiPreOrderRequest | Unset):
@@ -208,11 +202,9 @@ async def asyncio(
     body: CreateOpenApiPreOrderRequest | Unset = UNSET,
 
 ) -> OpenApiOrderStatusDto | ProblemDetails | None:
-    """ Đẩy đơn đặt hàng từ hệ thống ngoài
-
-     Tạo ĐƠN ĐẶT (PRE_ORDER): khoá giá lúc đặt, không giữ/trừ tồn, có tiền cọc và ngày giao dự kiến; cửa
-    hàng duyệt rồi chuyển thành đơn bán. Idempotent theo externalOrderId như /open/orders. Khách theo
-    SĐT (tự tạo nếu nhà bật), sản phẩm theo productId hoặc sku.
+    """ Đẩy đơn đặt hàng (pre-order) từ web/app: khoá giá lúc đặt, chưa trừ tồn, có tiền cọc và ngày giao dự
+    kiến; cửa hàng duyệt rồi chuyển thành đơn bán. Cùng externalOrderId thì trả đơn cũ (200,
+    idempotentReplay=true).
 
     Args:
         body (CreateOpenApiPreOrderRequest | Unset):

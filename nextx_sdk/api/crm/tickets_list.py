@@ -147,9 +147,7 @@ def sync_detailed(
     column_filters: TicketsListColumnFilters | Unset = UNSET,
 
 ) -> Response[PagedResultOfTicketSummaryDto]:
-    """ Lấy danh sách ticket
-
-     Hỗ trợ lọc theo status, category, priority, source, contact, assignee. Kết quả phân trang.
+    """ Danh sách phiếu hỗ trợ, lọc theo trạng thái, loại, ưu tiên, nguồn, khách và người xử lý.
 
     Args:
         page_number (int | Unset):  Default: 1.
@@ -222,9 +220,7 @@ def sync(
     column_filters: TicketsListColumnFilters | Unset = UNSET,
 
 ) -> PagedResultOfTicketSummaryDto | None:
-    """ Lấy danh sách ticket
-
-     Hỗ trợ lọc theo status, category, priority, source, contact, assignee. Kết quả phân trang.
+    """ Danh sách phiếu hỗ trợ, lọc theo trạng thái, loại, ưu tiên, nguồn, khách và người xử lý.
 
     Args:
         page_number (int | Unset):  Default: 1.
@@ -292,9 +288,7 @@ async def asyncio_detailed(
     column_filters: TicketsListColumnFilters | Unset = UNSET,
 
 ) -> Response[PagedResultOfTicketSummaryDto]:
-    """ Lấy danh sách ticket
-
-     Hỗ trợ lọc theo status, category, priority, source, contact, assignee. Kết quả phân trang.
+    """ Danh sách phiếu hỗ trợ, lọc theo trạng thái, loại, ưu tiên, nguồn, khách và người xử lý.
 
     Args:
         page_number (int | Unset):  Default: 1.
@@ -367,9 +361,7 @@ async def asyncio(
     column_filters: TicketsListColumnFilters | Unset = UNSET,
 
 ) -> PagedResultOfTicketSummaryDto | None:
-    """ Lấy danh sách ticket
-
-     Hỗ trợ lọc theo status, category, priority, source, contact, assignee. Kết quả phân trang.
+    """ Danh sách phiếu hỗ trợ, lọc theo trạng thái, loại, ưu tiên, nguồn, khách và người xử lý.
 
     Args:
         page_number (int | Unset):  Default: 1.

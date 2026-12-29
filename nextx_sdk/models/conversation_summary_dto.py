@@ -30,71 +30,138 @@ class ConversationSummaryDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     contact_name: None | str | Unset = UNSET
+    """ Tên khách """
     contact_avatar_url: None | str | Unset = UNSET
+    """ Ảnh của khách """
     channel_type: None | str | Unset = UNSET
+    """ Loại kênh """
     channel_account_name: None | str | Unset = UNSET
+    """ Tên tài khoản kênh """
     channel_account_id: None | Unset | UUID = UNSET
+    """ Id tài khoản kênh: trang Facebook, Zalo OA, gian hàng """
     status: None | str | Unset = UNSET
+    """ Trạng thái """
     assigned_agent_id: None | Unset | UUID = UNSET
+    """ Id nhân viên phụ trách """
     assigned_agent_name: None | str | Unset = UNSET
+    """ Tên nhân viên phụ trách """
     last_message_preview: None | str | Unset = UNSET
+    """ Trích tin gần nhất """
     last_message_at: datetime.datetime | None | Unset = UNSET
+    """ Tin nhắn gần nhất lúc """
     unread_count: int | Unset = UNSET
+    """ Số tin chưa đọc """
     is_bot_handling: bool | Unset = UNSET
+    """ Bot đang trả lời """
     is_pinned: bool | Unset = UNSET
+    """ Đã ghim """
     is_muted: bool | Unset = UNSET
+    """ Đã tắt thông báo """
     muted_until: datetime.datetime | None | Unset = UNSET
+    """ Tắt thông báo đến """
     last_message_direction: None | str | Unset = UNSET
+    """ Chiều của tin gần nhất """
     last_message_sender_name: None | str | Unset = UNSET
+    """ Người gửi tin gần nhất """
     kind: None | str | Unset = UNSET
+    """ Loại """
     tags: list[ConversationTagSummaryDto] | None | Unset = UNSET
+    """ Các nhãn """
     channel_status: None | str | Unset = UNSET
+    """ Trạng thái kênh """
     channel_warning: bool | Unset = UNSET
+    """ Kênh đang có cảnh báo """
     priority: None | str | Unset = UNSET
+    """ Mức ưu tiên """
     sales_stage: None | str | Unset = UNSET
+    """ Bước bán hàng của hội thoại """
     ad_context: ConversationAdContextDto | Unset = UNSET
     post_id: None | str | Unset = UNSET
+    """ Id bài viết """
     post_title: None | str | Unset = UNSET
+    """ Tiêu đề bài viết """
     is_post_thread: bool | Unset = UNSET
+    """ Là chuỗi bình luận của một bài """
     unhandled_cluster_count: int | None | Unset = UNSET
+    """ Số cụm bình luận chưa xử lý """
     extracted_phone: None | str | Unset = UNSET
+    """ Số điện thoại tìm thấy trong tin nhắn """
     comment_intent: None | str | Unset = UNSET
+    """ Ý định trong bình luận """
     comment_handling_status: None | str | Unset = UNSET
+    """ Trạng thái xử lý bình luận """
     deal_status: None | str | Unset = UNSET
+    """ Kết quả chốt đơn: `None` chưa đánh dấu, `Won` đã chốt, `Lost` không chốt """
     deal_value: float | None | Unset = UNSET
+    """ Giá trị đơn đã chốt, VND """
     deal_closed_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm chốt đơn """
     linked_order_id: None | Unset | UUID = UNSET
+    """ Id đơn đã gắn """
     linked_order_code: None | str | Unset = UNSET
+    """ Mã đơn đã gắn """
     awaiting_reply_since: datetime.datetime | None | Unset = UNSET
+    """ Khách chờ trả lời từ """
     snoozed_until: datetime.datetime | None | Unset = UNSET
+    """ Tạm ẩn đến """
     no_reply_needed: bool | Unset = UNSET
+    """ Không cần trả lời """
     ai_sentiment: None | str | Unset = UNSET
+    """ Cảm xúc của khách do AI nhận ra """
     ai_intent: None | str | Unset = UNSET
+    """ Ý định của khách do AI nhận ra """
     is_group: bool | Unset = UNSET
+    """ Là nhóm chat """
     member_count: int | Unset = UNSET
+    """ Số thành viên """
     member_avatars: list[str] | None | Unset = UNSET
+    """ Ảnh các thành viên nhóm """
     lead_score: int | None | Unset = UNSET
+    """ Điểm tiềm năng """
     alias: None | str | Unset = UNSET
+    """ Tên gợi nhớ """
     sla_due_at: datetime.datetime | None | Unset = UNSET
+    """ Hạn phản hồi """
     sla_applicable: bool | Unset = UNSET
+    """ Có áp hạn phản hồi """
     sla_excluded: bool | Unset = UNSET
+    """ Không tính hạn phản hồi """
     sla_exclusion_reason: None | str | Unset = UNSET
+    """ Lý do không tính hạn """
     contact_phone: None | str | Unset = UNSET
+    """ Số điện thoại của khách """
     linked_crm_contact_id: None | Unset | UUID = UNSET
+    """ Id khách CRM đã gắn """
     channel_contact_id: None | Unset | UUID = UNSET
+    """ Id khách trên kênh """
     landing_url: None | str | Unset = UNSET
+    """ Trang khách vào đầu tiên """
     ai_chip: None | str | Unset = UNSET
+    """ Nhãn AI hiện trên hội thoại """
     last_message_by_bot: bool | Unset = UNSET
+    """ Tin gần nhất do bot gửi """
     last_bot_reply_at: datetime.datetime | None | Unset = UNSET
+    """ Bot trả lời lần cuối lúc """
     bot_keeps_chat: bool | Unset = UNSET
+    """ Bot vẫn giữ hội thoại """
     bot_help_needed_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm bot cần người hỗ trợ """
     bot_help_reason: None | str | Unset = UNSET
+    """ Lý do bot cần người hỗ trợ """
     follow_up_ended_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm dừng nhắc lại """
     zalo_consent_status: None | str | Unset = UNSET
+    """ Trạng thái khách cho phép gọi Zalo """
     zalo_consent_until: datetime.datetime | None | Unset = UNSET
+    """ Khách cho phép gọi Zalo đến """
     zalo_consent_expires_at: datetime.datetime | None | Unset = UNSET
+    """ Lời xin phép gọi Zalo hết hạn lúc """
     zalo_phone_only: bool | Unset = UNSET
+    """ Khách Zalo chỉ biết số điện thoại """
+    crm_contact_branch_id: None | Unset | UUID = UNSET
+    """ Id chi nhánh của khách trong CRM """
 
 
 
@@ -482,6 +549,14 @@ class ConversationSummaryDto:
 
         zalo_phone_only = self.zalo_phone_only
 
+        crm_contact_branch_id: None | str | Unset
+        if isinstance(self.crm_contact_branch_id, Unset):
+            crm_contact_branch_id = UNSET
+        elif isinstance(self.crm_contact_branch_id, UUID):
+            crm_contact_branch_id = str(self.crm_contact_branch_id)
+        else:
+            crm_contact_branch_id = self.crm_contact_branch_id
+
 
         field_dict: dict[str, Any] = {}
 
@@ -619,6 +694,8 @@ class ConversationSummaryDto:
             field_dict["zaloConsentExpiresAt"] = zalo_consent_expires_at
         if zalo_phone_only is not UNSET:
             field_dict["zaloPhoneOnly"] = zalo_phone_only
+        if crm_contact_branch_id is not UNSET:
+            field_dict["crmContactBranchId"] = crm_contact_branch_id
 
         return field_dict
 
@@ -1360,6 +1437,26 @@ class ConversationSummaryDto:
 
         zalo_phone_only = d.pop("zaloPhoneOnly", UNSET)
 
+        def _parse_crm_contact_branch_id(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                crm_contact_branch_id_type_0 = UUID(data)
+
+
+
+                return crm_contact_branch_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        crm_contact_branch_id = _parse_crm_contact_branch_id(d.pop("crmContactBranchId", UNSET))
+
+
         conversation_summary_dto = cls(
             id=id,
             contact_name=contact_name,
@@ -1427,6 +1524,7 @@ class ConversationSummaryDto:
             zalo_consent_until=zalo_consent_until,
             zalo_consent_expires_at=zalo_consent_expires_at,
             zalo_phone_only=zalo_phone_only,
+            crm_contact_branch_id=crm_contact_branch_id,
         )
 
         return conversation_summary_dto

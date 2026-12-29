@@ -27,14 +27,22 @@ T = TypeVar("T", bound="PartnerOriginateRequest")
 class PartnerOriginateRequest:
     
 
+    to: None | str
+    """ Đến ngày """
     agent_id: None | Unset | UUID = UNSET
+    """ Id nhân viên tổng đài """
     agent_email: None | str | Unset = UNSET
+    """ Email nhân viên tổng đài """
     extension: None | str | Unset = UNSET
-    to: None | str | Unset = UNSET
+    """ Số máy nhánh """
     caller_id: None | str | Unset = UNSET
+    """ Số điện thoại hiển thị khi gọi ra """
     contact_ref: None | str | Unset = UNSET
+    """ Mã khách bên hệ thống của bạn """
     metadata: None | PartnerOriginateRequestMetadataType0 | Unset = UNSET
+    """ Dữ liệu kèm thêm """
     crm_contact_id: None | Unset | UUID = UNSET
+    """ Id khách hàng trong CRM """
 
 
 
@@ -42,6 +50,9 @@ class PartnerOriginateRequest:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.partner_originate_request_metadata_type_0 import PartnerOriginateRequestMetadataType0 # noqa: PLC0415
+        to: None | str
+        to = self.to
+
         agent_id: None | str | Unset
         if isinstance(self.agent_id, Unset):
             agent_id = UNSET
@@ -61,12 +72,6 @@ class PartnerOriginateRequest:
             extension = UNSET
         else:
             extension = self.extension
-
-        to: None | str | Unset
-        if isinstance(self.to, Unset):
-            to = UNSET
-        else:
-            to = self.to
 
         caller_id: None | str | Unset
         if isinstance(self.caller_id, Unset):
@@ -100,6 +105,7 @@ class PartnerOriginateRequest:
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
+            "to": to,
         })
         if agent_id is not UNSET:
             field_dict["agentId"] = agent_id
@@ -107,8 +113,6 @@ class PartnerOriginateRequest:
             field_dict["agentEmail"] = agent_email
         if extension is not UNSET:
             field_dict["extension"] = extension
-        if to is not UNSET:
-            field_dict["to"] = to
         if caller_id is not UNSET:
             field_dict["callerId"] = caller_id
         if contact_ref is not UNSET:
@@ -126,6 +130,14 @@ class PartnerOriginateRequest:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.partner_originate_request_metadata_type_0 import PartnerOriginateRequestMetadataType0 # noqa: PLC0415
         d = dict(src_dict)
+        def _parse_to(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        to = _parse_to(d.pop("to"))
+
+
         def _parse_agent_id(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
@@ -164,16 +176,6 @@ class PartnerOriginateRequest:
             return cast(None | str | Unset, data)
 
         extension = _parse_extension(d.pop("extension", UNSET))
-
-
-        def _parse_to(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        to = _parse_to(d.pop("to", UNSET))
 
 
         def _parse_caller_id(data: object) -> None | str | Unset:
@@ -237,10 +239,10 @@ class PartnerOriginateRequest:
 
 
         partner_originate_request = cls(
+            to=to,
             agent_id=agent_id,
             agent_email=agent_email,
             extension=extension,
-            to=to,
             caller_id=caller_id,
             contact_ref=contact_ref,
             metadata=metadata,

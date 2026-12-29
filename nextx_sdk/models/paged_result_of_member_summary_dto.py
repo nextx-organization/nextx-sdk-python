@@ -27,12 +27,19 @@ class PagedResultOfMemberSummaryDto:
     
 
     items: list[MemberSummaryDto] | None | Unset = UNSET
-    total_count: int | Unset = UNSET
-    page: int | Unset = UNSET
+    """ Danh sách các dòng """
+    page_number: int | Unset = UNSET
+    """ Trang cần lấy, bắt đầu từ 1 """
     page_size: int | Unset = UNSET
+    """ Số bản ghi mỗi trang """
+    total_count: int | Unset = UNSET
+    """ Tổng số bản ghi khớp bộ lọc """
     total_pages: int | Unset = UNSET
+    """ Tổng số trang """
     has_next_page: bool | Unset = UNSET
+    """ Còn trang sau """
     has_previous_page: bool | Unset = UNSET
+    """ Có trang trước """
 
 
 
@@ -53,11 +60,11 @@ class PagedResultOfMemberSummaryDto:
         else:
             items = self.items
 
-        total_count = self.total_count
-
-        page = self.page
+        page_number = self.page_number
 
         page_size = self.page_size
+
+        total_count = self.total_count
 
         total_pages = self.total_pages
 
@@ -72,12 +79,12 @@ class PagedResultOfMemberSummaryDto:
         })
         if items is not UNSET:
             field_dict["items"] = items
-        if total_count is not UNSET:
-            field_dict["totalCount"] = total_count
-        if page is not UNSET:
-            field_dict["page"] = page
+        if page_number is not UNSET:
+            field_dict["pageNumber"] = page_number
         if page_size is not UNSET:
             field_dict["pageSize"] = page_size
+        if total_count is not UNSET:
+            field_dict["totalCount"] = total_count
         if total_pages is not UNSET:
             field_dict["totalPages"] = total_pages
         if has_next_page is not UNSET:
@@ -118,11 +125,11 @@ class PagedResultOfMemberSummaryDto:
         items = _parse_items(d.pop("items", UNSET))
 
 
-        total_count = d.pop("totalCount", UNSET)
-
-        page = d.pop("page", UNSET)
+        page_number = d.pop("pageNumber", UNSET)
 
         page_size = d.pop("pageSize", UNSET)
+
+        total_count = d.pop("totalCount", UNSET)
 
         total_pages = d.pop("totalPages", UNSET)
 
@@ -132,9 +139,9 @@ class PagedResultOfMemberSummaryDto:
 
         paged_result_of_member_summary_dto = cls(
             items=items,
-            total_count=total_count,
-            page=page,
+            page_number=page_number,
             page_size=page_size,
+            total_count=total_count,
             total_pages=total_pages,
             has_next_page=has_next_page,
             has_previous_page=has_previous_page,

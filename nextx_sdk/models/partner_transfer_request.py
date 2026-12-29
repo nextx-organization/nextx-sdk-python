@@ -29,7 +29,9 @@ class PartnerTransferRequest:
 
     to_agent: PartnerAgentRefRequest | Unset = UNSET
     to_queue_id: None | Unset | UUID = UNSET
+    """ Id nhóm trực nhận cuộc chuyển """
     to_number: None | str | Unset = UNSET
+    """ Số điện thoại nhận cuộc chuyển """
 
 
 

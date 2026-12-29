@@ -83,10 +83,7 @@ def sync_detailed(
     limit: int | Unset = 500,
 
 ) -> Response[ContactChangesResult]:
-    """ Thay đổi contacts để tải tăng dần
-
-     Phân trang bằng cursor, không đếm. Có bản ghi đã xoá (isDeleted), không có tên, SĐT, email. limit
-    tối đa 1000.
+    """ Thay đổi liên hệ để tải tăng dần, có bản ghi đã xoá.
 
     Args:
         cursor (str | Unset):
@@ -123,10 +120,7 @@ def sync(
     limit: int | Unset = 500,
 
 ) -> ContactChangesResult | None:
-    """ Thay đổi contacts để tải tăng dần
-
-     Phân trang bằng cursor, không đếm. Có bản ghi đã xoá (isDeleted), không có tên, SĐT, email. limit
-    tối đa 1000.
+    """ Thay đổi liên hệ để tải tăng dần, có bản ghi đã xoá.
 
     Args:
         cursor (str | Unset):
@@ -158,10 +152,7 @@ async def asyncio_detailed(
     limit: int | Unset = 500,
 
 ) -> Response[ContactChangesResult]:
-    """ Thay đổi contacts để tải tăng dần
-
-     Phân trang bằng cursor, không đếm. Có bản ghi đã xoá (isDeleted), không có tên, SĐT, email. limit
-    tối đa 1000.
+    """ Thay đổi liên hệ để tải tăng dần, có bản ghi đã xoá.
 
     Args:
         cursor (str | Unset):
@@ -198,10 +189,7 @@ async def asyncio(
     limit: int | Unset = 500,
 
 ) -> ContactChangesResult | None:
-    """ Thay đổi contacts để tải tăng dần
-
-     Phân trang bằng cursor, không đếm. Có bản ghi đã xoá (isDeleted), không có tên, SĐT, email. limit
-    tối đa 1000.
+    """ Thay đổi liên hệ để tải tăng dần, có bản ghi đã xoá.
 
     Args:
         cursor (str | Unset):

@@ -14,6 +14,7 @@ from uuid import UUID
 import datetime
 
 if TYPE_CHECKING:
+  from ..models.task_capabilities_dto import TaskCapabilitiesDto
   from ..models.task_dto_crm_custom_fields_type_0 import TaskDtoCrmCustomFieldsType0
   from ..models.task_dto_custom_fields_type_0 import TaskDtoCustomFieldsType0
   from ..models.task_link_dto import TaskLinkDto
@@ -31,77 +32,145 @@ class TaskDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     title: None | str | Unset = UNSET
+    """ Tiêu đề """
     description: None | str | Unset = UNSET
+    """ Mô tả """
     assignee_id: None | Unset | UUID = UNSET
+    """ Id người được giao """
     assigner_id: UUID | Unset = UNSET
+    """ Id người giao """
     watcher_ids: list[UUID] | None | Unset = UNSET
+    """ Id những người theo dõi """
     start_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm bắt đầu """
     due_at: datetime.datetime | None | Unset = UNSET
+    """ Hạn hoàn thành """
     effective_due_at: datetime.datetime | None | Unset = UNSET
+    """ Hạn đang áp dụng """
     is_overdue: bool | Unset = UNSET
+    """ Đã quá hạn """
     workload: float | None | Unset = UNSET
+    """ Khối lượng việc """
     workload_unit: None | str | Unset = UNSET
+    """ Đơn vị của khối lượng việc """
     priority: None | str | Unset = UNSET
+    """ Mức ưu tiên """
     status: None | str | Unset = UNSET
+    """ Trạng thái """
     task_list_id: None | Unset | UUID = UNSET
+    """ Id danh sách việc """
     parent_task_id: None | Unset | UUID = UNSET
+    """ Id việc cha """
     task_group_id: None | Unset | UUID = UNSET
+    """ Id nhóm việc """
     task_status_id: None | Unset | UUID = UNSET
+    """ Id trạng thái việc """
     tags: list[str] | None | Unset = UNSET
+    """ Các nhãn """
     progress: int | None | Unset = UNSET
+    """ Tiến độ, % """
     sort_order: int | Unset = UNSET
+    """ Thứ tự hiển thị """
     source_type: None | str | Unset = UNSET
+    """ Việc sinh ra từ đâu: `manual` nhập tay, `automation` tự động """
     source_id: None | Unset | UUID = UNSET
+    """ Id nguồn """
     remind_before_minutes: int | None | Unset = UNSET
+    """ Nhắc trước bao nhiêu phút """
     auto_remind_overdue: bool | Unset = UNSET
+    """ Tự nhắc khi việc quá hạn """
     completed_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm hoàn tất """
     started_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm bắt đầu """
     checklist_done: int | Unset = UNSET
+    """ Số mục đã xong """
     checklist_total: int | Unset = UNSET
+    """ Tổng số mục cần làm """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
     updated_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm cập nhật gần nhất """
     subtask_assignee_ids: list[UUID] | None | Unset = UNSET
+    """ Id những người được giao việc con """
     custom_fields: None | TaskDtoCustomFieldsType0 | Unset = UNSET
+    """ Giá trị các trường tuỳ chỉnh, dạng mã trường và giá trị """
     attachment_count: int | Unset = UNSET
+    """ Số tệp đính kèm """
     task_status_name: None | str | Unset = UNSET
+    """ Tên trạng thái việc """
     task_status_color: None | str | Unset = UNSET
+    """ Màu trạng thái việc """
     parent_title: None | str | Unset = UNSET
+    """ Tên việc cha """
     blocked_by_count: int | Unset = UNSET
+    """ Số việc đang chặn việc này """
     source_label: None | str | Unset = UNSET
+    """ Tên nguồn """
     completes_source: bool | Unset = UNSET
+    """ Xong việc thì đóng luôn phiếu hỗ trợ nguồn; chỉ dùng với việc sinh từ phiếu hỗ trợ CRM """
     result_note: None | str | Unset = UNSET
+    """ Ghi chú kết quả """
     code: None | str | Unset = UNSET
+    """ Mã """
     requires_review: bool | Unset = UNSET
+    """ Xong việc phải có người duyệt """
     reviewer_id: None | Unset | UUID = UNSET
+    """ Id người duyệt """
     return_reason: None | str | Unset = UNSET
+    """ Lý do trả lại """
     rev: int | Unset = UNSET
+    """ Phiên bản lúc bạn đọc; đã có người sửa trước thì trả 409. Bỏ trống thì không kiểm """
     source_channel_id: None | Unset | UUID = UNSET
+    """ Id kênh nguồn """
     source_channel_name: None | str | Unset = UNSET
+    """ Tên nhóm chat nguồn """
     source_channel_accessible: bool | None | Unset = UNSET
+    """ Bạn mở được nhóm chat nguồn """
     source_author_id: None | Unset | UUID = UNSET
+    """ Id người viết tin nguồn """
     source_message_at: datetime.datetime | None | Unset = UNSET
+    """ Tin nguồn gửi lúc """
     links: list[TaskLinkDto] | None | Unset = UNSET
+    """ Các liên kết """
     first_submitted_at: datetime.datetime | None | Unset = UNSET
+    """ Nộp lần đầu lúc """
     last_submitted_at: datetime.datetime | None | Unset = UNSET
+    """ Nộp lần cuối lúc """
     submit_count: int | Unset = UNSET
+    """ Số lượt gửi """
     review_override: bool | None | Unset = UNSET
     review_auto_closed_at: datetime.datetime | None | Unset = UNSET
+    """ Tự đóng duyệt lúc """
     due_postpone_count: int | Unset = UNSET
+    """ Số lần dời hạn """
     can_edit: bool | None | Unset = UNSET
+    """ Bạn được sửa """
     all_day: bool | Unset = UNSET
+    """ Việc hoặc lịch cả ngày, không có giờ """
     remind_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm nhắc """
     crm_custom_fields: None | TaskDtoCrmCustomFieldsType0 | Unset = UNSET
+    """ Các trường tuỳ chỉnh dùng cho CRM """
     assignee_name: None | str | Unset = UNSET
+    """ Người phụ trách """
+    capabilities: TaskCapabilitiesDto | Unset = UNSET
+    coordinator_due_change_count: int | None | Unset = UNSET
+    """ Số lần người điều phối đổi hạn """
     source_key: None | str | Unset = UNSET
     primary_link_label: None | str | Unset = UNSET
+    """ Tên bản ghi gắn chính """
     primary_link_entity_type: None | str | Unset = UNSET
+    """ Loại bản ghi gắn chính """
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.task_capabilities_dto import TaskCapabilitiesDto # noqa: PLC0415
         from ..models.task_dto_crm_custom_fields_type_0 import TaskDtoCrmCustomFieldsType0 # noqa: PLC0415
         from ..models.task_dto_custom_fields_type_0 import TaskDtoCustomFieldsType0 # noqa: PLC0415
         from ..models.task_link_dto import TaskLinkDto # noqa: PLC0415
@@ -490,6 +559,16 @@ class TaskDto:
         else:
             assignee_name = self.assignee_name
 
+        capabilities: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.capabilities, Unset):
+            capabilities = self.capabilities.to_dict()
+
+        coordinator_due_change_count: int | None | Unset
+        if isinstance(self.coordinator_due_change_count, Unset):
+            coordinator_due_change_count = UNSET
+        else:
+            coordinator_due_change_count = self.coordinator_due_change_count
+
         source_key: None | str | Unset
         if isinstance(self.source_key, Unset):
             source_key = UNSET
@@ -639,6 +718,10 @@ class TaskDto:
             field_dict["crmCustomFields"] = crm_custom_fields
         if assignee_name is not UNSET:
             field_dict["assigneeName"] = assignee_name
+        if capabilities is not UNSET:
+            field_dict["capabilities"] = capabilities
+        if coordinator_due_change_count is not UNSET:
+            field_dict["coordinatorDueChangeCount"] = coordinator_due_change_count
         if source_key is not UNSET:
             field_dict["sourceKey"] = source_key
         if primary_link_label is not UNSET:
@@ -652,6 +735,7 @@ class TaskDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.task_capabilities_dto import TaskCapabilitiesDto # noqa: PLC0415
         from ..models.task_dto_crm_custom_fields_type_0 import TaskDtoCrmCustomFieldsType0 # noqa: PLC0415
         from ..models.task_dto_custom_fields_type_0 import TaskDtoCustomFieldsType0 # noqa: PLC0415
         from ..models.task_link_dto import TaskLinkDto # noqa: PLC0415
@@ -1445,6 +1529,26 @@ class TaskDto:
         assignee_name = _parse_assignee_name(d.pop("assigneeName", UNSET))
 
 
+        _capabilities = d.pop("capabilities", UNSET)
+        capabilities: TaskCapabilitiesDto | Unset
+        if isinstance(_capabilities,  Unset):
+            capabilities = UNSET
+        else:
+            capabilities = TaskCapabilitiesDto.from_dict(_capabilities)
+
+
+
+
+        def _parse_coordinator_due_change_count(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        coordinator_due_change_count = _parse_coordinator_due_change_count(d.pop("coordinatorDueChangeCount", UNSET))
+
+
         def _parse_source_key(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -1539,6 +1643,8 @@ class TaskDto:
             remind_at=remind_at,
             crm_custom_fields=crm_custom_fields,
             assignee_name=assignee_name,
+            capabilities=capabilities,
+            coordinator_due_change_count=coordinator_due_change_count,
             source_key=source_key,
             primary_link_label=primary_link_label,
             primary_link_entity_type=primary_link_entity_type,

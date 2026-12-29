@@ -27,12 +27,19 @@ class CallFlowSummaryDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     name: None | str | Unset = UNSET
+    """ Tên """
     status: None | str | Unset = UNSET
+    """ Trạng thái """
     trigger_type: None | str | Unset = UNSET
+    """ Điểm bắt đầu của luồng """
     version: int | Unset = UNSET
+    """ Phiên bản """
     published_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm đưa vào dùng """
     updated_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm cập nhật gần nhất """
 
 
 

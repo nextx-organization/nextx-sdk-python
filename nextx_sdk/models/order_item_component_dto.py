@@ -26,21 +26,37 @@ class OrderItemComponentDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     component_sku_id: UUID | Unset = UNSET
+    """ Id mã hàng thành phần """
     product_id: UUID | Unset = UNSET
+    """ Id sản phẩm """
     variant_id: None | Unset | UUID = UNSET
+    """ Id biến thể sản phẩm """
     product_name: None | str | Unset = UNSET
+    """ Tên sản phẩm """
     variant_name: None | str | Unset = UNSET
+    """ Tên biến thể """
     sku_code: None | str | Unset = UNSET
+    """ Mã hàng """
     tracking_type: None | str | Unset = UNSET
+    """ Cách quản lý tồn, ví dụ `STANDARD` thường, `LOT` theo lô, `SERVICE` dịch vụ """
     unit_code: None | str | Unset = UNSET
+    """ Mã đơn vị tính """
     quantity_per_set: float | Unset = UNSET
+    """ Số lượng trong một bộ """
     quantity: float | Unset = UNSET
+    """ Số lượng """
     allocated_amount: float | Unset = UNSET
+    """ Số tiền phân bổ, VND """
     refund_per_unit: float | Unset = UNSET
+    """ Tiền hoàn mỗi đơn vị, VND """
     returned_quantity: float | Unset = UNSET
+    """ Số đã trả """
     returnable_quantity: float | Unset = UNSET
+    """ Số còn trả được """
     serial_numbers: list[str] | None | Unset = UNSET
+    """ Các số serial """
 
 
 

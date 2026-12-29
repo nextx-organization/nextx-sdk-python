@@ -78,10 +78,8 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[ProblemDetails | ReportExportStatusDto]:
-    """ Kiểm tra trạng thái export và lấy download URL
-
-     Poll job. Khi status = COMPLETED trả về presigned GET URL (TTL 1h). URL không lưu DB. Authorize theo
-    chủ job (creator) HOẶC sales.reports.export; luôn kiểm workspace.
+    """ Trạng thái lệnh xuất tệp (đơn hoặc sản phẩm) và link tải khi xong. Khoá có sales.orders.export hoặc
+    sales.products.export đều gọi được.
 
     Args:
         job_id (UUID):
@@ -112,10 +110,8 @@ def sync(
     client: AuthenticatedClient | Client,
 
 ) -> ProblemDetails | ReportExportStatusDto | None:
-    """ Kiểm tra trạng thái export và lấy download URL
-
-     Poll job. Khi status = COMPLETED trả về presigned GET URL (TTL 1h). URL không lưu DB. Authorize theo
-    chủ job (creator) HOẶC sales.reports.export; luôn kiểm workspace.
+    """ Trạng thái lệnh xuất tệp (đơn hoặc sản phẩm) và link tải khi xong. Khoá có sales.orders.export hoặc
+    sales.products.export đều gọi được.
 
     Args:
         job_id (UUID):
@@ -141,10 +137,8 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[ProblemDetails | ReportExportStatusDto]:
-    """ Kiểm tra trạng thái export và lấy download URL
-
-     Poll job. Khi status = COMPLETED trả về presigned GET URL (TTL 1h). URL không lưu DB. Authorize theo
-    chủ job (creator) HOẶC sales.reports.export; luôn kiểm workspace.
+    """ Trạng thái lệnh xuất tệp (đơn hoặc sản phẩm) và link tải khi xong. Khoá có sales.orders.export hoặc
+    sales.products.export đều gọi được.
 
     Args:
         job_id (UUID):
@@ -175,10 +169,8 @@ async def asyncio(
     client: AuthenticatedClient | Client,
 
 ) -> ProblemDetails | ReportExportStatusDto | None:
-    """ Kiểm tra trạng thái export và lấy download URL
-
-     Poll job. Khi status = COMPLETED trả về presigned GET URL (TTL 1h). URL không lưu DB. Authorize theo
-    chủ job (creator) HOẶC sales.reports.export; luôn kiểm workspace.
+    """ Trạng thái lệnh xuất tệp (đơn hoặc sản phẩm) và link tải khi xong. Khoá có sales.orders.export hoặc
+    sales.products.export đều gọi được.
 
     Args:
         job_id (UUID):

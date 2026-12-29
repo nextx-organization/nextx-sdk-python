@@ -27,12 +27,19 @@ class OrderReturnSummaryDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     return_code: None | str | Unset = UNSET
+    """ Mã phiếu trả """
     status: None | str | Unset = UNSET
+    """ Trạng thái """
     return_type: None | str | Unset = UNSET
+    """ Loại phiếu trả, ví dụ `REFUND` trả hoàn tiền, `EXCHANGE` đổi hàng """
     refund_amount: float | Unset = UNSET
+    """ Số tiền hoàn, VND """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
     exchange_new_order_id: None | Unset | UUID = UNSET
+    """ Id đơn đổi mới """
 
 
 

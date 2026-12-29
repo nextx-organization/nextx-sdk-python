@@ -71,9 +71,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[PartnerRecordingLinkDto | ProblemDetails]:
-    """ Link tải ghi âm (15 phút)
-
-     Mỗi lượt lấy link đều được ghi nhật ký. Hết hạn thì gọi lại để lấy link mới.
+    """ Lấy link tải ghi âm, dùng được trong 15 phút. Mỗi lượt lấy link đều được ghi nhật ký.
 
     Args:
         id (UUID):
@@ -104,9 +102,7 @@ def sync(
     client: AuthenticatedClient | Client,
 
 ) -> PartnerRecordingLinkDto | ProblemDetails | None:
-    """ Link tải ghi âm (15 phút)
-
-     Mỗi lượt lấy link đều được ghi nhật ký. Hết hạn thì gọi lại để lấy link mới.
+    """ Lấy link tải ghi âm, dùng được trong 15 phút. Mỗi lượt lấy link đều được ghi nhật ký.
 
     Args:
         id (UUID):
@@ -132,9 +128,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[PartnerRecordingLinkDto | ProblemDetails]:
-    """ Link tải ghi âm (15 phút)
-
-     Mỗi lượt lấy link đều được ghi nhật ký. Hết hạn thì gọi lại để lấy link mới.
+    """ Lấy link tải ghi âm, dùng được trong 15 phút. Mỗi lượt lấy link đều được ghi nhật ký.
 
     Args:
         id (UUID):
@@ -165,9 +159,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
 
 ) -> PartnerRecordingLinkDto | ProblemDetails | None:
-    """ Link tải ghi âm (15 phút)
-
-     Mỗi lượt lấy link đều được ghi nhật ký. Hết hạn thì gọi lại để lấy link mới.
+    """ Lấy link tải ghi âm, dùng được trong 15 phút. Mỗi lượt lấy link đều được ghi nhật ký.
 
     Args:
         id (UUID):

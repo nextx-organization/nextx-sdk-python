@@ -26,9 +26,15 @@ class MessageReactionDto:
     
 
     emoji: None | str | Unset = UNSET
+    """ Biểu cảm """
     actor_type: None | str | Unset = UNSET
+    """ Loại người thực hiện """
     actor_id: None | str | Unset = UNSET
+    """ Id người thực hiện """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
+    actor_name: None | str | Unset = UNSET
+    """ Tên người thực hiện """
 
 
 
@@ -57,6 +63,12 @@ class MessageReactionDto:
         if not isinstance(self.created_at, Unset):
             created_at = self.created_at.isoformat()
 
+        actor_name: None | str | Unset
+        if isinstance(self.actor_name, Unset):
+            actor_name = UNSET
+        else:
+            actor_name = self.actor_name
+
 
         field_dict: dict[str, Any] = {}
 
@@ -70,6 +82,8 @@ class MessageReactionDto:
             field_dict["actorId"] = actor_id
         if created_at is not UNSET:
             field_dict["createdAt"] = created_at
+        if actor_name is not UNSET:
+            field_dict["actorName"] = actor_name
 
         return field_dict
 
@@ -118,11 +132,22 @@ class MessageReactionDto:
 
 
 
+        def _parse_actor_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        actor_name = _parse_actor_name(d.pop("actorName", UNSET))
+
+
         message_reaction_dto = cls(
             emoji=emoji,
             actor_type=actor_type,
             actor_id=actor_id,
             created_at=created_at,
+            actor_name=actor_name,
         )
 
         return message_reaction_dto

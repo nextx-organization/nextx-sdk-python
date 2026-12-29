@@ -29,16 +29,27 @@ class CatalogProductDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     name: None | str | Unset = UNSET
+    """ Tên """
     sku: None | str | Unset = UNSET
+    """ Mã hàng """
     unit: None | str | Unset = UNSET
+    """ Đơn vị tính """
     price: float | Unset = UNSET
+    """ Giá, VND """
     category_id: None | Unset | UUID = UNSET
+    """ Id danh mục """
     tracking_type: None | str | Unset = UNSET
+    """ Cách quản lý tồn, ví dụ `STANDARD` thường, `LOT` theo lô, `SERVICE` dịch vụ """
     tax_rate: float | Unset = UNSET
+    """ Thuế suất, % """
     default_sku_id: None | str | Unset = UNSET
+    """ Id mã hàng mặc định """
     unit_conversions: list[CatalogUnitConversionDto] | None | Unset = UNSET
+    """ Các đơn vị quy đổi """
     variants: list[CatalogProductVariantDto] | None | Unset = UNSET
+    """ Các biến thể """
 
 
 

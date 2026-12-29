@@ -106,12 +106,7 @@ def sync_detailed(
     sort_dir: str | Unset = UNSET,
 
 ) -> Response[PagedResultOfInventoryItemDto]:
-    """ Tồn kho hiện tại theo chi nhánh
-
-     Tổng hợp tồn kho theo chi nhánh (nguồn stock_by_branch). Filter: branchId, productId, status
-    (out_of_stock|low_stock|in_stock), search (mã hoặc tên SP). sortBy:
-    sku|name|onhand|reserved|available|avgcost|status (mặc định tên SP tăng dần), sortDir: asc|desc.
-    Lọc/sắp xếp/phân trang chạy dưới SQL. pageSize = 0 → lấy TẤT CẢ.
+    """ Tồn kho hiện tại theo chi nhánh. branchId bắt buộc. Cần scope sales.inventory.view.
 
     Args:
         branch_id (UUID | Unset):
@@ -163,12 +158,7 @@ def sync(
     sort_dir: str | Unset = UNSET,
 
 ) -> PagedResultOfInventoryItemDto | None:
-    """ Tồn kho hiện tại theo chi nhánh
-
-     Tổng hợp tồn kho theo chi nhánh (nguồn stock_by_branch). Filter: branchId, productId, status
-    (out_of_stock|low_stock|in_stock), search (mã hoặc tên SP). sortBy:
-    sku|name|onhand|reserved|available|avgcost|status (mặc định tên SP tăng dần), sortDir: asc|desc.
-    Lọc/sắp xếp/phân trang chạy dưới SQL. pageSize = 0 → lấy TẤT CẢ.
+    """ Tồn kho hiện tại theo chi nhánh. branchId bắt buộc. Cần scope sales.inventory.view.
 
     Args:
         branch_id (UUID | Unset):
@@ -215,12 +205,7 @@ async def asyncio_detailed(
     sort_dir: str | Unset = UNSET,
 
 ) -> Response[PagedResultOfInventoryItemDto]:
-    """ Tồn kho hiện tại theo chi nhánh
-
-     Tổng hợp tồn kho theo chi nhánh (nguồn stock_by_branch). Filter: branchId, productId, status
-    (out_of_stock|low_stock|in_stock), search (mã hoặc tên SP). sortBy:
-    sku|name|onhand|reserved|available|avgcost|status (mặc định tên SP tăng dần), sortDir: asc|desc.
-    Lọc/sắp xếp/phân trang chạy dưới SQL. pageSize = 0 → lấy TẤT CẢ.
+    """ Tồn kho hiện tại theo chi nhánh. branchId bắt buộc. Cần scope sales.inventory.view.
 
     Args:
         branch_id (UUID | Unset):
@@ -272,12 +257,7 @@ async def asyncio(
     sort_dir: str | Unset = UNSET,
 
 ) -> PagedResultOfInventoryItemDto | None:
-    """ Tồn kho hiện tại theo chi nhánh
-
-     Tổng hợp tồn kho theo chi nhánh (nguồn stock_by_branch). Filter: branchId, productId, status
-    (out_of_stock|low_stock|in_stock), search (mã hoặc tên SP). sortBy:
-    sku|name|onhand|reserved|available|avgcost|status (mặc định tên SP tăng dần), sortDir: asc|desc.
-    Lọc/sắp xếp/phân trang chạy dưới SQL. pageSize = 0 → lấy TẤT CẢ.
+    """ Tồn kho hiện tại theo chi nhánh. branchId bắt buộc. Cần scope sales.inventory.view.
 
     Args:
         branch_id (UUID | Unset):

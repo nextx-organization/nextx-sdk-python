@@ -27,14 +27,23 @@ class WorkspaceActivityDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     activity_type: None | str | Unset = UNSET
+    """ Loại hoạt động: `Note` hoặc `Call` """
     title: None | str | Unset = UNSET
+    """ Tiêu đề """
     description: None | str | Unset = UNSET
+    """ Mô tả """
     contact_id: None | Unset | UUID = UNSET
+    """ Id khách hàng trong CRM """
     contact_name: None | str | Unset = UNSET
+    """ Tên khách """
     source_service: None | str | Unset = UNSET
+    """ Phân hệ nguồn """
     actor_id: None | Unset | UUID = UNSET
+    """ Id người thực hiện """
     occurred_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm xảy ra """
 
 
 

@@ -25,13 +25,21 @@ class ReportByChannelDto:
     
 
     channel: None | str | Unset = UNSET
+    """ Kênh """
     sent: int | Unset = UNSET
+    """ Số đã gửi """
     open_rate: float | Unset = UNSET
+    """ Tỷ lệ mở, % """
     click_rate: float | Unset = UNSET
+    """ Tỷ lệ bấm, % """
     conversion_rate: float | Unset = UNSET
+    """ Tỷ lệ chuyển đổi, % """
     delivered: int | Unset = UNSET
+    """ Số đã tới nơi """
     failed: int | Unset = UNSET
+    """ Số lỗi """
     revenue: float | Unset = UNSET
+    """ Doanh thu, VND """
 
 
 

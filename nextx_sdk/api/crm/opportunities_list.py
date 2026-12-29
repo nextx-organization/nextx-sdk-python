@@ -203,14 +203,7 @@ def sync_detailed(
     updated_since: datetime.datetime | Unset = UNSET,
 
 ) -> Response[PagedResultOfOpportunitySummaryDto]:
-    """ Lấy danh sách opportunities
-
-     Hỗ trợ full-text search (q: name/code) + filter theo status, stage, assignee, contact, lead. Drill-
-    down dashboard: sourceId (nguồn của contact liên kết), wonFrom/wonTo (khoảng WonAt), overdue=true
-    (Open + quá hạn đóng dự kiến theo ngày VN), valueGte/valueLte (khoảng giá trị dự kiến — VND),
-    campaignId (chiến dịch nguồn). sortBy: nextCall (hạn task mở sớm nhất) | expectedClose | createdAt
-    (mặc định). nextCallFrom/nextCallTo: lọc cơ hội có hạn task mở sớm nhất trong khoảng ngày (chip 'hôm
-    nay' = From=To=today, 'quá hạn' = To=hôm qua). Hỗ trợ cả chế độ list và kanban.
+    """ Pipeline cơ hội/deal.
 
     Args:
         page_number (int | Unset):  Default: 1.
@@ -307,14 +300,7 @@ def sync(
     updated_since: datetime.datetime | Unset = UNSET,
 
 ) -> PagedResultOfOpportunitySummaryDto | None:
-    """ Lấy danh sách opportunities
-
-     Hỗ trợ full-text search (q: name/code) + filter theo status, stage, assignee, contact, lead. Drill-
-    down dashboard: sourceId (nguồn của contact liên kết), wonFrom/wonTo (khoảng WonAt), overdue=true
-    (Open + quá hạn đóng dự kiến theo ngày VN), valueGte/valueLte (khoảng giá trị dự kiến — VND),
-    campaignId (chiến dịch nguồn). sortBy: nextCall (hạn task mở sớm nhất) | expectedClose | createdAt
-    (mặc định). nextCallFrom/nextCallTo: lọc cơ hội có hạn task mở sớm nhất trong khoảng ngày (chip 'hôm
-    nay' = From=To=today, 'quá hạn' = To=hôm qua). Hỗ trợ cả chế độ list và kanban.
+    """ Pipeline cơ hội/deal.
 
     Args:
         page_number (int | Unset):  Default: 1.
@@ -406,14 +392,7 @@ async def asyncio_detailed(
     updated_since: datetime.datetime | Unset = UNSET,
 
 ) -> Response[PagedResultOfOpportunitySummaryDto]:
-    """ Lấy danh sách opportunities
-
-     Hỗ trợ full-text search (q: name/code) + filter theo status, stage, assignee, contact, lead. Drill-
-    down dashboard: sourceId (nguồn của contact liên kết), wonFrom/wonTo (khoảng WonAt), overdue=true
-    (Open + quá hạn đóng dự kiến theo ngày VN), valueGte/valueLte (khoảng giá trị dự kiến — VND),
-    campaignId (chiến dịch nguồn). sortBy: nextCall (hạn task mở sớm nhất) | expectedClose | createdAt
-    (mặc định). nextCallFrom/nextCallTo: lọc cơ hội có hạn task mở sớm nhất trong khoảng ngày (chip 'hôm
-    nay' = From=To=today, 'quá hạn' = To=hôm qua). Hỗ trợ cả chế độ list và kanban.
+    """ Pipeline cơ hội/deal.
 
     Args:
         page_number (int | Unset):  Default: 1.
@@ -510,14 +489,7 @@ async def asyncio(
     updated_since: datetime.datetime | Unset = UNSET,
 
 ) -> PagedResultOfOpportunitySummaryDto | None:
-    """ Lấy danh sách opportunities
-
-     Hỗ trợ full-text search (q: name/code) + filter theo status, stage, assignee, contact, lead. Drill-
-    down dashboard: sourceId (nguồn của contact liên kết), wonFrom/wonTo (khoảng WonAt), overdue=true
-    (Open + quá hạn đóng dự kiến theo ngày VN), valueGte/valueLte (khoảng giá trị dự kiến — VND),
-    campaignId (chiến dịch nguồn). sortBy: nextCall (hạn task mở sớm nhất) | expectedClose | createdAt
-    (mặc định). nextCallFrom/nextCallTo: lọc cơ hội có hạn task mở sớm nhất trong khoảng ngày (chip 'hôm
-    nay' = From=To=today, 'quá hạn' = To=hôm qua). Hỗ trợ cả chế độ list và kanban.
+    """ Pipeline cơ hội/deal.
 
     Args:
         page_number (int | Unset):  Default: 1.

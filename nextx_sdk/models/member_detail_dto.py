@@ -29,54 +29,109 @@ class MemberDetailDto:
     
 
     id: UUID
+    """ Id bản ghi """
     branch_id: UUID
+    """ Id chi nhánh """
     contact_id: UUID
+    """ Id khách hàng trong CRM """
     member_code: None | str
+    """ Mã hội viên """
     full_name: None | str
+    """ Họ và tên """
     phone: None | str
+    """ Số điện thoại """
     joined_date: datetime.date
+    """ Ngày gia nhập """
     is_active: bool
+    """ Đang dùng """
     subscriptions: list[SubscriptionSummaryDto] | None
+    """ Các gói đã đăng ký """
     created_at: datetime.datetime
+    """ Thời điểm tạo """
     updated_at: datetime.datetime
+    """ Thời điểm cập nhật gần nhất """
+    referral_rewarded: bool
+    """ Đã thưởng giới thiệu """
     email: None | str | Unset = UNSET
+    """ Địa chỉ email """
     date_of_birth: datetime.date | None | Unset = UNSET
+    """ Ngày sinh """
     gender: None | str | Unset = UNSET
+    """ Giới tính """
     avatar_url: None | str | Unset = UNSET
+    """ Đường dẫn ảnh đại diện """
     notes: None | str | Unset = UNSET
+    """ Ghi chú """
     identity_number: None | str | Unset = UNSET
+    """ Số căn cước hoặc hộ chiếu """
     identity_issued_date: datetime.date | None | Unset = UNSET
+    """ Ngày cấp giấy tờ """
     identity_issued_place: None | str | Unset = UNSET
+    """ Nơi cấp giấy tờ """
     ward: None | str | Unset = UNSET
+    """ Phường, xã """
     address: None | str | Unset = UNSET
+    """ Địa chỉ """
     city: None | str | Unset = UNSET
+    """ Tỉnh hoặc thành phố """
     country: None | str | Unset = UNSET
+    """ Quốc gia """
     phone2: None | str | Unset = UNSET
+    """ Số điện thoại thứ hai """
     phone3: None | str | Unset = UNSET
+    """ Số điện thoại thứ ba """
     assigned_staff_id: None | Unset | UUID = UNSET
+    """ Id nhân viên phụ trách hội viên """
     assigned_staff_name: None | str | Unset = UNSET
+    """ Tên nhân viên phụ trách """
     assigned_staff_code: None | str | Unset = UNSET
+    """ Mã nhân viên phụ trách """
     industry_id: None | Unset | UUID = UNSET
+    """ Id ngành nghề """
     industry_name: None | str | Unset = UNSET
+    """ Tên ngành nghề """
     customer_group_id: None | Unset | UUID = UNSET
+    """ Id nhóm khách """
     customer_group_name: None | str | Unset = UNSET
+    """ Tên nhóm khách """
     source_id: None | Unset | UUID = UNSET
+    """ Id nguồn """
     source_name: None | str | Unset = UNSET
+    """ Tên nguồn """
     referred_by_member_id: None | Unset | UUID = UNSET
+    """ Id hội viên giới thiệu """
     referred_by_member_name: None | str | Unset = UNSET
+    """ Tên hội viên giới thiệu """
     referred_by_member_code: None | str | Unset = UNSET
+    """ Mã hội viên giới thiệu """
     card_code: None | str | Unset = UNSET
+    """ Mã thẻ hội viên """
     branch_name: None | str | Unset = UNSET
+    """ Tên chi nhánh """
     contact_person_name: None | str | Unset = UNSET
+    """ Tên người liên hệ """
     contact_person_phone: None | str | Unset = UNSET
+    """ Số điện thoại người liên hệ """
     contact_person_relationship: None | str | Unset = UNSET
+    """ Quan hệ của người liên hệ với khách """
     device_employee_no: None | str | Unset = UNSET
+    """ Mã người dùng trên máy chấm công """
     tax_code: None | str | Unset = UNSET
+    """ Mã số thuế """
     device_pin: None | str | Unset = UNSET
+    """ Mã PIN trên thiết bị """
     app_account_warning: None | str | Unset = UNSET
+    """ Cảnh báo về tài khoản ứng dụng """
     contact_sync_warning: None | str | Unset = UNSET
+    """ Cảnh báo khi đồng bộ sang CRM """
     tag_ids: list[UUID] | None | Unset = UNSET
+    """ Id các nhãn """
     tag_sync_warning: None | str | Unset = UNSET
+    """ Cảnh báo khi đồng bộ nhãn """
+    loyalty_points: int | None | Unset = UNSET
+    """ Điểm tích luỹ """
+    invoice_name: None | str | Unset = UNSET
+    """ Tên trên hoá đơn """
 
 
 
@@ -117,6 +172,8 @@ class MemberDetailDto:
         created_at = self.created_at.isoformat()
 
         updated_at = self.updated_at.isoformat()
+
+        referral_rewarded = self.referral_rewarded
 
         email: None | str | Unset
         if isinstance(self.email, Unset):
@@ -367,6 +424,18 @@ class MemberDetailDto:
         else:
             tag_sync_warning = self.tag_sync_warning
 
+        loyalty_points: int | None | Unset
+        if isinstance(self.loyalty_points, Unset):
+            loyalty_points = UNSET
+        else:
+            loyalty_points = self.loyalty_points
+
+        invoice_name: None | str | Unset
+        if isinstance(self.invoice_name, Unset):
+            invoice_name = UNSET
+        else:
+            invoice_name = self.invoice_name
+
 
         field_dict: dict[str, Any] = {}
 
@@ -382,6 +451,7 @@ class MemberDetailDto:
             "subscriptions": subscriptions,
             "createdAt": created_at,
             "updatedAt": updated_at,
+            "referralRewarded": referral_rewarded,
         })
         if email is not UNSET:
             field_dict["email"] = email
@@ -459,6 +529,10 @@ class MemberDetailDto:
             field_dict["tagIds"] = tag_ids
         if tag_sync_warning is not UNSET:
             field_dict["tagSyncWarning"] = tag_sync_warning
+        if loyalty_points is not UNSET:
+            field_dict["loyaltyPoints"] = loyalty_points
+        if invoice_name is not UNSET:
+            field_dict["invoiceName"] = invoice_name
 
         return field_dict
 
@@ -546,6 +620,8 @@ class MemberDetailDto:
 
 
 
+
+        referral_rewarded = d.pop("referralRewarded")
 
         def _parse_email(data: object) -> None | str | Unset:
             if data is None:
@@ -1012,6 +1088,26 @@ class MemberDetailDto:
         tag_sync_warning = _parse_tag_sync_warning(d.pop("tagSyncWarning", UNSET))
 
 
+        def _parse_loyalty_points(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        loyalty_points = _parse_loyalty_points(d.pop("loyaltyPoints", UNSET))
+
+
+        def _parse_invoice_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        invoice_name = _parse_invoice_name(d.pop("invoiceName", UNSET))
+
+
         member_detail_dto = cls(
             id=id,
             branch_id=branch_id,
@@ -1024,6 +1120,7 @@ class MemberDetailDto:
             subscriptions=subscriptions,
             created_at=created_at,
             updated_at=updated_at,
+            referral_rewarded=referral_rewarded,
             email=email,
             date_of_birth=date_of_birth,
             gender=gender,
@@ -1062,6 +1159,8 @@ class MemberDetailDto:
             contact_sync_warning=contact_sync_warning,
             tag_ids=tag_ids,
             tag_sync_warning=tag_sync_warning,
+            loyalty_points=loyalty_points,
+            invoice_name=invoice_name,
         )
 
         return member_detail_dto

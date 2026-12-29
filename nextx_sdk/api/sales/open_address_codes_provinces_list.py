@@ -65,10 +65,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[list[ProvinceDto]]:
-    """ Mã tỉnh/thành (34 tỉnh hiện hành)
-
-     34 tỉnh/thành theo NQ 202/2025/QH15 (hiệu lực 01/07/2025), mã GSO 2 chữ số — giá trị cho
-    deliveryProvinceCode. Địa chỉ 2 cấp: tỉnh → phường/xã.
+    """ Mã tỉnh/thành hiện hành (34 tỉnh) cho deliveryProvinceCode.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -94,10 +91,7 @@ def sync(
     client: AuthenticatedClient | Client,
 
 ) -> list[ProvinceDto] | None:
-    """ Mã tỉnh/thành (34 tỉnh hiện hành)
-
-     34 tỉnh/thành theo NQ 202/2025/QH15 (hiệu lực 01/07/2025), mã GSO 2 chữ số — giá trị cho
-    deliveryProvinceCode. Địa chỉ 2 cấp: tỉnh → phường/xã.
+    """ Mã tỉnh/thành hiện hành (34 tỉnh) cho deliveryProvinceCode.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -118,10 +112,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[list[ProvinceDto]]:
-    """ Mã tỉnh/thành (34 tỉnh hiện hành)
-
-     34 tỉnh/thành theo NQ 202/2025/QH15 (hiệu lực 01/07/2025), mã GSO 2 chữ số — giá trị cho
-    deliveryProvinceCode. Địa chỉ 2 cấp: tỉnh → phường/xã.
+    """ Mã tỉnh/thành hiện hành (34 tỉnh) cho deliveryProvinceCode.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -147,10 +138,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
 
 ) -> list[ProvinceDto] | None:
-    """ Mã tỉnh/thành (34 tỉnh hiện hành)
-
-     34 tỉnh/thành theo NQ 202/2025/QH15 (hiệu lực 01/07/2025), mã GSO 2 chữ số — giá trị cho
-    deliveryProvinceCode. Địa chỉ 2 cấp: tỉnh → phường/xã.
+    """ Mã tỉnh/thành hiện hành (34 tỉnh) cho deliveryProvinceCode.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

@@ -29,41 +29,77 @@ class OpportunitySummaryDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     code: None | str | Unset = UNSET
+    """ Mã """
     name: None | str | Unset = UNSET
+    """ Tên """
     contact_id: None | Unset | UUID = UNSET
+    """ Id khách hàng trong CRM """
     contact_name: None | str | Unset = UNSET
+    """ Tên khách """
     contact_company_name: None | str | Unset = UNSET
+    """ Công ty của khách """
     pipeline_stage_id: UUID | Unset = UNSET
+    """ Id bước trong quy trình """
     pipeline_stage_name: None | str | Unset = UNSET
+    """ Tên bước """
     pipeline_stage_color: None | str | Unset = UNSET
+    """ Màu của bước """
     estimated_value: float | None | Unset = UNSET
+    """ Giá trị dự kiến, VND """
     probability: int | None | Unset = UNSET
+    """ Khả năng thành công, % """
     expected_close_date: datetime.date | Unset = UNSET
+    """ Ngày dự kiến chốt """
     assignee_id: UUID | Unset = UNSET
+    """ Id người được giao """
     assignee_name: None | str | Unset = UNSET
+    """ Người phụ trách """
     description: None | str | Unset = UNSET
+    """ Mô tả """
     status: None | str | Unset = UNSET
+    """ Trạng thái """
     won_reason: None | str | Unset = UNSET
+    """ Lý do chốt được """
     lost_reason: None | str | Unset = UNSET
+    """ Lý do mất khách """
     lost_to_competitor: None | str | Unset = UNSET
+    """ Mất vào tay đối thủ """
     won_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm chốt thành công """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
     is_overdue: bool | Unset = UNSET
+    """ Đã quá hạn """
     days_overdue: int | None | Unset = UNSET
+    """ Số ngày quá hạn """
     quotation_count: int | Unset = UNSET
+    """ Số báo giá """
     contract_count: int | Unset = UNSET
+    """ Số hợp đồng """
     latest_comment_text: None | str | Unset = UNSET
+    """ Bình luận gần nhất """
     latest_comment_at: datetime.datetime | None | Unset = UNSET
+    """ Bình luận gần nhất lúc """
     reopen_count: int | Unset = UNSET
+    """ Số lần mở lại """
     contact_phone: None | str | Unset = UNSET
+    """ Số điện thoại của khách """
     campaign_name: None | str | Unset = UNSET
+    """ Tên chiến dịch """
     next_call_at: datetime.datetime | None | Unset = UNSET
+    """ Hẹn gọi tiếp lúc """
     call_count: int | Unset = UNSET
+    """ Số cuộc gọi """
     last_disposition: None | str | Unset = UNSET
+    """ Kết quả cuộc gọi gần nhất """
     last_called_at: datetime.datetime | None | Unset = UNSET
+    """ Gọi gần nhất lúc """
     tags: list[OpportunityTagDto] | None | Unset = UNSET
+    """ Các nhãn """
     updated_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm cập nhật gần nhất """
 
 
 

@@ -29,27 +29,48 @@ class PartnerCallDto:
     
 
     call_id: UUID | Unset = UNSET
+    """ Id cuộc gọi """
     status: None | str | Unset = UNSET
+    """ Trạng thái """
     direction: None | str | Unset = UNSET
+    """ Chiều cuộc gọi: `inbound` gọi đến, `outbound` gọi đi """
     from_: None | str | Unset = UNSET
+    """ Từ ngày """
     to: None | str | Unset = UNSET
+    """ Đến ngày """
     agent: PartnerAgentDto | Unset = UNSET
     queue_id: None | Unset | UUID = UNSET
+    """ Id nhóm trực tổng đài """
     queue_name: None | str | Unset = UNSET
+    """ Tên nhóm trực """
     started_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm bắt đầu """
     answered_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm nghe máy """
     ended_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm kết thúc """
     duration_sec: int | None | Unset = UNSET
+    """ Thời lượng, giây """
     talk_sec: int | None | Unset = UNSET
+    """ Thời gian đàm thoại, giây """
     wait_sec: int | None | Unset = UNSET
+    """ Thời gian chờ, giây """
     hangup_cause: int | None | Unset = UNSET
+    """ Mã lý do ngắt máy """
     hangup_cause_name: None | str | Unset = UNSET
+    """ Tên lý do ngắt máy """
     contact_ref: None | str | Unset = UNSET
+    """ Mã khách bên hệ thống của bạn """
     metadata: Any | Unset = UNSET
+    """ Dữ liệu kèm thêm """
     crm_contact_id: None | Unset | UUID = UNSET
+    """ Id khách hàng trong CRM """
     has_recording: bool | Unset = UNSET
+    """ Có tệp ghi âm """
     has_summary: bool | Unset = UNSET
+    """ Có bản tóm tắt """
     summary: None | str | Unset = UNSET
+    """ Phần tổng hợp """
 
 
 

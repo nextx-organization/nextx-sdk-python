@@ -32,50 +32,95 @@ class ProductListDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     code: None | str | Unset = UNSET
+    """ Mã """
     name: None | str | Unset = UNSET
+    """ Tên """
     product_type: None | str | Unset = UNSET
+    """ Loại sản phẩm: `SIMPLE` đơn, `VARIANT` có biến thể """
     tracking_type: None | str | Unset = UNSET
+    """ Cách quản lý tồn, ví dụ `STANDARD` thường, `LOT` theo lô, `SERVICE` dịch vụ """
     category: CategoryRefDto | Unset = UNSET
     unit: UnitRefDto | Unset = UNSET
     current_price: float | None | Unset = UNSET
+    """ Giá hiện tại, VND """
     current_cost: float | None | Unset = UNSET
+    """ Giá vốn hiện tại, VND """
     wholesale_price: float | None | Unset = UNSET
+    """ Giá sỉ, VND """
     min_price: float | None | Unset = UNSET
+    """ Giá thấp nhất, VND """
     max_price: float | None | Unset = UNSET
+    """ Giá cao nhất, VND """
     stock_quantity: float | Unset = UNSET
+    """ Số lượng tồn """
     opening_stock: float | Unset = UNSET
+    """ Tồn đầu kỳ """
     status: None | str | Unset = UNSET
+    """ Trạng thái """
     image_key: None | str | Unset = UNSET
+    """ Khoá ảnh """
     image_url: None | str | Unset = UNSET
+    """ Đường dẫn ảnh """
     warranty_months: int | Unset = UNSET
+    """ Bảo hành, tháng """
     variant_count: int | Unset = UNSET
+    """ Số biến thể """
     attributes: None | str | Unset = UNSET
+    """ Các thuộc tính """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
     unit_conversions: list[ProductUnitConversionDto] | None | Unset = UNSET
+    """ Các đơn vị quy đổi """
     is_lot_tracked: bool | Unset = UNSET
+    """ Quản lý theo lô """
     is_serial_tracked: bool | Unset = UNSET
+    """ Quản lý theo serial """
     tax_rate: float | Unset = UNSET
+    """ Thuế suất, % """
     sell_price_includes_vat: bool | Unset = UNSET
+    """ Giá bán đã gồm thuế GTGT """
     default_sku_id: None | Unset | UUID = UNSET
+    """ Id mã hàng mặc định """
     barcode: None | str | Unset = UNSET
+    """ Mã vạch """
     custom_fields: None | ProductListDtoCustomFieldsType0 | Unset = UNSET
+    """ Giá trị các trường tuỳ chỉnh, dạng mã trường và giá trị """
     sku: None | str | Unset = UNSET
+    """ Mã hàng """
     brand_id: None | Unset | UUID = UNSET
+    """ Id thương hiệu """
     brand_name: None | str | Unset = UNSET
+    """ Tên thương hiệu """
     min_stock_level: float | None | Unset = UNSET
+    """ Tồn tối thiểu """
     max_stock_level: float | None | Unset = UNSET
+    """ Tồn tối đa """
     reserved: float | Unset = UNSET
+    """ Số đã giữ """
     location: None | str | Unset = UNSET
+    """ Địa điểm """
     weight: float | None | Unset = UNSET
+    """ Khối lượng """
     weight_unit: None | str | Unset = UNSET
+    """ Đơn vị khối lượng """
     notes: None | str | Unset = UNSET
+    """ Ghi chú """
+    sell_on_app: bool | Unset = UNSET
+    """ Bán trên ứng dụng khách hàng """
     source: None | str | Unset = UNSET
+    """ Nguồn """
     source_ref: None | str | Unset = UNSET
+    """ Mã tham chiếu của nguồn """
     package_kind: None | str | Unset = UNSET
+    """ Loại gói dịch vụ """
     duration_months: int | None | Unset = UNSET
+    """ Thời hạn, tháng """
     package_services_json: None | str | Unset = UNSET
+    """ Các dịch vụ trong gói, dạng JSON """
     purchase_price: float | None | Unset = UNSET
+    """ Giá nhập, VND """
 
 
 
@@ -289,6 +334,8 @@ class ProductListDto:
         else:
             notes = self.notes
 
+        sell_on_app = self.sell_on_app
+
         source: None | str | Unset
         if isinstance(self.source, Unset):
             source = UNSET
@@ -408,6 +455,8 @@ class ProductListDto:
             field_dict["weightUnit"] = weight_unit
         if notes is not UNSET:
             field_dict["notes"] = notes
+        if sell_on_app is not UNSET:
+            field_dict["sellOnApp"] = sell_on_app
         if source is not UNSET:
             field_dict["source"] = source
         if source_ref is not UNSET:
@@ -795,6 +844,8 @@ class ProductListDto:
         notes = _parse_notes(d.pop("notes", UNSET))
 
 
+        sell_on_app = d.pop("sellOnApp", UNSET)
+
         def _parse_source(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -895,6 +946,7 @@ class ProductListDto:
             weight=weight,
             weight_unit=weight_unit,
             notes=notes,
+            sell_on_app=sell_on_app,
             source=source,
             source_ref=source_ref,
             package_kind=package_kind,

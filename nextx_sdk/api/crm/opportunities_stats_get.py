@@ -71,10 +71,8 @@ def sync_detailed(
     period_days: int | Unset = 30,
 
 ) -> Response[OpportunityStatsDto]:
-    """ Thống kê tổng quan cơ hội kinh doanh
-
-     Trả về tổng cơ hội (open/won/lost), doanh thu dự kiến, dự báo doanh thu, tỷ lệ thắng, mới trong N
-    ngày, phân bổ theo pipeline stage.
+    """ Thống kê tổng quan cơ hội: tổng open/won/lost, doanh thu dự kiến, dự báo, tỷ lệ thắng, số mới trong
+    N ngày, phân bổ theo giai đoạn.
 
     Args:
         period_days (int | Unset):  Default: 30.
@@ -105,10 +103,8 @@ def sync(
     period_days: int | Unset = 30,
 
 ) -> OpportunityStatsDto | None:
-    """ Thống kê tổng quan cơ hội kinh doanh
-
-     Trả về tổng cơ hội (open/won/lost), doanh thu dự kiến, dự báo doanh thu, tỷ lệ thắng, mới trong N
-    ngày, phân bổ theo pipeline stage.
+    """ Thống kê tổng quan cơ hội: tổng open/won/lost, doanh thu dự kiến, dự báo, tỷ lệ thắng, số mới trong
+    N ngày, phân bổ theo giai đoạn.
 
     Args:
         period_days (int | Unset):  Default: 30.
@@ -134,10 +130,8 @@ async def asyncio_detailed(
     period_days: int | Unset = 30,
 
 ) -> Response[OpportunityStatsDto]:
-    """ Thống kê tổng quan cơ hội kinh doanh
-
-     Trả về tổng cơ hội (open/won/lost), doanh thu dự kiến, dự báo doanh thu, tỷ lệ thắng, mới trong N
-    ngày, phân bổ theo pipeline stage.
+    """ Thống kê tổng quan cơ hội: tổng open/won/lost, doanh thu dự kiến, dự báo, tỷ lệ thắng, số mới trong
+    N ngày, phân bổ theo giai đoạn.
 
     Args:
         period_days (int | Unset):  Default: 30.
@@ -168,10 +162,8 @@ async def asyncio(
     period_days: int | Unset = 30,
 
 ) -> OpportunityStatsDto | None:
-    """ Thống kê tổng quan cơ hội kinh doanh
-
-     Trả về tổng cơ hội (open/won/lost), doanh thu dự kiến, dự báo doanh thu, tỷ lệ thắng, mới trong N
-    ngày, phân bổ theo pipeline stage.
+    """ Thống kê tổng quan cơ hội: tổng open/won/lost, doanh thu dự kiến, dự báo, tỷ lệ thắng, số mới trong
+    N ngày, phân bổ theo giai đoạn.
 
     Args:
         period_days (int | Unset):  Default: 30.

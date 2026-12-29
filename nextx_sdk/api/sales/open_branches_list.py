@@ -73,10 +73,8 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[ProblemDetails | list[OpenApiBranchDto]]:
-    """ Chi nhánh nhận đơn
-
-     Chi nhánh đang hoạt động trong phạm vi của khoá API — dùng lấy branchId khi đẩy đơn. isDefault = chi
-    nhánh đơn rơi vào khi không gửi branchId (không dòng nào true ⇒ phải gửi branchId).
+    """ Chi nhánh nhận đơn đang hoạt động trong giới hạn của API key, kèm chi nhánh đơn rơi vào khi không
+    gửi branchId. Cần sales.orders.create hoặc sales.preorders.create.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -102,10 +100,8 @@ def sync(
     client: AuthenticatedClient | Client,
 
 ) -> ProblemDetails | list[OpenApiBranchDto] | None:
-    """ Chi nhánh nhận đơn
-
-     Chi nhánh đang hoạt động trong phạm vi của khoá API — dùng lấy branchId khi đẩy đơn. isDefault = chi
-    nhánh đơn rơi vào khi không gửi branchId (không dòng nào true ⇒ phải gửi branchId).
+    """ Chi nhánh nhận đơn đang hoạt động trong giới hạn của API key, kèm chi nhánh đơn rơi vào khi không
+    gửi branchId. Cần sales.orders.create hoặc sales.preorders.create.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -126,10 +122,8 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[ProblemDetails | list[OpenApiBranchDto]]:
-    """ Chi nhánh nhận đơn
-
-     Chi nhánh đang hoạt động trong phạm vi của khoá API — dùng lấy branchId khi đẩy đơn. isDefault = chi
-    nhánh đơn rơi vào khi không gửi branchId (không dòng nào true ⇒ phải gửi branchId).
+    """ Chi nhánh nhận đơn đang hoạt động trong giới hạn của API key, kèm chi nhánh đơn rơi vào khi không
+    gửi branchId. Cần sales.orders.create hoặc sales.preorders.create.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -155,10 +149,8 @@ async def asyncio(
     client: AuthenticatedClient | Client,
 
 ) -> ProblemDetails | list[OpenApiBranchDto] | None:
-    """ Chi nhánh nhận đơn
-
-     Chi nhánh đang hoạt động trong phạm vi của khoá API — dùng lấy branchId khi đẩy đơn. isDefault = chi
-    nhánh đơn rơi vào khi không gửi branchId (không dòng nào true ⇒ phải gửi branchId).
+    """ Chi nhánh nhận đơn đang hoạt động trong giới hạn của API key, kèm chi nhánh đơn rơi vào khi không
+    gửi branchId. Cần sales.orders.create hoặc sales.preorders.create.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

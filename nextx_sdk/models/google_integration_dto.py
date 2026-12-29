@@ -27,15 +27,25 @@ class GoogleIntegrationDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     integration_type: None | str | Unset = UNSET
+    """ Loại kết nối """
     status: None | str | Unset = UNSET
+    """ Trạng thái """
     google_account_email: None | str | Unset = UNSET
+    """ Tài khoản Google đã nối """
     scopes: list[str] | None | Unset = UNSET
+    """ Các quyền đã cấp """
     connected_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm kết nối """
     token_expires_at: datetime.datetime | Unset = UNSET
+    """ Mã truy cập hết hạn lúc """
     last_refreshed_at: datetime.datetime | None | Unset = UNSET
+    """ Làm mới gần nhất lúc """
     selected_resource_id: None | str | Unset = UNSET
+    """ Id mục đã chọn """
     selected_resource_name: None | str | Unset = UNSET
+    """ Tên mục đã chọn """
 
 
 

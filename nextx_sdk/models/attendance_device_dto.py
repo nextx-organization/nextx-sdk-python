@@ -27,32 +27,58 @@ class AttendanceDeviceDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     device_name: None | str | Unset = UNSET
+    """ Tên thiết bị """
     device_serial: None | str | Unset = UNSET
+    """ Số serial thiết bị """
     branch_id: None | Unset | UUID = UNSET
+    """ Id chi nhánh """
     vendor: None | str | Unset = UNSET
+    """ Hãng sản xuất """
     protocol: None | str | Unset = UNSET
+    """ Giao thức """
     ip_address: None | str | Unset = UNSET
+    """ Địa chỉ IP """
     port: int | Unset = UNSET
+    """ Cổng """
     model_name: None | str | Unset = UNSET
+    """ Tên dòng máy """
     is_online: bool | Unset = UNSET
+    """ Đang trực tuyến """
     is_active: bool | Unset = UNSET
+    """ Đang dùng """
     last_ping_at: datetime.datetime | None | Unset = UNSET
+    """ Kết nối gần nhất lúc """
     last_event_at: datetime.datetime | None | Unset = UNSET
+    """ Sự kiện gần nhất lúc """
     role: None | str | Unset = UNSET
+    """ Vai trò """
     supports_face: bool | Unset = UNSET
+    """ Dùng được khuôn mặt """
     supports_fingerprint: bool | Unset = UNSET
+    """ Dùng được vân tay """
     supports_card: bool | Unset = UNSET
+    """ Dùng được thẻ """
     supports_qr: bool | Unset = UNSET
+    """ Dùng được mã QR """
     firmware_version: None | str | Unset = UNSET
+    """ Phiên bản phần mềm của máy """
     notes: None | str | Unset = UNSET
+    """ Ghi chú """
     hik_username: None | str | Unset = UNSET
     auth_blocked: bool | Unset = UNSET
+    """ Thiết bị bị từ chối đăng nhập """
     auth_blocked_reason: None | str | Unset = UNSET
+    """ Lý do bị từ chối đăng nhập """
     face_used: int | None | Unset = UNSET
+    """ Số khuôn mặt đã dùng """
     face_max: int | None | Unset = UNSET
+    """ Số khuôn mặt tối đa """
     supports_capture_face_data: bool | None | Unset = UNSET
+    """ Chụp được khuôn mặt từ xa """
     last_punch_at: datetime.datetime | None | Unset = UNSET
+    """ Lượt chấm gần nhất lúc """
 
 
 

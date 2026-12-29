@@ -28,14 +28,22 @@ class OpportunityStatsDto:
     
 
     total_open: int | Unset = UNSET
+    """ Số đang mở """
     total_won: int | Unset = UNSET
+    """ Số thành công """
     total_lost: int | Unset = UNSET
+    """ Số thất bại """
     total_estimated_value: float | Unset = UNSET
+    """ Tổng giá trị dự kiến, VND """
     total_won_value: float | Unset = UNSET
+    """ Giá trị đã chốt, VND """
     new_in_period: int | Unset = UNSET
+    """ Số mới trong kỳ """
     win_rate: float | Unset = UNSET
+    """ Tỷ lệ thành công, % """
     forecast: OpportunityForecastDto | Unset = UNSET
     pipeline_distribution: list[PipelineStageDistributionDto] | None | Unset = UNSET
+    """ Phân bố theo bước """
 
 
 

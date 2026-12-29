@@ -98,10 +98,7 @@ def sync_detailed(
     category_id: UUID | Unset = UNSET,
 
 ) -> Response[PagedResultOfLotExpiryReportDto]:
-    """ Báo cáo lô hàng theo hạn sử dụng
-
-     Trả về danh sách lô sắp hết hạn hoặc đã hết hạn trong khoảng N ngày. categoryId: lọc theo nhóm hàng
-    hoá (gồm cả nhóm con).
+    """ Báo cáo hạn sử dụng theo lô.
 
     Args:
         days_threshold (int | Unset):  Default: 30.
@@ -147,10 +144,7 @@ def sync(
     category_id: UUID | Unset = UNSET,
 
 ) -> PagedResultOfLotExpiryReportDto | None:
-    """ Báo cáo lô hàng theo hạn sử dụng
-
-     Trả về danh sách lô sắp hết hạn hoặc đã hết hạn trong khoảng N ngày. categoryId: lọc theo nhóm hàng
-    hoá (gồm cả nhóm con).
+    """ Báo cáo hạn sử dụng theo lô.
 
     Args:
         days_threshold (int | Unset):  Default: 30.
@@ -191,10 +185,7 @@ async def asyncio_detailed(
     category_id: UUID | Unset = UNSET,
 
 ) -> Response[PagedResultOfLotExpiryReportDto]:
-    """ Báo cáo lô hàng theo hạn sử dụng
-
-     Trả về danh sách lô sắp hết hạn hoặc đã hết hạn trong khoảng N ngày. categoryId: lọc theo nhóm hàng
-    hoá (gồm cả nhóm con).
+    """ Báo cáo hạn sử dụng theo lô.
 
     Args:
         days_threshold (int | Unset):  Default: 30.
@@ -240,10 +231,7 @@ async def asyncio(
     category_id: UUID | Unset = UNSET,
 
 ) -> PagedResultOfLotExpiryReportDto | None:
-    """ Báo cáo lô hàng theo hạn sử dụng
-
-     Trả về danh sách lô sắp hết hạn hoặc đã hết hạn trong khoảng N ngày. categoryId: lọc theo nhóm hàng
-    hoá (gồm cả nhóm con).
+    """ Báo cáo hạn sử dụng theo lô.
 
     Args:
         days_threshold (int | Unset):  Default: 30.

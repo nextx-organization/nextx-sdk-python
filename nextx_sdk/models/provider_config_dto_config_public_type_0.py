@@ -20,7 +20,9 @@ T = TypeVar("T", bound="ProviderConfigDtoConfigPublicType0")
 
 @_attrs_define
 class ProviderConfigDtoConfigPublicType0:
-    
+    """ Phần cấu hình được phép xem
+
+     """
 
     additional_properties: dict[str, str] = _attrs_field(init=False, factory=dict)
 

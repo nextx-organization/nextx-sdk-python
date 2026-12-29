@@ -17,7 +17,7 @@ from uuid import UUID
 
 def _get_kwargs(
     *,
-    kit_sku_ids: str | Unset = UNSET,
+    kit_sku_ids: str,
     branch_id: UUID | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -80,18 +80,14 @@ def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
-    kit_sku_ids: str | Unset = UNSET,
+    kit_sku_ids: str,
     branch_id: UUID | Unset = UNSET,
 
 ) -> Response[list[KitAvailabilityDto]]:
-    """ Tồn bán được của combo (số bộ ghép được)
-
-     kitSkuIds: danh sách product_skus.id của combo (phân tách dấu phẩy, tối đa 200). Số bộ = MIN(tồn khả
-    dụng ÷ SL mỗi bộ) trên các thành phần có tồn; null = không giới hạn (toàn dịch vụ). branchId bỏ
-    trống = mọi chi nhánh.
+    """ Số bộ combo ghép được từ tồn linh kiện hiện tại.
 
     Args:
-        kit_sku_ids (str | Unset):
+        kit_sku_ids (str):
         branch_id (UUID | Unset):
 
     Raises:
@@ -118,18 +114,14 @@ branch_id=branch_id,
 def sync(
     *,
     client: AuthenticatedClient | Client,
-    kit_sku_ids: str | Unset = UNSET,
+    kit_sku_ids: str,
     branch_id: UUID | Unset = UNSET,
 
 ) -> list[KitAvailabilityDto] | None:
-    """ Tồn bán được của combo (số bộ ghép được)
-
-     kitSkuIds: danh sách product_skus.id của combo (phân tách dấu phẩy, tối đa 200). Số bộ = MIN(tồn khả
-    dụng ÷ SL mỗi bộ) trên các thành phần có tồn; null = không giới hạn (toàn dịch vụ). branchId bỏ
-    trống = mọi chi nhánh.
+    """ Số bộ combo ghép được từ tồn linh kiện hiện tại.
 
     Args:
-        kit_sku_ids (str | Unset):
+        kit_sku_ids (str):
         branch_id (UUID | Unset):
 
     Raises:
@@ -151,18 +143,14 @@ branch_id=branch_id,
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
-    kit_sku_ids: str | Unset = UNSET,
+    kit_sku_ids: str,
     branch_id: UUID | Unset = UNSET,
 
 ) -> Response[list[KitAvailabilityDto]]:
-    """ Tồn bán được của combo (số bộ ghép được)
-
-     kitSkuIds: danh sách product_skus.id của combo (phân tách dấu phẩy, tối đa 200). Số bộ = MIN(tồn khả
-    dụng ÷ SL mỗi bộ) trên các thành phần có tồn; null = không giới hạn (toàn dịch vụ). branchId bỏ
-    trống = mọi chi nhánh.
+    """ Số bộ combo ghép được từ tồn linh kiện hiện tại.
 
     Args:
-        kit_sku_ids (str | Unset):
+        kit_sku_ids (str):
         branch_id (UUID | Unset):
 
     Raises:
@@ -189,18 +177,14 @@ branch_id=branch_id,
 async def asyncio(
     *,
     client: AuthenticatedClient | Client,
-    kit_sku_ids: str | Unset = UNSET,
+    kit_sku_ids: str,
     branch_id: UUID | Unset = UNSET,
 
 ) -> list[KitAvailabilityDto] | None:
-    """ Tồn bán được của combo (số bộ ghép được)
-
-     kitSkuIds: danh sách product_skus.id của combo (phân tách dấu phẩy, tối đa 200). Số bộ = MIN(tồn khả
-    dụng ÷ SL mỗi bộ) trên các thành phần có tồn; null = không giới hạn (toàn dịch vụ). branchId bỏ
-    trống = mọi chi nhánh.
+    """ Số bộ combo ghép được từ tồn linh kiện hiện tại.
 
     Args:
-        kit_sku_ids (str | Unset):
+        kit_sku_ids (str):
         branch_id (UUID | Unset):
 
     Raises:

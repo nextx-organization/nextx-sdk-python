@@ -26,10 +26,15 @@ class PipelineStageDistributionDto:
     
 
     stage_id: UUID | Unset = UNSET
+    """ Id bước """
     stage_name: None | str | Unset = UNSET
+    """ Tên bước """
     stage_color: None | str | Unset = UNSET
+    """ Màu của bước """
     count: int | Unset = UNSET
+    """ Số lượng """
     total_value: float | Unset = UNSET
+    """ Tổng giá trị, VND """
 
 
 

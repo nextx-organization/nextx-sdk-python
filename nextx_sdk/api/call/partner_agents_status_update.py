@@ -115,9 +115,7 @@ def sync_detailed(
     extension: str | Unset = UNSET,
 
 ) -> Response[PartnerAgentStatusDto | ProblemDetails]:
-    """ Đặt trạng thái tổng đài viên
-
-     available | paused | offline. Tìm tổng đài viên theo query như GET.
+    """ Đổi trạng thái tổng đài viên: available, paused hoặc offline.
 
     Args:
         agent_id (UUID | Unset):
@@ -157,9 +155,7 @@ def sync(
     extension: str | Unset = UNSET,
 
 ) -> PartnerAgentStatusDto | ProblemDetails | None:
-    """ Đặt trạng thái tổng đài viên
-
-     available | paused | offline. Tìm tổng đài viên theo query như GET.
+    """ Đổi trạng thái tổng đài viên: available, paused hoặc offline.
 
     Args:
         agent_id (UUID | Unset):
@@ -194,9 +190,7 @@ async def asyncio_detailed(
     extension: str | Unset = UNSET,
 
 ) -> Response[PartnerAgentStatusDto | ProblemDetails]:
-    """ Đặt trạng thái tổng đài viên
-
-     available | paused | offline. Tìm tổng đài viên theo query như GET.
+    """ Đổi trạng thái tổng đài viên: available, paused hoặc offline.
 
     Args:
         agent_id (UUID | Unset):
@@ -236,9 +230,7 @@ async def asyncio(
     extension: str | Unset = UNSET,
 
 ) -> PartnerAgentStatusDto | ProblemDetails | None:
-    """ Đặt trạng thái tổng đài viên
-
-     available | paused | offline. Tìm tổng đài viên theo query như GET.
+    """ Đổi trạng thái tổng đài viên: available, paused hoặc offline.
 
     Args:
         agent_id (UUID | Unset):

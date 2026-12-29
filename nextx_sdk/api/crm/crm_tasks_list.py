@@ -38,6 +38,7 @@ def _get_kwargs(
     sort_descending: bool | Unset = True,
     column_filters: CrmTasksListColumnFilters | Unset = UNSET,
     lead_id: UUID | Unset = UNSET,
+    task_kind: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -116,6 +117,8 @@ def _get_kwargs(
         json_lead_id = str(lead_id)
     params["leadId"] = json_lead_id
 
+    params["taskKind"] = task_kind
+
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -176,12 +179,11 @@ def sync_detailed(
     sort_descending: bool | Unset = True,
     column_filters: CrmTasksListColumnFilters | Unset = UNSET,
     lead_id: UUID | Unset = UNSET,
+    task_kind: str | Unset = UNSET,
 
 ) -> Response[PagedResultOfTaskSummaryDto]:
-    """ Lấy danh sách task
-
-     Hỗ trợ lọc theo status, priority, assignee, contact, opportunity, ticket, khoảng thời gian bắt đầu
-    và hết hạn. Kết quả phân trang.
+    """ Danh sách công việc, lọc theo trạng thái, ưu tiên, người làm, khách, cơ hội, phiếu hỗ trợ và thời
+    hạn.
 
     Args:
         page_number (int | Unset):  Default: 1.
@@ -203,6 +205,7 @@ def sync_detailed(
         sort_descending (bool | Unset):  Default: True.
         column_filters (CrmTasksListColumnFilters | Unset):
         lead_id (UUID | Unset):
+        task_kind (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -233,6 +236,7 @@ sort_by=sort_by,
 sort_descending=sort_descending,
 column_filters=column_filters,
 lead_id=lead_id,
+task_kind=task_kind,
 
     )
 
@@ -264,12 +268,11 @@ def sync(
     sort_descending: bool | Unset = True,
     column_filters: CrmTasksListColumnFilters | Unset = UNSET,
     lead_id: UUID | Unset = UNSET,
+    task_kind: str | Unset = UNSET,
 
 ) -> PagedResultOfTaskSummaryDto | None:
-    """ Lấy danh sách task
-
-     Hỗ trợ lọc theo status, priority, assignee, contact, opportunity, ticket, khoảng thời gian bắt đầu
-    và hết hạn. Kết quả phân trang.
+    """ Danh sách công việc, lọc theo trạng thái, ưu tiên, người làm, khách, cơ hội, phiếu hỗ trợ và thời
+    hạn.
 
     Args:
         page_number (int | Unset):  Default: 1.
@@ -291,6 +294,7 @@ def sync(
         sort_descending (bool | Unset):  Default: True.
         column_filters (CrmTasksListColumnFilters | Unset):
         lead_id (UUID | Unset):
+        task_kind (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -322,6 +326,7 @@ sort_by=sort_by,
 sort_descending=sort_descending,
 column_filters=column_filters,
 lead_id=lead_id,
+task_kind=task_kind,
 
     ).parsed
 
@@ -347,12 +352,11 @@ async def asyncio_detailed(
     sort_descending: bool | Unset = True,
     column_filters: CrmTasksListColumnFilters | Unset = UNSET,
     lead_id: UUID | Unset = UNSET,
+    task_kind: str | Unset = UNSET,
 
 ) -> Response[PagedResultOfTaskSummaryDto]:
-    """ Lấy danh sách task
-
-     Hỗ trợ lọc theo status, priority, assignee, contact, opportunity, ticket, khoảng thời gian bắt đầu
-    và hết hạn. Kết quả phân trang.
+    """ Danh sách công việc, lọc theo trạng thái, ưu tiên, người làm, khách, cơ hội, phiếu hỗ trợ và thời
+    hạn.
 
     Args:
         page_number (int | Unset):  Default: 1.
@@ -374,6 +378,7 @@ async def asyncio_detailed(
         sort_descending (bool | Unset):  Default: True.
         column_filters (CrmTasksListColumnFilters | Unset):
         lead_id (UUID | Unset):
+        task_kind (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -404,6 +409,7 @@ sort_by=sort_by,
 sort_descending=sort_descending,
 column_filters=column_filters,
 lead_id=lead_id,
+task_kind=task_kind,
 
     )
 
@@ -435,12 +441,11 @@ async def asyncio(
     sort_descending: bool | Unset = True,
     column_filters: CrmTasksListColumnFilters | Unset = UNSET,
     lead_id: UUID | Unset = UNSET,
+    task_kind: str | Unset = UNSET,
 
 ) -> PagedResultOfTaskSummaryDto | None:
-    """ Lấy danh sách task
-
-     Hỗ trợ lọc theo status, priority, assignee, contact, opportunity, ticket, khoảng thời gian bắt đầu
-    và hết hạn. Kết quả phân trang.
+    """ Danh sách công việc, lọc theo trạng thái, ưu tiên, người làm, khách, cơ hội, phiếu hỗ trợ và thời
+    hạn.
 
     Args:
         page_number (int | Unset):  Default: 1.
@@ -462,6 +467,7 @@ async def asyncio(
         sort_descending (bool | Unset):  Default: True.
         column_filters (CrmTasksListColumnFilters | Unset):
         lead_id (UUID | Unset):
+        task_kind (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -493,5 +499,6 @@ sort_by=sort_by,
 sort_descending=sort_descending,
 column_filters=column_filters,
 lead_id=lead_id,
+task_kind=task_kind,
 
     )).parsed

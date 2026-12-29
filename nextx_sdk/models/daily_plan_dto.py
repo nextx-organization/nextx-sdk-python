@@ -29,14 +29,23 @@ class DailyPlanDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     employee_id: UUID | Unset = UNSET
+    """ Id nhân viên """
     employee_name: None | str | Unset = UNSET
+    """ Tên nhân viên """
     plan_date: datetime.date | Unset = UNSET
+    """ Ngày của kế hoạch """
     routes: list[RouteSummary] | None | Unset = UNSET
+    """ Các tuyến """
     status: None | str | Unset = UNSET
+    """ Trạng thái """
     notes: None | str | Unset = UNSET
+    """ Ghi chú """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
     total_stops: int | Unset = UNSET
+    """ Số điểm dừng """
 
 
 

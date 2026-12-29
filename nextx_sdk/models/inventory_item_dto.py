@@ -26,15 +26,25 @@ class InventoryItemDto:
     
 
     product_id: UUID | Unset = UNSET
+    """ Id sản phẩm """
     sku: None | str | Unset = UNSET
+    """ Mã hàng """
     product_name: None | str | Unset = UNSET
+    """ Tên sản phẩm """
     product_type: None | str | Unset = UNSET
+    """ Loại sản phẩm: `SIMPLE` đơn, `VARIANT` có biến thể """
     qty_on_hand: float | Unset = UNSET
+    """ Tồn thực tế """
     qty_reserved: float | Unset = UNSET
+    """ Số đã giữ cho đơn """
     qty_available: float | Unset = UNSET
+    """ Số có thể bán """
     avg_cost: int | Unset = UNSET
+    """ Giá vốn bình quân, VND """
     unit_name: None | str | Unset = UNSET
+    """ Tên đơn vị tính """
     stock_status: None | str | Unset = UNSET
+    """ Tình trạng tồn """
 
 
 

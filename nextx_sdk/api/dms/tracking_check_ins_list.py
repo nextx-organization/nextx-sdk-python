@@ -110,10 +110,7 @@ def sync_detailed(
     is_valid: bool | Unset = UNSET,
 
 ) -> Response[CheckinLogDtoPagedResult | ProblemDetails]:
-    """ Danh sach check-in
-
-     Lay danh sach check-in. Date range toi da 30 ngay. Loc theo isValid (true=hop le, false=bi flag geo-
-    fence). Manager/Supervisor xem tat ca, NV xem ban than.
+    """ Liệt kê check-in viếng thăm điểm bán.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -159,10 +156,7 @@ def sync(
     is_valid: bool | Unset = UNSET,
 
 ) -> CheckinLogDtoPagedResult | ProblemDetails | None:
-    """ Danh sach check-in
-
-     Lay danh sach check-in. Date range toi da 30 ngay. Loc theo isValid (true=hop le, false=bi flag geo-
-    fence). Manager/Supervisor xem tat ca, NV xem ban than.
+    """ Liệt kê check-in viếng thăm điểm bán.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -203,10 +197,7 @@ async def asyncio_detailed(
     is_valid: bool | Unset = UNSET,
 
 ) -> Response[CheckinLogDtoPagedResult | ProblemDetails]:
-    """ Danh sach check-in
-
-     Lay danh sach check-in. Date range toi da 30 ngay. Loc theo isValid (true=hop le, false=bi flag geo-
-    fence). Manager/Supervisor xem tat ca, NV xem ban than.
+    """ Liệt kê check-in viếng thăm điểm bán.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -252,10 +243,7 @@ async def asyncio(
     is_valid: bool | Unset = UNSET,
 
 ) -> CheckinLogDtoPagedResult | ProblemDetails | None:
-    """ Danh sach check-in
-
-     Lay danh sach check-in. Date range toi da 30 ngay. Loc theo isValid (true=hop le, false=bi flag geo-
-    fence). Manager/Supervisor xem tat ca, NV xem ban than.
+    """ Liệt kê check-in viếng thăm điểm bán.
 
     Args:
         page (int | Unset):  Default: 1.

@@ -108,7 +108,8 @@ def sync_detailed(
     search: str | Unset = UNSET,
 
 ) -> Response[PhoneNumberListResult]:
-    """ 
+    """ Liệt kê số điện thoại tổng đài.
+
     Args:
         page_number (int | Unset):  Default: 1.
         page_size (int | Unset):  Default: 20.
@@ -156,7 +157,8 @@ def sync(
     search: str | Unset = UNSET,
 
 ) -> PhoneNumberListResult | None:
-    """ 
+    """ Liệt kê số điện thoại tổng đài.
+
     Args:
         page_number (int | Unset):  Default: 1.
         page_size (int | Unset):  Default: 20.
@@ -199,7 +201,8 @@ async def asyncio_detailed(
     search: str | Unset = UNSET,
 
 ) -> Response[PhoneNumberListResult]:
-    """ 
+    """ Liệt kê số điện thoại tổng đài.
+
     Args:
         page_number (int | Unset):  Default: 1.
         page_size (int | Unset):  Default: 20.
@@ -247,7 +250,8 @@ async def asyncio(
     search: str | Unset = UNSET,
 
 ) -> PhoneNumberListResult | None:
-    """ 
+    """ Liệt kê số điện thoại tổng đài.
+
     Args:
         page_number (int | Unset):  Default: 1.
         page_size (int | Unset):  Default: 20.

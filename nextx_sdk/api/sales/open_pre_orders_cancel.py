@@ -89,11 +89,9 @@ def sync_detailed(
     body: CancelOpenApiOrderRequest | Unset = UNSET,
 
 ) -> Response[OpenApiOrderStatusDto | ProblemDetails]:
-    """ Huỷ đơn đặt theo mã đơn ngoài
-
-     Huỷ đơn đặt DRAFT / CONFIRMED / PARTIALCONVERTED qua luồng huỷ chuẩn — tiền cọc tự hoàn (phiếu chi
-    theo đúng phương thức đã thu) nếu chưa chuyển phần nào sang đơn bán. Đã huỷ ⇒ idempotentReplay=true.
-    Đã chuyển hết / hoàn tất ⇒ 409 sales.open_order.not_cancellable.
+    """ Huỷ đơn đặt hàng đã đẩy, theo mã đơn của bạn. Tự hoàn đúng `depositAmount` gửi lúc tạo đơn nếu chưa
+    chuyển phần nào sang đơn bán; tiền ghi thêm qua `/payments` không tự hoàn. Đã huỷ thì trả lại đơn
+    (idempotentReplay=true).
 
     Args:
         external_order_id (str):
@@ -127,11 +125,9 @@ def sync(
     body: CancelOpenApiOrderRequest | Unset = UNSET,
 
 ) -> OpenApiOrderStatusDto | ProblemDetails | None:
-    """ Huỷ đơn đặt theo mã đơn ngoài
-
-     Huỷ đơn đặt DRAFT / CONFIRMED / PARTIALCONVERTED qua luồng huỷ chuẩn — tiền cọc tự hoàn (phiếu chi
-    theo đúng phương thức đã thu) nếu chưa chuyển phần nào sang đơn bán. Đã huỷ ⇒ idempotentReplay=true.
-    Đã chuyển hết / hoàn tất ⇒ 409 sales.open_order.not_cancellable.
+    """ Huỷ đơn đặt hàng đã đẩy, theo mã đơn của bạn. Tự hoàn đúng `depositAmount` gửi lúc tạo đơn nếu chưa
+    chuyển phần nào sang đơn bán; tiền ghi thêm qua `/payments` không tự hoàn. Đã huỷ thì trả lại đơn
+    (idempotentReplay=true).
 
     Args:
         external_order_id (str):
@@ -160,11 +156,9 @@ async def asyncio_detailed(
     body: CancelOpenApiOrderRequest | Unset = UNSET,
 
 ) -> Response[OpenApiOrderStatusDto | ProblemDetails]:
-    """ Huỷ đơn đặt theo mã đơn ngoài
-
-     Huỷ đơn đặt DRAFT / CONFIRMED / PARTIALCONVERTED qua luồng huỷ chuẩn — tiền cọc tự hoàn (phiếu chi
-    theo đúng phương thức đã thu) nếu chưa chuyển phần nào sang đơn bán. Đã huỷ ⇒ idempotentReplay=true.
-    Đã chuyển hết / hoàn tất ⇒ 409 sales.open_order.not_cancellable.
+    """ Huỷ đơn đặt hàng đã đẩy, theo mã đơn của bạn. Tự hoàn đúng `depositAmount` gửi lúc tạo đơn nếu chưa
+    chuyển phần nào sang đơn bán; tiền ghi thêm qua `/payments` không tự hoàn. Đã huỷ thì trả lại đơn
+    (idempotentReplay=true).
 
     Args:
         external_order_id (str):
@@ -198,11 +192,9 @@ async def asyncio(
     body: CancelOpenApiOrderRequest | Unset = UNSET,
 
 ) -> OpenApiOrderStatusDto | ProblemDetails | None:
-    """ Huỷ đơn đặt theo mã đơn ngoài
-
-     Huỷ đơn đặt DRAFT / CONFIRMED / PARTIALCONVERTED qua luồng huỷ chuẩn — tiền cọc tự hoàn (phiếu chi
-    theo đúng phương thức đã thu) nếu chưa chuyển phần nào sang đơn bán. Đã huỷ ⇒ idempotentReplay=true.
-    Đã chuyển hết / hoàn tất ⇒ 409 sales.open_order.not_cancellable.
+    """ Huỷ đơn đặt hàng đã đẩy, theo mã đơn của bạn. Tự hoàn đúng `depositAmount` gửi lúc tạo đơn nếu chưa
+    chuyển phần nào sang đơn bán; tiền ghi thêm qua `/payments` không tự hoàn. Đã huỷ thì trả lại đơn
+    (idempotentReplay=true).
 
     Args:
         external_order_id (str):

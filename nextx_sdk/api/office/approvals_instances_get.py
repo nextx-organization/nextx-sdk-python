@@ -63,7 +63,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[ApprovalInstanceDetailDto]:
-    """ Chi tiết instance (tasks + timeline)
+    """ Chi tiết đơn phê duyệt.
 
     Args:
         id (UUID):
@@ -94,7 +94,7 @@ def sync(
     client: AuthenticatedClient | Client,
 
 ) -> ApprovalInstanceDetailDto | None:
-    """ Chi tiết instance (tasks + timeline)
+    """ Chi tiết đơn phê duyệt.
 
     Args:
         id (UUID):
@@ -120,7 +120,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[ApprovalInstanceDetailDto]:
-    """ Chi tiết instance (tasks + timeline)
+    """ Chi tiết đơn phê duyệt.
 
     Args:
         id (UUID):
@@ -151,7 +151,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
 
 ) -> ApprovalInstanceDetailDto | None:
-    """ Chi tiết instance (tasks + timeline)
+    """ Chi tiết đơn phê duyệt.
 
     Args:
         id (UUID):

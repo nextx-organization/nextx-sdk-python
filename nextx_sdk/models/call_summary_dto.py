@@ -29,36 +29,70 @@ class CallSummaryDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     call_uuid: None | str | Unset = UNSET
+    """ Mã cuộc gọi trên tổng đài """
     direction: None | str | Unset = UNSET
+    """ Chiều cuộc gọi: `inbound` gọi đến, `outbound` gọi đi """
     caller_number: None | str | Unset = UNSET
+    """ Số gọi """
     callee_number: None | str | Unset = UNSET
+    """ Số được gọi """
     agent_id: None | Unset | UUID = UNSET
+    """ Id nhân viên tổng đài """
     agent_name: None | str | Unset = UNSET
+    """ Tên nhân viên """
     queue_id: None | Unset | UUID = UNSET
+    """ Id nhóm trực tổng đài """
     queue_name: None | str | Unset = UNSET
+    """ Tên nhóm trực """
     status: None | str | Unset = UNSET
+    """ Trạng thái """
     started_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm bắt đầu """
     answered_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm nghe máy """
     ended_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm kết thúc """
     wait_duration_sec: int | None | Unset = UNSET
+    """ Thời gian chờ, giây """
     talk_duration_sec: int | None | Unset = UNSET
+    """ Thời gian đàm thoại, giây """
     has_recording: bool | Unset = UNSET
+    """ Có tệp ghi âm """
     tags: list[str] | None | Unset = UNSET
+    """ Các nhãn """
     csat_score: int | None | Unset = UNSET
+    """ Điểm khách đánh giá """
     ticket_id: None | Unset | UUID = UNSET
+    """ Id phiếu hỗ trợ """
     order_id: None | Unset | UUID = UNSET
+    """ Id đơn hàng """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
     crm_contact_id: None | Unset | UUID = UNSET
+    """ Id khách hàng trong CRM """
     crm_contact_name: None | str | Unset = UNSET
+    """ Tên khách trong CRM """
     crm_contact_tier: None | str | Unset = UNSET
+    """ Hạng khách trong CRM """
     open_ticket_count: int | None | Unset = UNSET
+    """ Số phiếu hỗ trợ đang mở """
     agent_avatar: None | str | Unset = UNSET
+    """ Ảnh nhân viên """
     notes: None | str | Unset = UNSET
+    """ Ghi chú """
     is_internal: bool | Unset = UNSET
+    """ Là cuộc gọi nội bộ """
     disposition: None | str | Unset = UNSET
+    """ Kết quả cuộc gọi: `answered`, `busy`, `no_answer`, `network`, `failed`, `missed`, `other` """
     failure_reason: FailureReasonDto | Unset = UNSET
     channel: None | str | Unset = UNSET
+    """ Kênh """
+    zalo_oa_id: None | str | Unset = UNSET
+    """ Id Zalo OA """
+    zalo_uid: None | str | Unset = UNSET
+    """ Id Zalo của khách """
 
 
 
@@ -258,6 +292,18 @@ class CallSummaryDto:
         else:
             channel = self.channel
 
+        zalo_oa_id: None | str | Unset
+        if isinstance(self.zalo_oa_id, Unset):
+            zalo_oa_id = UNSET
+        else:
+            zalo_oa_id = self.zalo_oa_id
+
+        zalo_uid: None | str | Unset
+        if isinstance(self.zalo_uid, Unset):
+            zalo_uid = UNSET
+        else:
+            zalo_uid = self.zalo_uid
+
 
         field_dict: dict[str, Any] = {}
 
@@ -325,6 +371,10 @@ class CallSummaryDto:
             field_dict["failureReason"] = failure_reason
         if channel is not UNSET:
             field_dict["channel"] = channel
+        if zalo_oa_id is not UNSET:
+            field_dict["zaloOaId"] = zalo_oa_id
+        if zalo_uid is not UNSET:
+            field_dict["zaloUid"] = zalo_uid
 
         return field_dict
 
@@ -716,6 +766,26 @@ class CallSummaryDto:
         channel = _parse_channel(d.pop("channel", UNSET))
 
 
+        def _parse_zalo_oa_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        zalo_oa_id = _parse_zalo_oa_id(d.pop("zaloOaId", UNSET))
+
+
+        def _parse_zalo_uid(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        zalo_uid = _parse_zalo_uid(d.pop("zaloUid", UNSET))
+
+
         call_summary_dto = cls(
             id=id,
             call_uuid=call_uuid,
@@ -748,6 +818,8 @@ class CallSummaryDto:
             disposition=disposition,
             failure_reason=failure_reason,
             channel=channel,
+            zalo_oa_id=zalo_oa_id,
+            zalo_uid=zalo_uid,
         )
 
         return call_summary_dto

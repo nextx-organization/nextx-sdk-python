@@ -27,22 +27,45 @@ class QuotationSummaryDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     code: None | str | Unset = UNSET
+    """ Mã """
     title: None | str | Unset = UNSET
+    """ Tiêu đề """
     contact_id: None | Unset | UUID = UNSET
+    """ Id khách hàng trong CRM """
     contact_name: None | str | Unset = UNSET
+    """ Tên khách """
     status: None | str | Unset = UNSET
+    """ Trạng thái """
     total: float | Unset = UNSET
+    """ Tổng cộng """
     sent_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm gửi """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
     converted_order_code: None | str | Unset = UNSET
+    """ Mã đơn đã tạo từ đây """
     converted_order_id: None | Unset | UUID = UNSET
+    """ Id đơn đã tạo từ đây """
     opportunity_id: None | Unset | UUID = UNSET
+    """ Id cơ hội bán hàng """
     opportunity_code: None | str | Unset = UNSET
+    """ Mã cơ hội """
     opportunity_title: None | str | Unset = UNSET
+    """ Tên cơ hội """
     assignee_id: None | Unset | UUID = UNSET
+    """ Id người được giao """
     assignee_name: None | str | Unset = UNSET
+    """ Người phụ trách """
     valid_until: datetime.date | None | Unset = UNSET
+    """ Có hiệu lực đến ngày """
+    has_share_link: bool | Unset = UNSET
+    """ Đã có đường dẫn chia sẻ """
+    share_view_count: int | Unset = UNSET
+    """ Số lượt xem """
+    share_last_viewed_at: datetime.datetime | None | Unset = UNSET
+    """ Khách xem lần cuối lúc """
 
 
 
@@ -155,6 +178,18 @@ class QuotationSummaryDto:
         else:
             valid_until = self.valid_until
 
+        has_share_link = self.has_share_link
+
+        share_view_count = self.share_view_count
+
+        share_last_viewed_at: None | str | Unset
+        if isinstance(self.share_last_viewed_at, Unset):
+            share_last_viewed_at = UNSET
+        elif isinstance(self.share_last_viewed_at, datetime.datetime):
+            share_last_viewed_at = self.share_last_viewed_at.isoformat()
+        else:
+            share_last_viewed_at = self.share_last_viewed_at
+
 
         field_dict: dict[str, Any] = {}
 
@@ -194,6 +229,12 @@ class QuotationSummaryDto:
             field_dict["assigneeName"] = assignee_name
         if valid_until is not UNSET:
             field_dict["validUntil"] = valid_until
+        if has_share_link is not UNSET:
+            field_dict["hasShareLink"] = has_share_link
+        if share_view_count is not UNSET:
+            field_dict["shareViewCount"] = share_view_count
+        if share_last_viewed_at is not UNSET:
+            field_dict["shareLastViewedAt"] = share_last_viewed_at
 
         return field_dict
 
@@ -424,6 +465,30 @@ class QuotationSummaryDto:
         valid_until = _parse_valid_until(d.pop("validUntil", UNSET))
 
 
+        has_share_link = d.pop("hasShareLink", UNSET)
+
+        share_view_count = d.pop("shareViewCount", UNSET)
+
+        def _parse_share_last_viewed_at(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                share_last_viewed_at_type_0 = datetime.datetime.fromisoformat(data)
+
+
+
+                return share_last_viewed_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        share_last_viewed_at = _parse_share_last_viewed_at(d.pop("shareLastViewedAt", UNSET))
+
+
         quotation_summary_dto = cls(
             id=id,
             code=code,
@@ -442,6 +507,9 @@ class QuotationSummaryDto:
             assignee_id=assignee_id,
             assignee_name=assignee_name,
             valid_until=valid_until,
+            has_share_link=has_share_link,
+            share_view_count=share_view_count,
+            share_last_viewed_at=share_last_viewed_at,
         )
 
         return quotation_summary_dto

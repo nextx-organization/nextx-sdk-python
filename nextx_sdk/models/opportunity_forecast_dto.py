@@ -24,8 +24,11 @@ class OpportunityForecastDto:
     
 
     weighted_value: float | Unset = UNSET
+    """ Giá trị nhân với khả năng thành công, VND """
     open_count: int | Unset = UNSET
+    """ Số đang mở """
     total_open_estimated_value: float | Unset = UNSET
+    """ Tổng giá trị dự kiến đang mở, VND """
 
 
 

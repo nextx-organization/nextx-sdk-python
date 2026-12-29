@@ -29,26 +29,47 @@ class CheckinLogDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     outlet_id: None | Unset | UUID = UNSET
+    """ Id điểm bán """
     outlet_name: None | str | Unset = UNSET
+    """ Tên điểm bán """
     employee_id: UUID | Unset = UNSET
+    """ Id nhân viên """
     employee_name: None | str | Unset = UNSET
+    """ Tên nhân viên """
     route_id: None | Unset | UUID = UNSET
+    """ Id tuyến """
     daily_plan_id: None | Unset | UUID = UNSET
+    """ Id kế hoạch ngày """
     checkin_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm ghé """
     checkout_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm rời """
     checkin_lat: float | None | Unset = UNSET
+    """ Vĩ độ lúc ghé """
     checkin_lng: float | None | Unset = UNSET
+    """ Kinh độ lúc ghé """
     checkin_address: None | str | Unset = UNSET
+    """ Địa chỉ lúc ghé """
     distance_from_outlet: float | None | Unset = UNSET
+    """ Khoảng cách tới điểm bán, mét """
     is_valid: bool | Unset = UNSET
+    """ Lượt hợp lệ """
     invalid_reason: None | str | Unset = UNSET
+    """ Lý do không hợp lệ """
     photo_key: None | str | Unset = UNSET
+    """ Khoá tệp ảnh """
     photo_keys: list[str] | None | Unset = UNSET
+    """ Khoá các ảnh đã tải lên """
     notes: None | str | Unset = UNSET
+    """ Ghi chú """
     type_: CheckinLogDtoType | Unset = UNSET
+    """ Loại """
     photo_urls: list[str] | None | Unset = UNSET
+    """ Đường dẫn các ảnh """
     is_auto_closed: bool | Unset = UNSET
+    """ Tự đóng do quên bấm rời """
 
 
 

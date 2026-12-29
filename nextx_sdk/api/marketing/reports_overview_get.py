@@ -75,9 +75,7 @@ def sync_detailed(
     to: str | Unset = UNSET,
 
 ) -> Response[ReportOverviewDto]:
-    """ Tổng quan báo cáo marketing
-
-     Trả về KPIs tổng hợp, thống kê theo ngày và theo kênh trong khoảng thời gian chỉ định.
+    """ Tổng quan báo cáo marketing theo khoảng ngày.
 
     Args:
         from_ (str | Unset):
@@ -111,9 +109,7 @@ def sync(
     to: str | Unset = UNSET,
 
 ) -> ReportOverviewDto | None:
-    """ Tổng quan báo cáo marketing
-
-     Trả về KPIs tổng hợp, thống kê theo ngày và theo kênh trong khoảng thời gian chỉ định.
+    """ Tổng quan báo cáo marketing theo khoảng ngày.
 
     Args:
         from_ (str | Unset):
@@ -142,9 +138,7 @@ async def asyncio_detailed(
     to: str | Unset = UNSET,
 
 ) -> Response[ReportOverviewDto]:
-    """ Tổng quan báo cáo marketing
-
-     Trả về KPIs tổng hợp, thống kê theo ngày và theo kênh trong khoảng thời gian chỉ định.
+    """ Tổng quan báo cáo marketing theo khoảng ngày.
 
     Args:
         from_ (str | Unset):
@@ -178,9 +172,7 @@ async def asyncio(
     to: str | Unset = UNSET,
 
 ) -> ReportOverviewDto | None:
-    """ Tổng quan báo cáo marketing
-
-     Trả về KPIs tổng hợp, thống kê theo ngày và theo kênh trong khoảng thời gian chỉ định.
+    """ Tổng quan báo cáo marketing theo khoảng ngày.
 
     Args:
         from_ (str | Unset):

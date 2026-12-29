@@ -26,9 +26,13 @@ T = TypeVar("T", bound="CreateInstanceRequest")
 class CreateInstanceRequest:
     
 
-    definition_code: None | str | Unset = UNSET
+    definition_code: None | str
+    """ Mã quy trình duyệt """
     form_value: None | str | Unset = UNSET
+    """ Nội dung phiếu duyệt, dạng mã ô và giá trị """
     free_approvers: CreateInstanceRequestFreeApproversType0 | None | Unset = UNSET
+    """ Người duyệt tự chọn cho từng bước, dạng mã bước và danh sách id người duyệt. Bắt buộc khi quy trình có bước
+    để người gửi tự chọn người duyệt; khoá là id bước, giá trị là danh sách id người dùng. """
 
 
 
@@ -36,11 +40,8 @@ class CreateInstanceRequest:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.create_instance_request_free_approvers_type_0 import CreateInstanceRequestFreeApproversType0 # noqa: PLC0415
-        definition_code: None | str | Unset
-        if isinstance(self.definition_code, Unset):
-            definition_code = UNSET
-        else:
-            definition_code = self.definition_code
+        definition_code: None | str
+        definition_code = self.definition_code
 
         form_value: None | str | Unset
         if isinstance(self.form_value, Unset):
@@ -60,9 +61,8 @@ class CreateInstanceRequest:
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
+            "definitionCode": definition_code,
         })
-        if definition_code is not UNSET:
-            field_dict["definitionCode"] = definition_code
         if form_value is not UNSET:
             field_dict["formValue"] = form_value
         if free_approvers is not UNSET:
@@ -76,14 +76,12 @@ class CreateInstanceRequest:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.create_instance_request_free_approvers_type_0 import CreateInstanceRequestFreeApproversType0 # noqa: PLC0415
         d = dict(src_dict)
-        def _parse_definition_code(data: object) -> None | str | Unset:
+        def _parse_definition_code(data: object) -> None | str:
             if data is None:
                 return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
+            return cast(None | str, data)
 
-        definition_code = _parse_definition_code(d.pop("definitionCode", UNSET))
+        definition_code = _parse_definition_code(d.pop("definitionCode"))
 
 
         def _parse_form_value(data: object) -> None | str | Unset:

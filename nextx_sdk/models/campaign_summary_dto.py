@@ -27,26 +27,48 @@ class CampaignSummaryDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     name: None | str | Unset = UNSET
+    """ Tên """
     type_: None | str | Unset = UNSET
+    """ Loại """
     dialer_mode: None | str | Unset = UNSET
+    """ Cách quay số: `preview` xem trước rồi gọi, `progressive` lần lượt, `power` nhiều cuộc, `predictive` dự đoán
+    """
     status: None | str | Unset = UNSET
+    """ Trạng thái """
     caller_id: None | str | Unset = UNSET
+    """ Số điện thoại hiển thị khi gọi ra """
     concurrent_calls: int | Unset = UNSET
+    """ Số cuộc gọi cùng lúc """
     total_contacts: int | Unset = UNSET
+    """ Tổng số khách """
     called_contacts: int | Unset = UNSET
+    """ Số khách đã gọi """
     completed_contacts: int | Unset = UNSET
+    """ Số khách đã hoàn tất """
     pending_contacts: int | Unset = UNSET
+    """ Số khách đang chờ gọi """
     progress_percent: float | Unset = UNSET
+    """ Tiến độ, % """
     start_date: datetime.date | None | Unset = UNSET
+    """ Ngày bắt đầu """
     end_date: datetime.date | None | Unset = UNSET
+    """ Ngày kết thúc """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
     queue_id: None | Unset | UUID = UNSET
+    """ Id nhóm trực tổng đài """
     queue_name: None | str | Unset = UNSET
+    """ Tên nhóm trực """
     done_contacts: int | Unset = UNSET
+    """ Số khách đã gọi xong """
     active_run_id: None | Unset | UUID = UNSET
+    """ Id lượt đang chạy """
     needs_update: bool | Unset = UNSET
+    """ Cần cập nhật cấu hình """
     connect_mode: None | str | Unset = UNSET
+    """ Gọi ai trước: `customer_first` khách, `agent_first` nhân viên """
 
 
 

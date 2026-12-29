@@ -157,9 +157,7 @@ def sync_detailed(
     bank_account_id: UUID | Unset = UNSET,
 
 ) -> Response[GoodsReceiptListResult]:
-    """ Danh sách phiếu nhập
-
-     Hỗ trợ search theo mã phiếu, filter branch/supplier/status, pagination.
+    """ Liệt kê phiếu nhập hàng. Cần scope sales.goods_receipts.view.
 
     Args:
         search (str | Unset):
@@ -235,9 +233,7 @@ def sync(
     bank_account_id: UUID | Unset = UNSET,
 
 ) -> GoodsReceiptListResult | None:
-    """ Danh sách phiếu nhập
-
-     Hỗ trợ search theo mã phiếu, filter branch/supplier/status, pagination.
+    """ Liệt kê phiếu nhập hàng. Cần scope sales.goods_receipts.view.
 
     Args:
         search (str | Unset):
@@ -308,9 +304,7 @@ async def asyncio_detailed(
     bank_account_id: UUID | Unset = UNSET,
 
 ) -> Response[GoodsReceiptListResult]:
-    """ Danh sách phiếu nhập
-
-     Hỗ trợ search theo mã phiếu, filter branch/supplier/status, pagination.
+    """ Liệt kê phiếu nhập hàng. Cần scope sales.goods_receipts.view.
 
     Args:
         search (str | Unset):
@@ -386,9 +380,7 @@ async def asyncio(
     bank_account_id: UUID | Unset = UNSET,
 
 ) -> GoodsReceiptListResult | None:
-    """ Danh sách phiếu nhập
-
-     Hỗ trợ search theo mã phiếu, filter branch/supplier/status, pagination.
+    """ Liệt kê phiếu nhập hàng. Cần scope sales.goods_receipts.view.
 
     Args:
         search (str | Unset):

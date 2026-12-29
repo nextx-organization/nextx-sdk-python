@@ -101,10 +101,9 @@ def sync_detailed(
     body: CreateOpenApiOrderRequest | Unset = UNSET,
 
 ) -> Response[OpenApiOrderStatusDto | ProblemDetails]:
-    """ Đẩy đơn từ hệ thống ngoài
-
-     Idempotent theo externalOrderId: gửi lại trả đơn cũ (200, idempotentReplay=true). Khách tìm theo
-    SĐT; chưa có thì tự tạo nếu nhà bật cài đặt. Sản phẩm theo productId hoặc sku.
+    """ Đẩy đơn từ web/app vào hệ thống. Cùng externalOrderId thì trả đơn cũ (200, idempotentReplay=true),
+    không tạo trùng. Khách tìm theo SĐT (8–15 chữ số); chưa có thì tự tạo nếu nhà bật cài đặt (mặc định
+    bật). Tối đa 200 dòng hàng.
 
     Args:
         body (CreateOpenApiOrderRequest | Unset):
@@ -135,10 +134,9 @@ def sync(
     body: CreateOpenApiOrderRequest | Unset = UNSET,
 
 ) -> OpenApiOrderStatusDto | ProblemDetails | None:
-    """ Đẩy đơn từ hệ thống ngoài
-
-     Idempotent theo externalOrderId: gửi lại trả đơn cũ (200, idempotentReplay=true). Khách tìm theo
-    SĐT; chưa có thì tự tạo nếu nhà bật cài đặt. Sản phẩm theo productId hoặc sku.
+    """ Đẩy đơn từ web/app vào hệ thống. Cùng externalOrderId thì trả đơn cũ (200, idempotentReplay=true),
+    không tạo trùng. Khách tìm theo SĐT (8–15 chữ số); chưa có thì tự tạo nếu nhà bật cài đặt (mặc định
+    bật). Tối đa 200 dòng hàng.
 
     Args:
         body (CreateOpenApiOrderRequest | Unset):
@@ -164,10 +162,9 @@ async def asyncio_detailed(
     body: CreateOpenApiOrderRequest | Unset = UNSET,
 
 ) -> Response[OpenApiOrderStatusDto | ProblemDetails]:
-    """ Đẩy đơn từ hệ thống ngoài
-
-     Idempotent theo externalOrderId: gửi lại trả đơn cũ (200, idempotentReplay=true). Khách tìm theo
-    SĐT; chưa có thì tự tạo nếu nhà bật cài đặt. Sản phẩm theo productId hoặc sku.
+    """ Đẩy đơn từ web/app vào hệ thống. Cùng externalOrderId thì trả đơn cũ (200, idempotentReplay=true),
+    không tạo trùng. Khách tìm theo SĐT (8–15 chữ số); chưa có thì tự tạo nếu nhà bật cài đặt (mặc định
+    bật). Tối đa 200 dòng hàng.
 
     Args:
         body (CreateOpenApiOrderRequest | Unset):
@@ -198,10 +195,9 @@ async def asyncio(
     body: CreateOpenApiOrderRequest | Unset = UNSET,
 
 ) -> OpenApiOrderStatusDto | ProblemDetails | None:
-    """ Đẩy đơn từ hệ thống ngoài
-
-     Idempotent theo externalOrderId: gửi lại trả đơn cũ (200, idempotentReplay=true). Khách tìm theo
-    SĐT; chưa có thì tự tạo nếu nhà bật cài đặt. Sản phẩm theo productId hoặc sku.
+    """ Đẩy đơn từ web/app vào hệ thống. Cùng externalOrderId thì trả đơn cũ (200, idempotentReplay=true),
+    không tạo trùng. Khách tìm theo SĐT (8–15 chữ số); chưa có thì tự tạo nếu nhà bật cài đặt (mặc định
+    bật). Tối đa 200 dòng hàng.
 
     Args:
         body (CreateOpenApiOrderRequest | Unset):

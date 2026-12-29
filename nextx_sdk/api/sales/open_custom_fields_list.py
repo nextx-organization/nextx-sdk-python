@@ -84,10 +84,7 @@ def sync_detailed(
     entity: str | Unset = UNSET,
 
 ) -> Response[ProblemDetails | list[OpenApiCustomFieldDto]]:
-    """ Trường tuỳ chỉnh của đơn
-
-     Trường tuỳ chỉnh đang bật (entity=ORDER, mặc định): mã, tên, kiểu, bắt buộc, lựa chọn — dùng cho
-    customFields. entity khác ⇒ 422 OPEN_API_CUSTOM_FIELD_ENTITY_INVALID.
+    """ Trường tuỳ chỉnh của đơn đang bật: mã, tên, kiểu, bắt buộc, lựa chọn — để điền customFields.
 
     Args:
         entity (str | Unset):
@@ -118,10 +115,7 @@ def sync(
     entity: str | Unset = UNSET,
 
 ) -> ProblemDetails | list[OpenApiCustomFieldDto] | None:
-    """ Trường tuỳ chỉnh của đơn
-
-     Trường tuỳ chỉnh đang bật (entity=ORDER, mặc định): mã, tên, kiểu, bắt buộc, lựa chọn — dùng cho
-    customFields. entity khác ⇒ 422 OPEN_API_CUSTOM_FIELD_ENTITY_INVALID.
+    """ Trường tuỳ chỉnh của đơn đang bật: mã, tên, kiểu, bắt buộc, lựa chọn — để điền customFields.
 
     Args:
         entity (str | Unset):
@@ -147,10 +141,7 @@ async def asyncio_detailed(
     entity: str | Unset = UNSET,
 
 ) -> Response[ProblemDetails | list[OpenApiCustomFieldDto]]:
-    """ Trường tuỳ chỉnh của đơn
-
-     Trường tuỳ chỉnh đang bật (entity=ORDER, mặc định): mã, tên, kiểu, bắt buộc, lựa chọn — dùng cho
-    customFields. entity khác ⇒ 422 OPEN_API_CUSTOM_FIELD_ENTITY_INVALID.
+    """ Trường tuỳ chỉnh của đơn đang bật: mã, tên, kiểu, bắt buộc, lựa chọn — để điền customFields.
 
     Args:
         entity (str | Unset):
@@ -181,10 +172,7 @@ async def asyncio(
     entity: str | Unset = UNSET,
 
 ) -> ProblemDetails | list[OpenApiCustomFieldDto] | None:
-    """ Trường tuỳ chỉnh của đơn
-
-     Trường tuỳ chỉnh đang bật (entity=ORDER, mặc định): mã, tên, kiểu, bắt buộc, lựa chọn — dùng cho
-    customFields. entity khác ⇒ 422 OPEN_API_CUSTOM_FIELD_ENTITY_INVALID.
+    """ Trường tuỳ chỉnh của đơn đang bật: mã, tên, kiểu, bắt buộc, lựa chọn — để điền customFields.
 
     Args:
         entity (str | Unset):

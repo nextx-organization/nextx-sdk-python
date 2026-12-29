@@ -25,11 +25,17 @@ class FailureReasonDto:
     
 
     reason_key: None | str | Unset = UNSET
+    """ Mã lý do """
     culprit: None | str | Unset = UNSET
+    """ Bên khiến cuộc gọi kết thúc: `carrier`, `remote`, `center`, `system`, `caller`, `none` """
     action_key: None | str | Unset = UNSET
+    """ Mã cách xử lý gợi ý """
     sip_code: int | None | Unset = UNSET
+    """ Mã trả về SIP """
     sip_reason: None | str | Unset = UNSET
+    """ Lý do SIP """
     hangup_cause: None | str | Unset = UNSET
+    """ Mã lý do ngắt máy """
 
 
 

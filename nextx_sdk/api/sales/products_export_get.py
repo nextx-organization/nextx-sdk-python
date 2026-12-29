@@ -150,9 +150,7 @@ def sync_detailed(
     columns: list[str] | Unset = UNSET,
 
 ) -> Response[Any]:
-    """ Export danh sách sản phẩm
-
-     Async export. Trả về jobId để poll trạng thái.
+    """ Xuất danh sách sản phẩm (chạy nền): trả jobId; poll GET /api/v1/sales/reports/export/{jobId}.
 
     Args:
         format_ (str | Unset):  Default: 'XLSX'.
@@ -223,9 +221,7 @@ async def asyncio_detailed(
     columns: list[str] | Unset = UNSET,
 
 ) -> Response[Any]:
-    """ Export danh sách sản phẩm
-
-     Async export. Trả về jobId để poll trạng thái.
+    """ Xuất danh sách sản phẩm (chạy nền): trả jobId; poll GET /api/v1/sales/reports/export/{jobId}.
 
     Args:
         format_ (str | Unset):  Default: 'XLSX'.

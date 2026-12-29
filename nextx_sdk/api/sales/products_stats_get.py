@@ -60,9 +60,8 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[ProductStatsDto]:
-    """ Thống kê sản phẩm
-
-     Trả về 4 số: tổng hàng hóa, đang kinh doanh, có biến thể, sắp hết hàng.
+    """ Thống kê sản phẩm toàn workspace (tổng, đang ACTIVE, có biến thể, sắp hết, SUM tồn). Không nhận chi
+    nhánh, không áp giới hạn chi nhánh của API key; cache 60 giây.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -88,9 +87,8 @@ def sync(
     client: AuthenticatedClient | Client,
 
 ) -> ProductStatsDto | None:
-    """ Thống kê sản phẩm
-
-     Trả về 4 số: tổng hàng hóa, đang kinh doanh, có biến thể, sắp hết hàng.
+    """ Thống kê sản phẩm toàn workspace (tổng, đang ACTIVE, có biến thể, sắp hết, SUM tồn). Không nhận chi
+    nhánh, không áp giới hạn chi nhánh của API key; cache 60 giây.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -111,9 +109,8 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[ProductStatsDto]:
-    """ Thống kê sản phẩm
-
-     Trả về 4 số: tổng hàng hóa, đang kinh doanh, có biến thể, sắp hết hàng.
+    """ Thống kê sản phẩm toàn workspace (tổng, đang ACTIVE, có biến thể, sắp hết, SUM tồn). Không nhận chi
+    nhánh, không áp giới hạn chi nhánh của API key; cache 60 giây.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -139,9 +136,8 @@ async def asyncio(
     client: AuthenticatedClient | Client,
 
 ) -> ProductStatsDto | None:
-    """ Thống kê sản phẩm
-
-     Trả về 4 số: tổng hàng hóa, đang kinh doanh, có biến thể, sắp hết hàng.
+    """ Thống kê sản phẩm toàn workspace (tổng, đang ACTIVE, có biến thể, sắp hết, SUM tồn). Không nhận chi
+    nhánh, không áp giới hạn chi nhánh của API key; cache 60 giây.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

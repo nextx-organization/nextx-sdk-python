@@ -27,20 +27,35 @@ class OpportunityChangeDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     code: None | str | Unset = UNSET
+    """ Mã """
     contact_id: None | Unset | UUID = UNSET
+    """ Id khách hàng trong CRM """
     pipeline_id: UUID | Unset = UNSET
+    """ Id quy trình bán hàng """
     pipeline_stage_id: UUID | Unset = UNSET
+    """ Id bước trong quy trình """
     estimated_value: float | None | Unset = UNSET
+    """ Giá trị dự kiến, VND """
     probability: int | None | Unset = UNSET
+    """ Khả năng thành công, % """
     expected_close_date: datetime.date | Unset = UNSET
+    """ Ngày dự kiến chốt """
     assignee_id: UUID | Unset = UNSET
+    """ Id người được giao """
     status: None | str | Unset = UNSET
+    """ Trạng thái """
     won_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm chốt thành công """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
     updated_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm cập nhật gần nhất """
     is_deleted: bool | Unset = UNSET
+    """ Đã xoá """
     deleted_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm xoá """
 
 
 

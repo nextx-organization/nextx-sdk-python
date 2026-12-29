@@ -22,7 +22,10 @@ T = TypeVar("T", bound="CreateInstanceRequestFreeApproversType0")
 
 @_attrs_define
 class CreateInstanceRequestFreeApproversType0:
-    
+    """ Người duyệt tự chọn cho từng bước, dạng mã bước và danh sách id người duyệt. Bắt buộc khi quy trình có bước để người
+    gửi tự chọn người duyệt; khoá là id bước, giá trị là danh sách id người dùng.
+
+     """
 
     additional_properties: dict[str, list[UUID]] = _attrs_field(init=False, factory=dict)
 

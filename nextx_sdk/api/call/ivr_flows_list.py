@@ -83,9 +83,7 @@ def sync_detailed(
     page_size: int | Unset = 20,
 
 ) -> Response[IvrFlowListResult]:
-    """ Danh sách IVR flows
-
-     PagedResult với nodeCount và isLinkedToDid.
+    """ Liệt kê IVR flow.
 
     Args:
         status (str | Unset):
@@ -125,9 +123,7 @@ def sync(
     page_size: int | Unset = 20,
 
 ) -> IvrFlowListResult | None:
-    """ Danh sách IVR flows
-
-     PagedResult với nodeCount và isLinkedToDid.
+    """ Liệt kê IVR flow.
 
     Args:
         status (str | Unset):
@@ -162,9 +158,7 @@ async def asyncio_detailed(
     page_size: int | Unset = 20,
 
 ) -> Response[IvrFlowListResult]:
-    """ Danh sách IVR flows
-
-     PagedResult với nodeCount và isLinkedToDid.
+    """ Liệt kê IVR flow.
 
     Args:
         status (str | Unset):
@@ -204,9 +198,7 @@ async def asyncio(
     page_size: int | Unset = 20,
 
 ) -> IvrFlowListResult | None:
-    """ Danh sách IVR flows
-
-     PagedResult với nodeCount và isLinkedToDid.
+    """ Liệt kê IVR flow.
 
     Args:
         status (str | Unset):

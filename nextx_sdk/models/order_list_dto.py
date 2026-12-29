@@ -16,6 +16,7 @@ import datetime
 if TYPE_CHECKING:
   from ..models.order_assignee_dto import OrderAssigneeDto
   from ..models.order_list_customer_info_dto import OrderListCustomerInfoDto
+  from ..models.order_list_line_dto import OrderListLineDto
   from ..models.order_list_outlet_info_dto import OrderListOutletInfoDto
   from ..models.order_payment_entry_dto import OrderPaymentEntryDto
   from ..models.payment_row_dto import PaymentRowDto
@@ -34,60 +35,151 @@ class OrderListDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     code: None | str | Unset = UNSET
+    """ Mã """
     order_type: None | str | Unset = UNSET
+    """ Loại đơn, ví dụ `SALE` đơn bán, `PRE_ORDER` đơn đặt """
     status: None | str | Unset = UNSET
+    """ Trạng thái """
     sales_customer_id: UUID | Unset = UNSET
+    """ Id khách trong Bán hàng """
     contact_name: None | str | Unset = UNSET
+    """ Tên khách """
     contact_phone: None | str | Unset = UNSET
+    """ Số điện thoại của khách """
     customer_code: None | str | Unset = UNSET
+    """ Mã khách hàng """
     address: None | str | Unset = UNSET
+    """ Địa chỉ """
     branch_id: UUID | Unset = UNSET
+    """ Id chi nhánh """
     branch_name: None | str | Unset = UNSET
+    """ Tên chi nhánh """
     subtotal: float | Unset = UNSET
+    """ Tạm tính, VND """
     discount_amount: float | Unset = UNSET
+    """ Tiền giảm giá, VND """
     tax_amount: float | Unset = UNSET
+    """ Tiền thuế, VND """
     shipping_fee: float | Unset = UNSET
+    """ Phí giao hàng, VND """
     total: float | Unset = UNSET
+    """ Tổng cộng """
     paid_amount: float | Unset = UNSET
+    """ Số tiền đã trả, VND """
     debt_amount: float | Unset = UNSET
+    """ Số tiền còn nợ, VND """
     debt_status: None | str | Unset = UNSET
+    """ Tình trạng nợ """
     payment_method: None | str | Unset = UNSET
+    """ Cách thanh toán """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
     notes: None | str | Unset = UNSET
+    """ Ghi chú """
     vat_mode: None | str | Unset = UNSET
+    """ Cách tính thuế: `per_product` theo từng hàng, `per_order` cho cả đơn """
     confirmed_at: datetime.datetime | None | Unset = UNSET
+    """ Xác nhận lúc """
     cancelled_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm huỷ """
     cancel_reason: None | str | Unset = UNSET
+    """ Lý do huỷ """
     item_count: int | Unset = UNSET
+    """ Số dòng hàng """
     assigned_to: UserRefDto | Unset = UNSET
     assignees: list[OrderAssigneeDto] | None | Unset = UNSET
+    """ Những người phụ trách """
     unit_code: None | str | Unset = UNSET
+    """ Mã đơn vị tính """
     unit_name: None | str | Unset = UNSET
+    """ Tên đơn vị tính """
     payment_breakdown: list[PaymentRowDto] | None | Unset = UNSET
+    """ Chia tiền theo cách trả """
     return_status: None | str | Unset = UNSET
+    """ Trạng thái trả hàng """
     has_open_return: bool | Unset = UNSET
+    """ Có phiếu trả đang mở """
     channel_code: None | str | Unset = UNSET
+    """ Mã kênh bán """
     order_date: datetime.datetime | None | Unset = UNSET
+    """ Ngày đặt hàng """
     e_invoice_status: None | str | Unset = UNSET
+    """ Trạng thái hoá đơn điện tử """
     e_invoice_number: None | str | Unset = UNSET
+    """ Số hoá đơn điện tử """
     vat_exported_at: datetime.datetime | None | Unset = UNSET
+    """ Xuất hoá đơn lúc """
     outlet_id: None | Unset | UUID = UNSET
+    """ Id điểm bán """
     delivery_employee: UserRefDto | Unset = UNSET
     expected_delivery_date: datetime.datetime | None | Unset = UNSET
+    """ Ngày giao dự kiến """
     deposit_amount: float | Unset = UNSET
+    """ Tiền đặt cọc, VND """
     delivery_status: None | str | Unset = UNSET
+    """ Trạng thái giao """
     internal_notes: None | str | Unset = UNSET
+    """ Ghi chú nội bộ """
     delivered_at: datetime.datetime | None | Unset = UNSET
+    """ Giao xong lúc """
     last_payment_date: datetime.datetime | None | Unset = UNSET
+    """ Thanh toán gần nhất """
     payments: list[OrderPaymentEntryDto] | None | Unset = UNSET
+    """ Các lần thanh toán """
     delivery_address: None | str | Unset = UNSET
+    """ Địa chỉ giao """
     delivery_name: None | str | Unset = UNSET
+    """ Tên người nhận """
     delivery_phone: None | str | Unset = UNSET
+    """ Số điện thoại người nhận """
     customer_info: OrderListCustomerInfoDto | Unset = UNSET
     outlet_info: OrderListOutletInfoDto | Unset = UNSET
     receiving_bank_label: None | str | Unset = UNSET
+    """ Tài khoản nhận tiền """
     updated_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm cập nhật gần nhất """
+    source_code: None | str | Unset = UNSET
+    """ Mã nguồn đơn """
+    created_via: None | str | Unset = UNSET
+    """ Đơn được tạo bằng cách nào, ví dụ `OPEN_API`, `CHAT`; lặp lại tham số để chọn nhiều """
+    source_conversation_id: None | Unset | UUID = UNSET
+    """ Id hội thoại sinh ra đơn """
+    campaign_json: None | str | Unset = UNSET
+    shipment_tracking_code: None | str | Unset = UNSET
+    """ Mã vận đơn """
+    shipment_carrier_code: None | str | Unset = UNSET
+    """ Mã đơn vị vận chuyển """
+    shipment_status: None | str | Unset = UNSET
+    """ Trạng thái vận đơn """
+    shipment_failure: None | str | Unset = UNSET
+    """ Lý do giao không thành """
+    fulfillment: None | str | Unset = UNSET
+    """ Tình trạng xuất hàng """
+    carrier_silent: bool | Unset = UNSET
+    """ Đơn vị vận chuyển lâu không cập nhật """
+    items: list[OrderListLineDto] | None | Unset = UNSET
+    """ Các dòng hàng """
+    receipt_review_status: None | str | Unset = UNSET
+    """ Trạng thái duyệt phiếu thu """
+    receipt_review_pending: int | Unset = UNSET
+    """ Số phiếu thu chờ duyệt """
+    receipt_review_total: int | Unset = UNSET
+    """ Tổng số phiếu thu cần duyệt """
+    receipt_review_note: None | str | Unset = UNSET
+    """ Ghi chú duyệt phiếu thu """
+    follows_customer_owner_id: None | Unset | UUID = UNSET
+    """ Id người phụ trách lấy theo khách """
+    follows_customer_owner_name: None | str | Unset = UNSET
+    """ Người phụ trách lấy theo khách """
+    customer_assigned_at: datetime.datetime | None | Unset = UNSET
+    """ Khách được chia lúc """
+    approved_at: datetime.datetime | None | Unset = UNSET
+    """ Duyệt lúc """
+    managed_by: None | str | Unset = UNSET
+    """ Phân hệ đang quản lý đơn """
+    managed_refs: None | str | Unset = UNSET
 
 
 
@@ -96,6 +188,7 @@ class OrderListDto:
     def to_dict(self) -> dict[str, Any]:
         from ..models.order_assignee_dto import OrderAssigneeDto # noqa: PLC0415
         from ..models.order_list_customer_info_dto import OrderListCustomerInfoDto # noqa: PLC0415
+        from ..models.order_list_line_dto import OrderListLineDto # noqa: PLC0415
         from ..models.order_list_outlet_info_dto import OrderListOutletInfoDto # noqa: PLC0415
         from ..models.order_payment_entry_dto import OrderPaymentEntryDto # noqa: PLC0415
         from ..models.payment_row_dto import PaymentRowDto # noqa: PLC0415
@@ -413,6 +506,135 @@ class OrderListDto:
         else:
             updated_at = self.updated_at
 
+        source_code: None | str | Unset
+        if isinstance(self.source_code, Unset):
+            source_code = UNSET
+        else:
+            source_code = self.source_code
+
+        created_via: None | str | Unset
+        if isinstance(self.created_via, Unset):
+            created_via = UNSET
+        else:
+            created_via = self.created_via
+
+        source_conversation_id: None | str | Unset
+        if isinstance(self.source_conversation_id, Unset):
+            source_conversation_id = UNSET
+        elif isinstance(self.source_conversation_id, UUID):
+            source_conversation_id = str(self.source_conversation_id)
+        else:
+            source_conversation_id = self.source_conversation_id
+
+        campaign_json: None | str | Unset
+        if isinstance(self.campaign_json, Unset):
+            campaign_json = UNSET
+        else:
+            campaign_json = self.campaign_json
+
+        shipment_tracking_code: None | str | Unset
+        if isinstance(self.shipment_tracking_code, Unset):
+            shipment_tracking_code = UNSET
+        else:
+            shipment_tracking_code = self.shipment_tracking_code
+
+        shipment_carrier_code: None | str | Unset
+        if isinstance(self.shipment_carrier_code, Unset):
+            shipment_carrier_code = UNSET
+        else:
+            shipment_carrier_code = self.shipment_carrier_code
+
+        shipment_status: None | str | Unset
+        if isinstance(self.shipment_status, Unset):
+            shipment_status = UNSET
+        else:
+            shipment_status = self.shipment_status
+
+        shipment_failure: None | str | Unset
+        if isinstance(self.shipment_failure, Unset):
+            shipment_failure = UNSET
+        else:
+            shipment_failure = self.shipment_failure
+
+        fulfillment: None | str | Unset
+        if isinstance(self.fulfillment, Unset):
+            fulfillment = UNSET
+        else:
+            fulfillment = self.fulfillment
+
+        carrier_silent = self.carrier_silent
+
+        items: list[dict[str, Any]] | None | Unset
+        if isinstance(self.items, Unset):
+            items = UNSET
+        elif isinstance(self.items, list):
+            items = []
+            for items_type_0_item_data in self.items:
+                items_type_0_item = items_type_0_item_data.to_dict()
+                items.append(items_type_0_item)
+
+
+        else:
+            items = self.items
+
+        receipt_review_status: None | str | Unset
+        if isinstance(self.receipt_review_status, Unset):
+            receipt_review_status = UNSET
+        else:
+            receipt_review_status = self.receipt_review_status
+
+        receipt_review_pending = self.receipt_review_pending
+
+        receipt_review_total = self.receipt_review_total
+
+        receipt_review_note: None | str | Unset
+        if isinstance(self.receipt_review_note, Unset):
+            receipt_review_note = UNSET
+        else:
+            receipt_review_note = self.receipt_review_note
+
+        follows_customer_owner_id: None | str | Unset
+        if isinstance(self.follows_customer_owner_id, Unset):
+            follows_customer_owner_id = UNSET
+        elif isinstance(self.follows_customer_owner_id, UUID):
+            follows_customer_owner_id = str(self.follows_customer_owner_id)
+        else:
+            follows_customer_owner_id = self.follows_customer_owner_id
+
+        follows_customer_owner_name: None | str | Unset
+        if isinstance(self.follows_customer_owner_name, Unset):
+            follows_customer_owner_name = UNSET
+        else:
+            follows_customer_owner_name = self.follows_customer_owner_name
+
+        customer_assigned_at: None | str | Unset
+        if isinstance(self.customer_assigned_at, Unset):
+            customer_assigned_at = UNSET
+        elif isinstance(self.customer_assigned_at, datetime.datetime):
+            customer_assigned_at = self.customer_assigned_at.isoformat()
+        else:
+            customer_assigned_at = self.customer_assigned_at
+
+        approved_at: None | str | Unset
+        if isinstance(self.approved_at, Unset):
+            approved_at = UNSET
+        elif isinstance(self.approved_at, datetime.datetime):
+            approved_at = self.approved_at.isoformat()
+        else:
+            approved_at = self.approved_at
+
+        managed_by: None | str | Unset
+        if isinstance(self.managed_by, Unset):
+            managed_by = UNSET
+        else:
+            managed_by = self.managed_by
+
+        managed_refs: None | str | Unset
+        if isinstance(self.managed_refs, Unset):
+            managed_refs = UNSET
+        else:
+            managed_refs = self.managed_refs
+
 
         field_dict: dict[str, Any] = {}
 
@@ -528,6 +750,48 @@ class OrderListDto:
             field_dict["receivingBankLabel"] = receiving_bank_label
         if updated_at is not UNSET:
             field_dict["updatedAt"] = updated_at
+        if source_code is not UNSET:
+            field_dict["sourceCode"] = source_code
+        if created_via is not UNSET:
+            field_dict["createdVia"] = created_via
+        if source_conversation_id is not UNSET:
+            field_dict["sourceConversationId"] = source_conversation_id
+        if campaign_json is not UNSET:
+            field_dict["campaignJson"] = campaign_json
+        if shipment_tracking_code is not UNSET:
+            field_dict["shipmentTrackingCode"] = shipment_tracking_code
+        if shipment_carrier_code is not UNSET:
+            field_dict["shipmentCarrierCode"] = shipment_carrier_code
+        if shipment_status is not UNSET:
+            field_dict["shipmentStatus"] = shipment_status
+        if shipment_failure is not UNSET:
+            field_dict["shipmentFailure"] = shipment_failure
+        if fulfillment is not UNSET:
+            field_dict["fulfillment"] = fulfillment
+        if carrier_silent is not UNSET:
+            field_dict["carrierSilent"] = carrier_silent
+        if items is not UNSET:
+            field_dict["items"] = items
+        if receipt_review_status is not UNSET:
+            field_dict["receiptReviewStatus"] = receipt_review_status
+        if receipt_review_pending is not UNSET:
+            field_dict["receiptReviewPending"] = receipt_review_pending
+        if receipt_review_total is not UNSET:
+            field_dict["receiptReviewTotal"] = receipt_review_total
+        if receipt_review_note is not UNSET:
+            field_dict["receiptReviewNote"] = receipt_review_note
+        if follows_customer_owner_id is not UNSET:
+            field_dict["followsCustomerOwnerId"] = follows_customer_owner_id
+        if follows_customer_owner_name is not UNSET:
+            field_dict["followsCustomerOwnerName"] = follows_customer_owner_name
+        if customer_assigned_at is not UNSET:
+            field_dict["customerAssignedAt"] = customer_assigned_at
+        if approved_at is not UNSET:
+            field_dict["approvedAt"] = approved_at
+        if managed_by is not UNSET:
+            field_dict["managedBy"] = managed_by
+        if managed_refs is not UNSET:
+            field_dict["managedRefs"] = managed_refs
 
         return field_dict
 
@@ -537,6 +801,7 @@ class OrderListDto:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.order_assignee_dto import OrderAssigneeDto # noqa: PLC0415
         from ..models.order_list_customer_info_dto import OrderListCustomerInfoDto # noqa: PLC0415
+        from ..models.order_list_line_dto import OrderListLineDto # noqa: PLC0415
         from ..models.order_list_outlet_info_dto import OrderListOutletInfoDto # noqa: PLC0415
         from ..models.order_payment_entry_dto import OrderPaymentEntryDto # noqa: PLC0415
         from ..models.payment_row_dto import PaymentRowDto # noqa: PLC0415
@@ -1147,6 +1412,247 @@ class OrderListDto:
         updated_at = _parse_updated_at(d.pop("updatedAt", UNSET))
 
 
+        def _parse_source_code(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        source_code = _parse_source_code(d.pop("sourceCode", UNSET))
+
+
+        def _parse_created_via(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        created_via = _parse_created_via(d.pop("createdVia", UNSET))
+
+
+        def _parse_source_conversation_id(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                source_conversation_id_type_0 = UUID(data)
+
+
+
+                return source_conversation_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        source_conversation_id = _parse_source_conversation_id(d.pop("sourceConversationId", UNSET))
+
+
+        def _parse_campaign_json(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        campaign_json = _parse_campaign_json(d.pop("campaignJson", UNSET))
+
+
+        def _parse_shipment_tracking_code(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        shipment_tracking_code = _parse_shipment_tracking_code(d.pop("shipmentTrackingCode", UNSET))
+
+
+        def _parse_shipment_carrier_code(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        shipment_carrier_code = _parse_shipment_carrier_code(d.pop("shipmentCarrierCode", UNSET))
+
+
+        def _parse_shipment_status(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        shipment_status = _parse_shipment_status(d.pop("shipmentStatus", UNSET))
+
+
+        def _parse_shipment_failure(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        shipment_failure = _parse_shipment_failure(d.pop("shipmentFailure", UNSET))
+
+
+        def _parse_fulfillment(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        fulfillment = _parse_fulfillment(d.pop("fulfillment", UNSET))
+
+
+        carrier_silent = d.pop("carrierSilent", UNSET)
+
+        def _parse_items(data: object) -> list[OrderListLineDto] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                items_type_0 = []
+                _items_type_0 = data
+                for items_type_0_item_data in (_items_type_0):
+                    items_type_0_item = OrderListLineDto.from_dict(items_type_0_item_data)
+
+
+
+                    items_type_0.append(items_type_0_item)
+
+                return items_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[OrderListLineDto] | None | Unset, data)
+
+        items = _parse_items(d.pop("items", UNSET))
+
+
+        def _parse_receipt_review_status(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        receipt_review_status = _parse_receipt_review_status(d.pop("receiptReviewStatus", UNSET))
+
+
+        receipt_review_pending = d.pop("receiptReviewPending", UNSET)
+
+        receipt_review_total = d.pop("receiptReviewTotal", UNSET)
+
+        def _parse_receipt_review_note(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        receipt_review_note = _parse_receipt_review_note(d.pop("receiptReviewNote", UNSET))
+
+
+        def _parse_follows_customer_owner_id(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                follows_customer_owner_id_type_0 = UUID(data)
+
+
+
+                return follows_customer_owner_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        follows_customer_owner_id = _parse_follows_customer_owner_id(d.pop("followsCustomerOwnerId", UNSET))
+
+
+        def _parse_follows_customer_owner_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        follows_customer_owner_name = _parse_follows_customer_owner_name(d.pop("followsCustomerOwnerName", UNSET))
+
+
+        def _parse_customer_assigned_at(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                customer_assigned_at_type_0 = datetime.datetime.fromisoformat(data)
+
+
+
+                return customer_assigned_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        customer_assigned_at = _parse_customer_assigned_at(d.pop("customerAssignedAt", UNSET))
+
+
+        def _parse_approved_at(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                approved_at_type_0 = datetime.datetime.fromisoformat(data)
+
+
+
+                return approved_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        approved_at = _parse_approved_at(d.pop("approvedAt", UNSET))
+
+
+        def _parse_managed_by(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        managed_by = _parse_managed_by(d.pop("managedBy", UNSET))
+
+
+        def _parse_managed_refs(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        managed_refs = _parse_managed_refs(d.pop("managedRefs", UNSET))
+
+
         order_list_dto = cls(
             id=id,
             code=code,
@@ -1203,6 +1709,27 @@ class OrderListDto:
             outlet_info=outlet_info,
             receiving_bank_label=receiving_bank_label,
             updated_at=updated_at,
+            source_code=source_code,
+            created_via=created_via,
+            source_conversation_id=source_conversation_id,
+            campaign_json=campaign_json,
+            shipment_tracking_code=shipment_tracking_code,
+            shipment_carrier_code=shipment_carrier_code,
+            shipment_status=shipment_status,
+            shipment_failure=shipment_failure,
+            fulfillment=fulfillment,
+            carrier_silent=carrier_silent,
+            items=items,
+            receipt_review_status=receipt_review_status,
+            receipt_review_pending=receipt_review_pending,
+            receipt_review_total=receipt_review_total,
+            receipt_review_note=receipt_review_note,
+            follows_customer_owner_id=follows_customer_owner_id,
+            follows_customer_owner_name=follows_customer_owner_name,
+            customer_assigned_at=customer_assigned_at,
+            approved_at=approved_at,
+            managed_by=managed_by,
+            managed_refs=managed_refs,
         )
 
         return order_list_dto

@@ -32,33 +32,62 @@ class MessageDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     direction: None | str | Unset = UNSET
+    """ Chiều tin nhắn: khách gửi hay cửa hàng gửi """
     sender_type: None | str | Unset = UNSET
+    """ Loại người gửi """
     sender_name: None | str | Unset = UNSET
+    """ Tên người gửi """
     message_type: None | str | Unset = UNSET
+    """ Loại tin nhắn """
     content: None | str | Unset = UNSET
+    """ Nội dung """
     status: None | str | Unset = UNSET
+    """ Trạng thái """
     attachments: list[AttachmentDto] | None | Unset = UNSET
+    """ Các tệp đính kèm """
     sent_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm gửi """
     failure_reason: None | str | Unset = UNSET
+    """ Lý do thất bại """
     is_internal: bool | Unset = UNSET
+    """ Nội bộ, khách không thấy """
     product_snapshot: None | str | Unset = UNSET
+    """ Thông tin sản phẩm lúc gửi tin """
     reactions: list[MessageReactionDto] | None | Unset = UNSET
+    """ Các biểu cảm """
     visibility: None | str | Unset = UNSET
+    """ Ai thấy tin này; `private` là nhắn riêng cho người bình luận """
     facebook_comment_id: None | str | Unset = UNSET
+    """ Id bình luận Facebook """
     facebook_parent_comment_id: None | str | Unset = UNSET
+    """ Id bình luận Facebook cha """
     buttons: list[MessageButtonDto] | None | Unset = UNSET
+    """ Các nút trong tin """
     reply_to_message_id: None | Unset | UUID = UNSET
+    """ Id tin nhắn được trả lời """
     reply_to_snippet: None | str | Unset = UNSET
+    """ Trích tin được trả lời """
     reply_to_sender_name: None | str | Unset = UNSET
+    """ Người gửi của tin được trả lời """
     sender_avatar_url: None | str | Unset = UNSET
+    """ Ảnh người gửi """
     mentions: list[MessageMentionDto] | None | Unset = UNSET
+    """ Những người được nhắc tên """
     metadata: None | str | Unset = UNSET
+    """ Dữ liệu kèm thêm """
     is_recalled: bool | Unset = UNSET
+    """ Tin đã thu hồi """
     recalled_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm thu hồi """
     comment_cluster_id: None | Unset | UUID = UNSET
+    """ Id cụm bình luận """
     sender_external_id: None | str | Unset = UNSET
+    """ Id người gửi trên kênh """
     sender_handle: None | str | Unset = UNSET
+    """ Tên tài khoản người gửi """
+    bot_trace: None | str | Unset = UNSET
 
 
 
@@ -263,6 +292,12 @@ class MessageDto:
         else:
             sender_handle = self.sender_handle
 
+        bot_trace: None | str | Unset
+        if isinstance(self.bot_trace, Unset):
+            bot_trace = UNSET
+        else:
+            bot_trace = self.bot_trace
+
 
         field_dict: dict[str, Any] = {}
 
@@ -324,6 +359,8 @@ class MessageDto:
             field_dict["senderExternalId"] = sender_external_id
         if sender_handle is not UNSET:
             field_dict["senderHandle"] = sender_handle
+        if bot_trace is not UNSET:
+            field_dict["botTrace"] = bot_trace
 
         return field_dict
 
@@ -700,6 +737,16 @@ class MessageDto:
         sender_handle = _parse_sender_handle(d.pop("senderHandle", UNSET))
 
 
+        def _parse_bot_trace(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        bot_trace = _parse_bot_trace(d.pop("botTrace", UNSET))
+
+
         message_dto = cls(
             id=id,
             direction=direction,
@@ -729,6 +776,7 @@ class MessageDto:
             comment_cluster_id=comment_cluster_id,
             sender_external_id=sender_external_id,
             sender_handle=sender_handle,
+            bot_trace=bot_trace,
         )
 
         return message_dto

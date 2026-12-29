@@ -90,10 +90,7 @@ def sync_detailed(
     branch_id: UUID | Unset = UNSET,
 
 ) -> Response[InvoiceSummaryDto]:
-    """ Tổng hợp hóa đơn theo trạng thái
-
-     Đếm số lượng theo từng trạng thái (phát hành/chờ ký/nháp/lỗi/huỷ/đã gửi), doanh thu + thuế của HĐ đã
-    phát hành, và cơ cấu theo nguồn. Lọc theo khoảng ngày.
+    """ Tổng hợp báo cáo hoá đơn theo khoảng ngày.
 
     Args:
         from_date (datetime.date | Unset):
@@ -130,10 +127,7 @@ def sync(
     branch_id: UUID | Unset = UNSET,
 
 ) -> InvoiceSummaryDto | None:
-    """ Tổng hợp hóa đơn theo trạng thái
-
-     Đếm số lượng theo từng trạng thái (phát hành/chờ ký/nháp/lỗi/huỷ/đã gửi), doanh thu + thuế của HĐ đã
-    phát hành, và cơ cấu theo nguồn. Lọc theo khoảng ngày.
+    """ Tổng hợp báo cáo hoá đơn theo khoảng ngày.
 
     Args:
         from_date (datetime.date | Unset):
@@ -165,10 +159,7 @@ async def asyncio_detailed(
     branch_id: UUID | Unset = UNSET,
 
 ) -> Response[InvoiceSummaryDto]:
-    """ Tổng hợp hóa đơn theo trạng thái
-
-     Đếm số lượng theo từng trạng thái (phát hành/chờ ký/nháp/lỗi/huỷ/đã gửi), doanh thu + thuế của HĐ đã
-    phát hành, và cơ cấu theo nguồn. Lọc theo khoảng ngày.
+    """ Tổng hợp báo cáo hoá đơn theo khoảng ngày.
 
     Args:
         from_date (datetime.date | Unset):
@@ -205,10 +196,7 @@ async def asyncio(
     branch_id: UUID | Unset = UNSET,
 
 ) -> InvoiceSummaryDto | None:
-    """ Tổng hợp hóa đơn theo trạng thái
-
-     Đếm số lượng theo từng trạng thái (phát hành/chờ ký/nháp/lỗi/huỷ/đã gửi), doanh thu + thuế của HĐ đã
-    phát hành, và cơ cấu theo nguồn. Lọc theo khoảng ngày.
+    """ Tổng hợp báo cáo hoá đơn theo khoảng ngày.
 
     Args:
         from_date (datetime.date | Unset):

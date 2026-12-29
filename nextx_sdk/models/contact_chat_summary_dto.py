@@ -26,17 +26,29 @@ class ContactChatSummaryDto:
     
 
     open_count: int | Unset = UNSET
+    """ Số đang mở """
     total_count: int | Unset = UNSET
+    """ Tổng số bản ghi khớp bộ lọc """
     unread_count: int | Unset = UNSET
+    """ Số tin chưa đọc """
     last_message_at: datetime.datetime | None | Unset = UNSET
+    """ Tin nhắn gần nhất lúc """
     last_message_preview: None | str | Unset = UNSET
+    """ Trích tin gần nhất """
     last_message_direction: None | str | Unset = UNSET
+    """ Chiều của tin gần nhất """
     last_channel_type: None | str | Unset = UNSET
+    """ Kênh gần nhất """
     awaiting_reply_minutes: int | None | Unset = UNSET
+    """ Số phút khách đang chờ """
     sla_breached: bool | Unset = UNSET
+    """ Đã quá hạn phản hồi """
     bot_handling: bool | Unset = UNSET
+    """ Bot đang trả lời """
     linked_order_codes: list[str] | None | Unset = UNSET
+    """ Mã các đơn đã gắn """
     conversation_tags: list[str] | None | Unset = UNSET
+    """ Nhãn hội thoại """
 
 
 

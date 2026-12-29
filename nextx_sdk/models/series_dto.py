@@ -35,25 +35,45 @@ class SeriesDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     workspace_id: UUID | Unset = UNSET
+    """ Id công ty trên NextX """
     provider_config_id: UUID | Unset = UNSET
+    """ Id cấu hình nhà cung cấp """
     provider_code: SeriesDtoProviderCode | Unset = UNSET
+    """ Mã nhà cung cấp dịch vụ """
     template_no: None | str | Unset = UNSET
+    """ Mẫu số """
     series_code: None | str | Unset = UNSET
+    """ Ký hiệu """
     full_code: None | str | Unset = UNSET
+    """ Ký hiệu đầy đủ """
     invoice_type: SeriesDtoInvoiceType | Unset = UNSET
+    """ Loại hoá đơn """
     kind: SeriesDtoKind | Unset = UNSET
+    """ Loại """
     form_kind: SeriesDtoFormKind | Unset = UNSET
+    """ Loại mẫu """
     has_tax_authority_code: bool | None | Unset = UNSET
+    """ Có mã của cơ quan thuế """
     year: int | None | Unset = UNSET
+    """ Năm """
     registered_at: datetime.date | Unset = UNSET
+    """ Ngày đăng ký """
     from_number: int | Unset = UNSET
+    """ Từ số """
     current_number: int | Unset = UNSET
+    """ Số hiện tại """
     is_active: bool | Unset = UNSET
+    """ Đang dùng """
     is_default: bool | Unset = UNSET
+    """ Là mặc định """
     notes: None | str | Unset = UNSET
+    """ Ghi chú """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
     updated_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm cập nhật gần nhất """
 
 
 

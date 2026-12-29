@@ -98,9 +98,7 @@ def sync_detailed(
     extension: str | Unset = UNSET,
 
 ) -> Response[PartnerAgentStatusDto | ProblemDetails]:
-    """ Trạng thái tổng đài viên
-
-     Tìm theo đúng một trong agentId / agentEmail / extension (query).
+    """ Trạng thái một tổng đài viên. Gửi đúng một trong agentId, agentEmail hoặc extension.
 
     Args:
         agent_id (UUID | Unset):
@@ -137,9 +135,7 @@ def sync(
     extension: str | Unset = UNSET,
 
 ) -> PartnerAgentStatusDto | ProblemDetails | None:
-    """ Trạng thái tổng đài viên
-
-     Tìm theo đúng một trong agentId / agentEmail / extension (query).
+    """ Trạng thái một tổng đài viên. Gửi đúng một trong agentId, agentEmail hoặc extension.
 
     Args:
         agent_id (UUID | Unset):
@@ -171,9 +167,7 @@ async def asyncio_detailed(
     extension: str | Unset = UNSET,
 
 ) -> Response[PartnerAgentStatusDto | ProblemDetails]:
-    """ Trạng thái tổng đài viên
-
-     Tìm theo đúng một trong agentId / agentEmail / extension (query).
+    """ Trạng thái một tổng đài viên. Gửi đúng một trong agentId, agentEmail hoặc extension.
 
     Args:
         agent_id (UUID | Unset):
@@ -210,9 +204,7 @@ async def asyncio(
     extension: str | Unset = UNSET,
 
 ) -> PartnerAgentStatusDto | ProblemDetails | None:
-    """ Trạng thái tổng đài viên
-
-     Tìm theo đúng một trong agentId / agentEmail / extension (query).
+    """ Trạng thái một tổng đài viên. Gửi đúng một trong agentId, agentEmail hoặc extension.
 
     Args:
         agent_id (UUID | Unset):

@@ -27,25 +27,51 @@ class SubscriptionSummaryDto:
     
 
     id: UUID
+    """ Id bản ghi """
     contract_code: None | str
+    """ Mã hợp đồng """
     package_name: None | str
+    """ Tên gói """
     package_type: None | str
+    """ Loại gói: `STANDARD` tập thường, `PT` huấn luyện viên, `CLASS` lớp """
     status: None | str
+    """ Trạng thái """
     price_paid: float
+    """ Số tiền đã trả, VND """
     created_at: datetime.datetime
+    """ Thời điểm tạo """
     is_group: bool
+    """ Là nhóm chat """
     max_members: int
+    """ Số thành viên tối đa """
     approval_status: None | str
+    """ Trạng thái duyệt """
     activation_status: None | str
+    """ Tình trạng kích hoạt hợp đồng, ví dụ `NOT_ACTIVATED`, `NOT_STARTED` """
     debt_remaining: float
+    """ Nợ còn lại, VND """
     total_paid: float
+    """ Tổng đã trả, VND """
     start_date: datetime.date | None | Unset = UNSET
+    """ Ngày bắt đầu """
     end_date: datetime.date | None | Unset = UNSET
+    """ Ngày kết thúc """
     sessions_total: int | None | Unset = UNSET
+    """ Tổng số buổi """
     sessions_used: int | None | Unset = UNSET
+    """ Số buổi đã dùng """
     group_member_count: int | None | Unset = UNSET
+    """ Số thành viên nhóm """
     group_role: None | str | Unset = UNSET
+    """ Vai trò trong nhóm """
     pt_id: None | Unset | UUID = UNSET
+    """ Id huấn luyện viên """
+    notes: None | str | Unset = UNSET
+    """ Ghi chú """
+    contract_date: datetime.date | None | Unset = UNSET
+    """ Ngày ký hợp đồng """
+    branch_id: None | Unset | UUID = UNSET
+    """ Id chi nhánh """
 
 
 
@@ -132,6 +158,28 @@ class SubscriptionSummaryDto:
         else:
             pt_id = self.pt_id
 
+        notes: None | str | Unset
+        if isinstance(self.notes, Unset):
+            notes = UNSET
+        else:
+            notes = self.notes
+
+        contract_date: None | str | Unset
+        if isinstance(self.contract_date, Unset):
+            contract_date = UNSET
+        elif isinstance(self.contract_date, datetime.date):
+            contract_date = self.contract_date.isoformat()
+        else:
+            contract_date = self.contract_date
+
+        branch_id: None | str | Unset
+        if isinstance(self.branch_id, Unset):
+            branch_id = UNSET
+        elif isinstance(self.branch_id, UUID):
+            branch_id = str(self.branch_id)
+        else:
+            branch_id = self.branch_id
+
 
         field_dict: dict[str, Any] = {}
 
@@ -164,6 +212,12 @@ class SubscriptionSummaryDto:
             field_dict["groupRole"] = group_role
         if pt_id is not UNSET:
             field_dict["ptId"] = pt_id
+        if notes is not UNSET:
+            field_dict["notes"] = notes
+        if contract_date is not UNSET:
+            field_dict["contractDate"] = contract_date
+        if branch_id is not UNSET:
+            field_dict["branchId"] = branch_id
 
         return field_dict
 
@@ -340,6 +394,56 @@ class SubscriptionSummaryDto:
         pt_id = _parse_pt_id(d.pop("ptId", UNSET))
 
 
+        def _parse_notes(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        notes = _parse_notes(d.pop("notes", UNSET))
+
+
+        def _parse_contract_date(data: object) -> datetime.date | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                contract_date_type_0 = datetime.date.fromisoformat(data)
+
+
+
+                return contract_date_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.date | None | Unset, data)
+
+        contract_date = _parse_contract_date(d.pop("contractDate", UNSET))
+
+
+        def _parse_branch_id(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                branch_id_type_0 = UUID(data)
+
+
+
+                return branch_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        branch_id = _parse_branch_id(d.pop("branchId", UNSET))
+
+
         subscription_summary_dto = cls(
             id=id,
             contract_code=contract_code,
@@ -361,6 +465,9 @@ class SubscriptionSummaryDto:
             group_member_count=group_member_count,
             group_role=group_role,
             pt_id=pt_id,
+            notes=notes,
+            contract_date=contract_date,
+            branch_id=branch_id,
         )
 
         return subscription_summary_dto

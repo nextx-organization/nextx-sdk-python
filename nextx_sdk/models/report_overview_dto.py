@@ -32,7 +32,9 @@ class ReportOverviewDto:
     period: ReportPeriodDto | Unset = UNSET
     kpis: ReportKpiDto | Unset = UNSET
     by_day: list[ReportByDayDto] | None | Unset = UNSET
+    """ Số liệu theo ngày """
     by_channel: list[ReportByChannelDto] | None | Unset = UNSET
+    """ Số liệu theo kênh """
 
 
 

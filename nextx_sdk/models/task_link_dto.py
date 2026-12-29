@@ -26,9 +26,13 @@ class TaskLinkDto:
     
 
     entity_type: None | str | Unset = UNSET
+    """ Loại bản ghi được gắn """
     entity_id: UUID | Unset = UNSET
+    """ Id bản ghi được gắn """
     label: None | str | Unset = UNSET
+    """ Nhãn hiển thị """
     target_state: None | str | Unset = UNSET
+    """ Trạng thái bản ghi được gắn """
 
 
 

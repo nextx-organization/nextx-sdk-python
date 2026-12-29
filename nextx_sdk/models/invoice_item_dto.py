@@ -26,17 +26,29 @@ class InvoiceItemDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     line_number: int | Unset = UNSET
+    """ Số thứ tự dòng """
     product_code: None | str | Unset = UNSET
+    """ Mã sản phẩm """
     description: None | str | Unset = UNSET
+    """ Mô tả """
     unit: None | str | Unset = UNSET
+    """ Đơn vị tính """
     quantity: float | Unset = UNSET
+    """ Số lượng """
     unit_price: float | Unset = UNSET
+    """ Đơn giá, VND """
     discount_pct: float | Unset = UNSET
+    """ Phần trăm giảm giá """
     line_subtotal: float | Unset = UNSET
+    """ Thành tiền chưa thuế, VND """
     vat_rate: float | Unset = UNSET
+    """ Thuế suất GTGT, % """
     vat_amount: float | Unset = UNSET
+    """ Tiền thuế GTGT, VND """
     line_total: float | Unset = UNSET
+    """ Thành tiền, VND """
 
 
 

@@ -26,10 +26,15 @@ class OrderItemTrackingDto:
     
 
     type_: None | str | Unset = UNSET
+    """ Loại """
     lot_id: None | Unset | UUID = UNSET
+    """ Id lô hàng """
     lot_number: None | str | Unset = UNSET
+    """ Số lô """
     imei_serial: None | str | Unset = UNSET
+    """ Số IMEI hoặc serial """
     imei_serials: list[str] | None | Unset = UNSET
+    """ Các số IMEI hoặc serial """
 
 
 

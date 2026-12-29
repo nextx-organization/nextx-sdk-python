@@ -26,8 +26,11 @@ class PartnerAgentRefRequest:
     
 
     agent_id: None | Unset | UUID = UNSET
+    """ Id nhân viên tổng đài """
     agent_email: None | str | Unset = UNSET
+    """ Email nhân viên tổng đài """
     extension: None | str | Unset = UNSET
+    """ Số máy nhánh """
 
 
 

@@ -24,7 +24,9 @@ class OrderItemTaxDto:
     
 
     rate: float | Unset = UNSET
+    """ Tỷ lệ """
     amount: float | Unset = UNSET
+    """ Số tiền, VND """
 
 
 

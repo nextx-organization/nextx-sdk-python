@@ -8,7 +8,8 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
-from ..types import UNSET, Unset
+from ..models.record_color_rule_color import check_record_color_rule_color
+from ..models.record_color_rule_color import RecordColorRuleColor
 from typing import cast
 
 if TYPE_CHECKING:
@@ -26,8 +27,9 @@ T = TypeVar("T", bound="RecordColorRule")
 class RecordColorRule:
     
 
-    color: None | str | Unset = UNSET
-    filter_: RecordFilter | Unset = UNSET
+    color: RecordColorRuleColor
+    """ Màu hiển thị """
+    filter_: RecordFilter
 
 
 
@@ -35,25 +37,17 @@ class RecordColorRule:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.record_filter import RecordFilter # noqa: PLC0415
-        color: None | str | Unset
-        if isinstance(self.color, Unset):
-            color = UNSET
-        else:
-            color = self.color
+        color: str = self.color
 
-        filter_: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.filter_, Unset):
-            filter_ = self.filter_.to_dict()
+        filter_ = self.filter_.to_dict()
 
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
+            "color": color,
+            "filter": filter_,
         })
-        if color is not UNSET:
-            field_dict["color"] = color
-        if filter_ is not UNSET:
-            field_dict["filter"] = filter_
 
         return field_dict
 
@@ -63,22 +57,12 @@ class RecordColorRule:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.record_filter import RecordFilter # noqa: PLC0415
         d = dict(src_dict)
-        def _parse_color(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        color = _parse_color(d.pop("color", UNSET))
+        color = check_record_color_rule_color(d.pop("color"))
 
 
-        _filter_ = d.pop("filter", UNSET)
-        filter_: RecordFilter | Unset
-        if isinstance(_filter_,  Unset):
-            filter_ = UNSET
-        else:
-            filter_ = RecordFilter.from_dict(_filter_)
+
+
+        filter_ = RecordFilter.from_dict(d.pop("filter"))
 
 
 

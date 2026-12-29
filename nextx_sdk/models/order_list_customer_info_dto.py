@@ -25,11 +25,17 @@ class OrderListCustomerInfoDto:
     
 
     group_name: None | str | Unset = UNSET
+    """ Tên nhóm """
     email: None | str | Unset = UNSET
+    """ Địa chỉ email """
     company_name: None | str | Unset = UNSET
+    """ Tên công ty """
     tax_code: None | str | Unset = UNSET
+    """ Mã số thuế """
     net_debt: float | Unset = UNSET
+    """ Nợ sau khi trừ tiền trả trước, VND """
     owner_name: None | str | Unset = UNSET
+    """ Tên người phụ trách """
 
 
 

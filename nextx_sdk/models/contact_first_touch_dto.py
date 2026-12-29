@@ -27,21 +27,37 @@ class ContactFirstTouchDto:
     
 
     intake_event_id: UUID | Unset = UNSET
+    """ Id lượt nhận khách """
     received_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm nhận """
     door_type: None | str | Unset = UNSET
+    """ Loại cửa nhận khách """
     door_name: None | str | Unset = UNSET
+    """ Tên cửa nhận khách """
     source_id: None | Unset | UUID = UNSET
+    """ Id nguồn """
     source_raw: None | str | Unset = UNSET
+    """ Nguồn đúng như đã nhận """
     utm_source: None | str | Unset = UNSET
+    """ Giá trị `utm_source` """
     utm_medium: None | str | Unset = UNSET
+    """ Giá trị `utm_medium` """
     utm_campaign: None | str | Unset = UNSET
+    """ Giá trị `utm_campaign` """
     landing_url: None | str | Unset = UNSET
+    """ Trang khách vào đầu tiên """
     referral_raw: None | str | Unset = UNSET
+    """ Mã giới thiệu đúng như đã nhận """
     referral_match: None | str | Unset = UNSET
+    """ Kết quả khớp mã giới thiệu """
     ad_platform: None | str | Unset = UNSET
+    """ Nền tảng quảng cáo """
     ad_campaign_id: None | str | Unset = UNSET
+    """ Id chiến dịch quảng cáo """
     adset_id: None | str | Unset = UNSET
+    """ Id nhóm quảng cáo """
     ad_id: None | str | Unset = UNSET
+    """ Id mẫu quảng cáo đưa khách tới """
 
 
 

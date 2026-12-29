@@ -405,25 +405,8 @@ def sync_detailed(
     remind_to: datetime.datetime | Unset = UNSET,
 
 ) -> Response[PagedResultOfTaskDto | ProblemDetails]:
-    """ Danh sách việc theo phạm vi và bộ lọc
-
-     scope: assigned-to-me · created-by-me · watching · all. status và priority nhận nhiều giá trị phân
-    cách dấu phẩy. sort dạng {field}:{asc|desc}, mặc định due_at:asc — nhận due_at · start_at ·
-    created_at · updated_at · priority · status · title · workload · progress · custom. priority và
-    status sắp theo THANG NGHIỆP VỤ (Cao→Thấp, Cần làm→Huỷ), không theo bảng chữ cái; mọi kiểu đều có
-    khoá phụ nên thứ tự cố định giữa hai lần gọi. overdue=true lọc việc quá hạn TÍNH THEO NGÀY LÀM VIỆC
-    — việc đã xong hoặc đã huỷ không bao giờ tính là quá hạn. Bộ lọc mở rộng: creatorId · watcherId ·
-    sourceType · và các cặp khoảng startFrom/startTo · createdFrom/createdTo · completedFrom/completedTo
-    · updatedFrom/updatedTo. noDue=true chỉ lấy việc KHÔNG có hạn. assigneeIds lặp khoá
-    (assigneeIds=a&assigneeIds=b) = việc của BẤT KỲ người nào trong danh sách; đi cùng unassigned=true
-    là phép HOẶC (gồm cả việc chưa giao). assigneeId cũ giữ nguyên nghĩa. pageSize tối đa 200 — xin hơn
-    thì kẹp về 200. overdue=true vẫn tôn trọng sort. Không có taskListId thì mặc định BỎ việc của ngăn
-    đã lưu trữ (cờ của ngăn hoặc thư mục chứa nó) — includeArchivedLists=true để gồm cả. rows: all (mặc
-    định, cha lẫn con) · top (chỉ việc cha) · top-mine (lối cá nhân: việc cha + việc con mà cha KHÔNG
-    khớp phạm vi/người làm của bộ lọc — có ongoing thì cha đã đóng cũng tính là không khớp). rows khác
-    all thì unassigned=true = việc CHA không người làm VÀ không việc con nào có người làm.
-    parentTaskId=X: mọi việc con chưa xoá của X, BỎ QUA mọi lọc khác, xếp theo thứ tự kéo rồi lúc tạo;
-    không thấy được X thì rỗng. checklistDone/checklistTotal trên dòng cha = số việc con xong/tổng.
+    """ Danh sách việc theo phạm vi và bộ lọc. Trạng thái và ưu tiên nhận nhiều giá trị cách nhau bằng dấu
+    phẩy.
 
     Args:
         sort (str | Unset):
@@ -622,25 +605,8 @@ def sync(
     remind_to: datetime.datetime | Unset = UNSET,
 
 ) -> PagedResultOfTaskDto | ProblemDetails | None:
-    """ Danh sách việc theo phạm vi và bộ lọc
-
-     scope: assigned-to-me · created-by-me · watching · all. status và priority nhận nhiều giá trị phân
-    cách dấu phẩy. sort dạng {field}:{asc|desc}, mặc định due_at:asc — nhận due_at · start_at ·
-    created_at · updated_at · priority · status · title · workload · progress · custom. priority và
-    status sắp theo THANG NGHIỆP VỤ (Cao→Thấp, Cần làm→Huỷ), không theo bảng chữ cái; mọi kiểu đều có
-    khoá phụ nên thứ tự cố định giữa hai lần gọi. overdue=true lọc việc quá hạn TÍNH THEO NGÀY LÀM VIỆC
-    — việc đã xong hoặc đã huỷ không bao giờ tính là quá hạn. Bộ lọc mở rộng: creatorId · watcherId ·
-    sourceType · và các cặp khoảng startFrom/startTo · createdFrom/createdTo · completedFrom/completedTo
-    · updatedFrom/updatedTo. noDue=true chỉ lấy việc KHÔNG có hạn. assigneeIds lặp khoá
-    (assigneeIds=a&assigneeIds=b) = việc của BẤT KỲ người nào trong danh sách; đi cùng unassigned=true
-    là phép HOẶC (gồm cả việc chưa giao). assigneeId cũ giữ nguyên nghĩa. pageSize tối đa 200 — xin hơn
-    thì kẹp về 200. overdue=true vẫn tôn trọng sort. Không có taskListId thì mặc định BỎ việc của ngăn
-    đã lưu trữ (cờ của ngăn hoặc thư mục chứa nó) — includeArchivedLists=true để gồm cả. rows: all (mặc
-    định, cha lẫn con) · top (chỉ việc cha) · top-mine (lối cá nhân: việc cha + việc con mà cha KHÔNG
-    khớp phạm vi/người làm của bộ lọc — có ongoing thì cha đã đóng cũng tính là không khớp). rows khác
-    all thì unassigned=true = việc CHA không người làm VÀ không việc con nào có người làm.
-    parentTaskId=X: mọi việc con chưa xoá của X, BỎ QUA mọi lọc khác, xếp theo thứ tự kéo rồi lúc tạo;
-    không thấy được X thì rỗng. checklistDone/checklistTotal trên dòng cha = số việc con xong/tổng.
+    """ Danh sách việc theo phạm vi và bộ lọc. Trạng thái và ưu tiên nhận nhiều giá trị cách nhau bằng dấu
+    phẩy.
 
     Args:
         sort (str | Unset):
@@ -834,25 +800,8 @@ async def asyncio_detailed(
     remind_to: datetime.datetime | Unset = UNSET,
 
 ) -> Response[PagedResultOfTaskDto | ProblemDetails]:
-    """ Danh sách việc theo phạm vi và bộ lọc
-
-     scope: assigned-to-me · created-by-me · watching · all. status và priority nhận nhiều giá trị phân
-    cách dấu phẩy. sort dạng {field}:{asc|desc}, mặc định due_at:asc — nhận due_at · start_at ·
-    created_at · updated_at · priority · status · title · workload · progress · custom. priority và
-    status sắp theo THANG NGHIỆP VỤ (Cao→Thấp, Cần làm→Huỷ), không theo bảng chữ cái; mọi kiểu đều có
-    khoá phụ nên thứ tự cố định giữa hai lần gọi. overdue=true lọc việc quá hạn TÍNH THEO NGÀY LÀM VIỆC
-    — việc đã xong hoặc đã huỷ không bao giờ tính là quá hạn. Bộ lọc mở rộng: creatorId · watcherId ·
-    sourceType · và các cặp khoảng startFrom/startTo · createdFrom/createdTo · completedFrom/completedTo
-    · updatedFrom/updatedTo. noDue=true chỉ lấy việc KHÔNG có hạn. assigneeIds lặp khoá
-    (assigneeIds=a&assigneeIds=b) = việc của BẤT KỲ người nào trong danh sách; đi cùng unassigned=true
-    là phép HOẶC (gồm cả việc chưa giao). assigneeId cũ giữ nguyên nghĩa. pageSize tối đa 200 — xin hơn
-    thì kẹp về 200. overdue=true vẫn tôn trọng sort. Không có taskListId thì mặc định BỎ việc của ngăn
-    đã lưu trữ (cờ của ngăn hoặc thư mục chứa nó) — includeArchivedLists=true để gồm cả. rows: all (mặc
-    định, cha lẫn con) · top (chỉ việc cha) · top-mine (lối cá nhân: việc cha + việc con mà cha KHÔNG
-    khớp phạm vi/người làm của bộ lọc — có ongoing thì cha đã đóng cũng tính là không khớp). rows khác
-    all thì unassigned=true = việc CHA không người làm VÀ không việc con nào có người làm.
-    parentTaskId=X: mọi việc con chưa xoá của X, BỎ QUA mọi lọc khác, xếp theo thứ tự kéo rồi lúc tạo;
-    không thấy được X thì rỗng. checklistDone/checklistTotal trên dòng cha = số việc con xong/tổng.
+    """ Danh sách việc theo phạm vi và bộ lọc. Trạng thái và ưu tiên nhận nhiều giá trị cách nhau bằng dấu
+    phẩy.
 
     Args:
         sort (str | Unset):
@@ -1051,25 +1000,8 @@ async def asyncio(
     remind_to: datetime.datetime | Unset = UNSET,
 
 ) -> PagedResultOfTaskDto | ProblemDetails | None:
-    """ Danh sách việc theo phạm vi và bộ lọc
-
-     scope: assigned-to-me · created-by-me · watching · all. status và priority nhận nhiều giá trị phân
-    cách dấu phẩy. sort dạng {field}:{asc|desc}, mặc định due_at:asc — nhận due_at · start_at ·
-    created_at · updated_at · priority · status · title · workload · progress · custom. priority và
-    status sắp theo THANG NGHIỆP VỤ (Cao→Thấp, Cần làm→Huỷ), không theo bảng chữ cái; mọi kiểu đều có
-    khoá phụ nên thứ tự cố định giữa hai lần gọi. overdue=true lọc việc quá hạn TÍNH THEO NGÀY LÀM VIỆC
-    — việc đã xong hoặc đã huỷ không bao giờ tính là quá hạn. Bộ lọc mở rộng: creatorId · watcherId ·
-    sourceType · và các cặp khoảng startFrom/startTo · createdFrom/createdTo · completedFrom/completedTo
-    · updatedFrom/updatedTo. noDue=true chỉ lấy việc KHÔNG có hạn. assigneeIds lặp khoá
-    (assigneeIds=a&assigneeIds=b) = việc của BẤT KỲ người nào trong danh sách; đi cùng unassigned=true
-    là phép HOẶC (gồm cả việc chưa giao). assigneeId cũ giữ nguyên nghĩa. pageSize tối đa 200 — xin hơn
-    thì kẹp về 200. overdue=true vẫn tôn trọng sort. Không có taskListId thì mặc định BỎ việc của ngăn
-    đã lưu trữ (cờ của ngăn hoặc thư mục chứa nó) — includeArchivedLists=true để gồm cả. rows: all (mặc
-    định, cha lẫn con) · top (chỉ việc cha) · top-mine (lối cá nhân: việc cha + việc con mà cha KHÔNG
-    khớp phạm vi/người làm của bộ lọc — có ongoing thì cha đã đóng cũng tính là không khớp). rows khác
-    all thì unassigned=true = việc CHA không người làm VÀ không việc con nào có người làm.
-    parentTaskId=X: mọi việc con chưa xoá của X, BỎ QUA mọi lọc khác, xếp theo thứ tự kéo rồi lúc tạo;
-    không thấy được X thì rỗng. checklistDone/checklistTotal trên dòng cha = số việc con xong/tổng.
+    """ Danh sách việc theo phạm vi và bộ lọc. Trạng thái và ưu tiên nhận nhiều giá trị cách nhau bằng dấu
+    phẩy.
 
     Args:
         sort (str | Unset):

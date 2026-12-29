@@ -27,12 +27,19 @@ class PagedResultOfLotExpiryReportDto:
     
 
     items: list[LotExpiryReportDto] | None | Unset = UNSET
+    """ Các dòng hàng """
     total_count: int | Unset = UNSET
+    """ Tổng số bản ghi khớp bộ lọc """
     page: int | Unset = UNSET
+    """ Trang cần lấy, bắt đầu từ 1 """
     page_size: int | Unset = UNSET
+    """ Số bản ghi mỗi trang """
     total_pages: int | Unset = UNSET
+    """ Tổng số trang """
     has_next_page: bool | Unset = UNSET
+    """ Còn trang sau """
     has_previous_page: bool | Unset = UNSET
+    """ Có trang trước """
 
 
 

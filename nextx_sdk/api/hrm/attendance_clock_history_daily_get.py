@@ -116,9 +116,7 @@ def sync_detailed(
     all_branches: bool | Unset = False,
 
 ) -> Response[PagedResultOfDailyClockRow]:
-    """ P2 — Lịch sử chấm công gom theo ngày (có phân trang)
-
-     1 row / NV / ngày: firstIn, lastOut, scanCount, sources, manualEntryCount.
+    """ Tổng hợp chấm công theo ngày.
 
     Args:
         from_ (datetime.date | Unset):
@@ -170,9 +168,7 @@ def sync(
     all_branches: bool | Unset = False,
 
 ) -> PagedResultOfDailyClockRow | None:
-    """ P2 — Lịch sử chấm công gom theo ngày (có phân trang)
-
-     1 row / NV / ngày: firstIn, lastOut, scanCount, sources, manualEntryCount.
+    """ Tổng hợp chấm công theo ngày.
 
     Args:
         from_ (datetime.date | Unset):
@@ -219,9 +215,7 @@ async def asyncio_detailed(
     all_branches: bool | Unset = False,
 
 ) -> Response[PagedResultOfDailyClockRow]:
-    """ P2 — Lịch sử chấm công gom theo ngày (có phân trang)
-
-     1 row / NV / ngày: firstIn, lastOut, scanCount, sources, manualEntryCount.
+    """ Tổng hợp chấm công theo ngày.
 
     Args:
         from_ (datetime.date | Unset):
@@ -273,9 +267,7 @@ async def asyncio(
     all_branches: bool | Unset = False,
 
 ) -> PagedResultOfDailyClockRow | None:
-    """ P2 — Lịch sử chấm công gom theo ngày (có phân trang)
-
-     1 row / NV / ngày: firstIn, lastOut, scanCount, sources, manualEntryCount.
+    """ Tổng hợp chấm công theo ngày.
 
     Args:
         from_ (datetime.date | Unset):

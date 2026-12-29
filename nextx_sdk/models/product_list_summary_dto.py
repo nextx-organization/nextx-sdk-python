@@ -24,9 +24,13 @@ class ProductListSummaryDto:
     
 
     total_stock: float | Unset = UNSET
+    """ Tổng tồn """
     total_reserved: float | Unset = UNSET
+    """ Tổng số đã giữ """
     total_stock_value_cost: float | Unset = UNSET
+    """ Giá trị tồn theo giá vốn, VND """
     total_stock_value_price: float | Unset = UNSET
+    """ Giá trị tồn theo giá bán, VND """
 
 
 
