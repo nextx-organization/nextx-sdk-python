@@ -1,0 +1,214 @@
+from http import HTTPStatus
+from typing import Any, cast
+from urllib.parse import quote
+
+import httpx
+
+from ...client import AuthenticatedClient, Client
+from ...types import Response, UNSET
+from ... import errors
+
+from ...models.comment_cluster_dto import CommentClusterDto
+from ...types import UNSET, Unset
+from typing import cast
+from uuid import UUID
+
+
+
+def _get_kwargs(
+    id: UUID,
+    *,
+    unhandled_only: bool | Unset = UNSET,
+    limit: int | Unset = UNSET,
+
+) -> dict[str, Any]:
+    
+
+    
+
+    params: dict[str, Any] = {}
+
+    params["unhandledOnly"] = unhandled_only
+
+    params["limit"] = limit
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
+
+    _kwargs: dict[str, Any] = {
+        "method": "get",
+        "url": "/api/v1/comm/conversations/{id}/comment-clusters".format(id=quote(str(id), safe=""),),
+        "params": params,
+    }
+
+
+    return _kwargs
+
+
+
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> list[CommentClusterDto] | None:
+    if response.status_code == 200:
+        response_200 = []
+        _response_200 = response.json()
+        for response_200_item_data in (_response_200):
+            response_200_item = CommentClusterDto.from_dict(response_200_item_data)
+
+
+
+            response_200.append(response_200_item)
+
+        return response_200
+
+    if client.raise_on_unexpected_status:
+        raise errors.UnexpectedStatus(response.status_code, response.content)
+    else:
+        return None
+
+
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[list[CommentClusterDto]]:
+    return Response(
+        status_code=HTTPStatus(response.status_code),
+        content=response.content,
+        headers=response.headers,
+        parsed=_parse_response(client=client, response=response),
+    )
+
+
+def sync_detailed(
+    id: UUID,
+    *,
+    client: AuthenticatedClient | Client,
+    unhandled_only: bool | Unset = UNSET,
+    limit: int | Unset = UNSET,
+
+) -> Response[list[CommentClusterDto]]:
+    """ Bình luận dưới một bài viết, gom theo từng khách và từng đợt.
+
+    Args:
+        id (UUID):
+        unhandled_only (bool | Unset):
+        limit (int | Unset):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[list[CommentClusterDto]]
+     """
+
+
+    kwargs = _get_kwargs(
+        id=id,
+unhandled_only=unhandled_only,
+limit=limit,
+
+    )
+
+    response = client.get_httpx_client().request(
+        **kwargs,
+    )
+
+    return _build_response(client=client, response=response)
+
+def sync(
+    id: UUID,
+    *,
+    client: AuthenticatedClient | Client,
+    unhandled_only: bool | Unset = UNSET,
+    limit: int | Unset = UNSET,
+
+) -> list[CommentClusterDto] | None:
+    """ Bình luận dưới một bài viết, gom theo từng khách và từng đợt.
+
+    Args:
+        id (UUID):
+        unhandled_only (bool | Unset):
+        limit (int | Unset):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        list[CommentClusterDto]
+     """
+
+
+    return sync_detailed(
+        id=id,
+client=client,
+unhandled_only=unhandled_only,
+limit=limit,
+
+    ).parsed
+
+async def asyncio_detailed(
+    id: UUID,
+    *,
+    client: AuthenticatedClient | Client,
+    unhandled_only: bool | Unset = UNSET,
+    limit: int | Unset = UNSET,
+
+) -> Response[list[CommentClusterDto]]:
+    """ Bình luận dưới một bài viết, gom theo từng khách và từng đợt.
+
+    Args:
+        id (UUID):
+        unhandled_only (bool | Unset):
+        limit (int | Unset):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[list[CommentClusterDto]]
+     """
+
+
+    kwargs = _get_kwargs(
+        id=id,
+unhandled_only=unhandled_only,
+limit=limit,
+
+    )
+
+    response = await client.get_async_httpx_client().request(
+        **kwargs
+    )
+
+    return _build_response(client=client, response=response)
+
+async def asyncio(
+    id: UUID,
+    *,
+    client: AuthenticatedClient | Client,
+    unhandled_only: bool | Unset = UNSET,
+    limit: int | Unset = UNSET,
+
+) -> list[CommentClusterDto] | None:
+    """ Bình luận dưới một bài viết, gom theo từng khách và từng đợt.
+
+    Args:
+        id (UUID):
+        unhandled_only (bool | Unset):
+        limit (int | Unset):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        list[CommentClusterDto]
+     """
+
+
+    return (await asyncio_detailed(
+        id=id,
+client=client,
+unhandled_only=unhandled_only,
+limit=limit,
+
+    )).parsed

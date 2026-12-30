@@ -1,0 +1,225 @@
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
+
+from attrs import define as _attrs_define
+from attrs import field as _attrs_field
+
+from ..types import UNSET, Unset
+
+from ..types import UNSET, Unset
+from typing import cast
+import datetime
+
+
+
+
+
+
+T = TypeVar("T", bound="SegmentAttendanceDto")
+
+
+
+@_attrs_define
+class SegmentAttendanceDto:
+    
+
+    segment_index: int
+    """ Thứ tự khung giờ trong ca """
+    scheduled_start: str
+    """ Giờ bắt đầu theo ca """
+    scheduled_end: str
+    """ Giờ kết thúc theo ca """
+    status: None | str
+    """ Trạng thái """
+    late_minutes: int
+    """ Số phút đi trễ """
+    check_in_count: int
+    """ Số lần quẹt vào """
+    check_out_count: int
+    """ Số lần quẹt ra """
+    worked_state: None | str
+    """ Tình trạng tính giờ: `NotStarted` chưa vào ca, `Running` đang làm, `Closed` đã đủ giờ vào và ra,
+    `MissingCheckout` thiếu giờ ra """
+    early_leave_minutes: int
+    """ Số phút về sớm """
+    check_in_at: datetime.datetime | None | Unset = UNSET
+    """ Giờ vào đầu tiên """
+    check_out_at: datetime.datetime | None | Unset = UNSET
+    """ Giờ ra cuối cùng """
+    worked_minutes: int | None | Unset = UNSET
+    """ Số phút làm việc """
+
+
+
+
+
+    def to_dict(self) -> dict[str, Any]:
+        segment_index = self.segment_index
+
+        scheduled_start = self.scheduled_start
+
+        scheduled_end = self.scheduled_end
+
+        status: None | str
+        status = self.status
+
+        late_minutes = self.late_minutes
+
+        check_in_count = self.check_in_count
+
+        check_out_count = self.check_out_count
+
+        worked_state: None | str
+        worked_state = self.worked_state
+
+        early_leave_minutes = self.early_leave_minutes
+
+        check_in_at: None | str | Unset
+        if isinstance(self.check_in_at, Unset):
+            check_in_at = UNSET
+        elif isinstance(self.check_in_at, datetime.datetime):
+            check_in_at = self.check_in_at.isoformat()
+        else:
+            check_in_at = self.check_in_at
+
+        check_out_at: None | str | Unset
+        if isinstance(self.check_out_at, Unset):
+            check_out_at = UNSET
+        elif isinstance(self.check_out_at, datetime.datetime):
+            check_out_at = self.check_out_at.isoformat()
+        else:
+            check_out_at = self.check_out_at
+
+        worked_minutes: int | None | Unset
+        if isinstance(self.worked_minutes, Unset):
+            worked_minutes = UNSET
+        else:
+            worked_minutes = self.worked_minutes
+
+
+        field_dict: dict[str, Any] = {}
+
+        field_dict.update({
+            "segmentIndex": segment_index,
+            "scheduledStart": scheduled_start,
+            "scheduledEnd": scheduled_end,
+            "status": status,
+            "lateMinutes": late_minutes,
+            "checkInCount": check_in_count,
+            "checkOutCount": check_out_count,
+            "workedState": worked_state,
+            "earlyLeaveMinutes": early_leave_minutes,
+        })
+        if check_in_at is not UNSET:
+            field_dict["checkInAt"] = check_in_at
+        if check_out_at is not UNSET:
+            field_dict["checkOutAt"] = check_out_at
+        if worked_minutes is not UNSET:
+            field_dict["workedMinutes"] = worked_minutes
+
+        return field_dict
+
+
+
+    @classmethod
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
+        segment_index = d.pop("segmentIndex")
+
+        scheduled_start = d.pop("scheduledStart")
+
+        scheduled_end = d.pop("scheduledEnd")
+
+        def _parse_status(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        status = _parse_status(d.pop("status"))
+
+
+        late_minutes = d.pop("lateMinutes")
+
+        check_in_count = d.pop("checkInCount")
+
+        check_out_count = d.pop("checkOutCount")
+
+        def _parse_worked_state(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        worked_state = _parse_worked_state(d.pop("workedState"))
+
+
+        early_leave_minutes = d.pop("earlyLeaveMinutes")
+
+        def _parse_check_in_at(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                check_in_at_type_0 = datetime.datetime.fromisoformat(data)
+
+
+
+                return check_in_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        check_in_at = _parse_check_in_at(d.pop("checkInAt", UNSET))
+
+
+        def _parse_check_out_at(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                check_out_at_type_0 = datetime.datetime.fromisoformat(data)
+
+
+
+                return check_out_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        check_out_at = _parse_check_out_at(d.pop("checkOutAt", UNSET))
+
+
+        def _parse_worked_minutes(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        worked_minutes = _parse_worked_minutes(d.pop("workedMinutes", UNSET))
+
+
+        segment_attendance_dto = cls(
+            segment_index=segment_index,
+            scheduled_start=scheduled_start,
+            scheduled_end=scheduled_end,
+            status=status,
+            late_minutes=late_minutes,
+            check_in_count=check_in_count,
+            check_out_count=check_out_count,
+            worked_state=worked_state,
+            early_leave_minutes=early_leave_minutes,
+            check_in_at=check_in_at,
+            check_out_at=check_out_at,
+            worked_minutes=worked_minutes,
+        )
+
+        return segment_attendance_dto
+
