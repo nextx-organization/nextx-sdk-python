@@ -292,6 +292,7 @@ from .contract_item_request import ContractItemRequest
 from .contract_kind_breakdown_dto import ContractKindBreakdownDto
 from .contract_kind_row_dto import ContractKindRowDto
 from .contract_list_item_dto import ContractListItemDto
+from .contract_list_totals_dto import ContractListTotalsDto
 from .contract_payment_dto import ContractPaymentDto
 from .contract_payment_fund_receipt_dto import ContractPaymentFundReceiptDto
 from .contract_provider_file_dto import ContractProviderFileDto
@@ -309,6 +310,8 @@ from .contract_size_breakdown_dto import ContractSizeBreakdownDto
 from .contract_size_row_dto import ContractSizeRowDto
 from .contract_source_voucher_dto import ContractSourceVoucherDto
 from .contract_staff_share_dto import ContractStaffShareDto
+from .contract_stats_dto import ContractStatsDto
+from .contract_stats_dto_status_counts_type_0 import ContractStatsDtoStatusCountsType0
 from .contract_summary_dto import ContractSummaryDto
 from .contract_summary_dto_contract_type import ContractSummaryDtoContractType
 from .contract_summary_dto_paged_result import ContractSummaryDtoPagedResult
@@ -332,6 +335,7 @@ from .contracts_list_signing_method import ContractsListSigningMethod
 from .contracts_list_status import ContractsListStatus
 from .contracts_paged_result_of_contract_summary_dto import ContractsPagedResultOfContractSummaryDto
 from .contracts_signed_document_body import ContractsSignedDocumentBody
+from .contracts_totals_get_column_filters import ContractsTotalsGetColumnFilters
 from .conversation_ad_context_dto import ConversationAdContextDto
 from .conversation_app_fields_dto import ConversationAppFieldsDto
 from .conversation_app_fields_dto_values_type_0 import ConversationAppFieldsDtoValuesType0
@@ -429,6 +433,7 @@ from .create_tracking_link_request import CreateTrackingLinkRequest
 from .criterion_dto import CriterionDto
 from .crm_contact_search_hit_dto import CrmContactSearchHitDto
 from .crm_field_map_dto import CrmFieldMapDto
+from .crm_orders_order_stats_dto import CrmOrdersOrderStatsDto
 from .crm_tasks_list_column_filters import CrmTasksListColumnFilters
 from .csat_request import CsatRequest
 from .cursor_result_of_conversation_summary_dto import CursorResultOfConversationSummaryDto
@@ -676,6 +681,7 @@ from .lead_stage_summary_dto import LeadStageSummaryDto
 from .leave_request_detail_dto import LeaveRequestDetailDto
 from .leave_request_list_dto import LeaveRequestListDto
 from .leave_segment_dto import LeaveSegmentDto
+from .lifecycle_gap_item_dto import LifecycleGapItemDto
 from .list_records_request import ListRecordsRequest
 from .location_ref_dto import LocationRefDto
 from .lot_expiry_report_dto import LotExpiryReportDto
@@ -700,8 +706,10 @@ from .member_goals_dto import MemberGoalsDto
 from .member_kpi_dto import MemberKpiDto
 from .member_stats_dto import MemberStatsDto
 from .member_summary_dto import MemberSummaryDto
+from .member_totals_dto import MemberTotalsDto
 from .members_member_summary_dto import MembersMemberSummaryDto
 from .members_paged_result_of_member_summary_dto import MembersPagedResultOfMemberSummaryDto
+from .members_totals_get_member_status import MembersTotalsGetMemberStatus
 from .membership_settings_dto import MembershipSettingsDto
 from .mention_request import MentionRequest
 from .merged_order import MergedOrder
@@ -792,6 +800,8 @@ from .order_change_dto import OrderChangeDto
 from .order_changes_result import OrderChangesResult
 from .order_detail_dto import OrderDetailDto
 from .order_detail_dto_custom_fields_type_0 import OrderDetailDtoCustomFieldsType0
+from .order_detail_line_item_dto import OrderDetailLineItemDto
+from .order_detail_result_dto import OrderDetailResultDto
 from .order_discount_breakdown_dto import OrderDiscountBreakdownDto
 from .order_discount_dto import OrderDiscountDto
 from .order_item_component_dto import OrderItemComponentDto
@@ -833,10 +843,12 @@ from .order_status_tag_request import OrderStatusTagRequest
 from .order_status_tag_request_blocks_type_0_item import OrderStatusTagRequestBlocksType0Item
 from .order_status_tag_request_within import OrderStatusTagRequestWithin
 from .order_success_result import OrderSuccessResult
+from .order_summary_result_dto import OrderSummaryResultDto
 from .order_vat_dto import OrderVatDto
 from .order_voucher_dto import OrderVoucherDto
 from .orders_list_column_filters import OrdersListColumnFilters
 from .orders_order_stats_dto import OrdersOrderStatsDto
+from .orders_order_stats_snapshot_dto import OrdersOrderStatsSnapshotDto
 from .org_chart_dto import OrgChartDto
 from .org_member_dto import OrgMemberDto
 from .org_unit_node_dto import OrgUnitNodeDto
@@ -906,11 +918,13 @@ from .paged_result_of_integration_trainer_dto import PagedResultOfIntegrationTra
 from .paged_result_of_inventory_item_dto import PagedResultOfInventoryItemDto
 from .paged_result_of_lead_batch_row_dto import PagedResultOfLeadBatchRowDto
 from .paged_result_of_leave_request_list_dto import PagedResultOfLeaveRequestListDto
+from .paged_result_of_lifecycle_gap_item_dto import PagedResultOfLifecycleGapItemDto
 from .paged_result_of_lot_expiry_report_dto import PagedResultOfLotExpiryReportDto
 from .paged_result_of_lot_tracking_dto import PagedResultOfLotTrackingDto
 from .paged_result_of_loyalty_ledger_entry_dto import PagedResultOfLoyaltyLedgerEntryDto
 from .paged_result_of_member_summary_dto import PagedResultOfMemberSummaryDto
 from .paged_result_of_opportunity_summary_dto import PagedResultOfOpportunitySummaryDto
+from .paged_result_of_order_summary_result_dto import PagedResultOfOrderSummaryResultDto
 from .paged_result_of_overtime_request_dto import PagedResultOfOvertimeRequestDto
 from .paged_result_of_package_summary_dto import PagedResultOfPackageSummaryDto
 from .paged_result_of_pt_session_dto import PagedResultOfPtSessionDto
@@ -1647,6 +1661,7 @@ __all__ = (
     "ContractKindBreakdownDto",
     "ContractKindRowDto",
     "ContractListItemDto",
+    "ContractListTotalsDto",
     "ContractPaymentDto",
     "ContractPaymentFundReceiptDto",
     "ContractProviderFileDto",
@@ -1679,6 +1694,9 @@ __all__ = (
     "ContractsPagedResultOfContractSummaryDto",
     "ContractsSignedDocumentBody",
     "ContractStaffShareDto",
+    "ContractStatsDto",
+    "ContractStatsDtoStatusCountsType0",
+    "ContractsTotalsGetColumnFilters",
     "ContractSummaryDto",
     "ContractSummaryDtoContractType",
     "ContractSummaryDtoPagedResult",
@@ -1784,6 +1802,7 @@ __all__ = (
     "CriterionDto",
     "CrmContactSearchHitDto",
     "CrmFieldMapDto",
+    "CrmOrdersOrderStatsDto",
     "CrmTasksListColumnFilters",
     "CsatRequest",
     "CursorResultOfConversationSummaryDto",
@@ -2031,6 +2050,7 @@ __all__ = (
     "LeaveRequestDetailDto",
     "LeaveRequestListDto",
     "LeaveSegmentDto",
+    "LifecycleGapItemDto",
     "ListRecordsRequest",
     "LocationRefDto",
     "LotExpiryReportDto",
@@ -2057,7 +2077,9 @@ __all__ = (
     "MembersMemberSummaryDto",
     "MembersPagedResultOfMemberSummaryDto",
     "MemberStatsDto",
+    "MembersTotalsGetMemberStatus",
     "MemberSummaryDto",
+    "MemberTotalsDto",
     "MentionRequest",
     "MergedOrder",
     "MessageButtonDto",
@@ -2147,6 +2169,8 @@ __all__ = (
     "OrderChangesResult",
     "OrderDetailDto",
     "OrderDetailDtoCustomFieldsType0",
+    "OrderDetailLineItemDto",
+    "OrderDetailResultDto",
     "OrderDiscountBreakdownDto",
     "OrderDiscountDto",
     "OrderItemComponentDto",
@@ -2180,6 +2204,7 @@ __all__ = (
     "OrderShippingPlanDto",
     "OrdersListColumnFilters",
     "OrdersOrderStatsDto",
+    "OrdersOrderStatsSnapshotDto",
     "OrderStatsDto",
     "OrderStatsSnapshotDto",
     "OrderStatusHistoryItemDto",
@@ -2190,6 +2215,7 @@ __all__ = (
     "OrderStatusTagRequestBlocksType0Item",
     "OrderStatusTagRequestWithin",
     "OrderSuccessResult",
+    "OrderSummaryResultDto",
     "OrderVatDto",
     "OrderVoucherDto",
     "OrgChartDto",
@@ -2261,11 +2287,13 @@ __all__ = (
     "PagedResultOfInventoryItemDto",
     "PagedResultOfLeadBatchRowDto",
     "PagedResultOfLeaveRequestListDto",
+    "PagedResultOfLifecycleGapItemDto",
     "PagedResultOfLotExpiryReportDto",
     "PagedResultOfLotTrackingDto",
     "PagedResultOfLoyaltyLedgerEntryDto",
     "PagedResultOfMemberSummaryDto",
     "PagedResultOfOpportunitySummaryDto",
+    "PagedResultOfOrderSummaryResultDto",
     "PagedResultOfOvertimeRequestDto",
     "PagedResultOfPackageSummaryDto",
     "PagedResultOfPtSessionDto",
