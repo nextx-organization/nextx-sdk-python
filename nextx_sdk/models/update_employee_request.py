@@ -36,7 +36,7 @@ class UpdateEmployeeRequest:
     """ Id phòng ban """
     position_id: UUID
     """ Id chức vụ """
-    date_of_birth: datetime.date | Unset = UNSET
+    date_of_birth: datetime.date | None | Unset = UNSET
     """ Ngày sinh """
     gender: UpdateEmployeeRequestGender | Unset = UNSET
     """ Giới tính """
@@ -93,9 +93,13 @@ class UpdateEmployeeRequest:
 
         position_id = str(self.position_id)
 
-        date_of_birth: str | Unset = UNSET
-        if not isinstance(self.date_of_birth, Unset):
+        date_of_birth: None | str | Unset
+        if isinstance(self.date_of_birth, Unset):
+            date_of_birth = UNSET
+        elif isinstance(self.date_of_birth, datetime.date):
             date_of_birth = self.date_of_birth.isoformat()
+        else:
+            date_of_birth = self.date_of_birth
 
         gender: str | Unset = UNSET
         if not isinstance(self.gender, Unset):
@@ -305,14 +309,24 @@ class UpdateEmployeeRequest:
 
 
 
-        _date_of_birth = d.pop("dateOfBirth", UNSET)
-        date_of_birth: datetime.date | Unset
-        if isinstance(_date_of_birth,  Unset):
-            date_of_birth = UNSET
-        else:
-            date_of_birth = datetime.date.fromisoformat(_date_of_birth)
+        def _parse_date_of_birth(data: object) -> datetime.date | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                date_of_birth_type_0 = datetime.date.fromisoformat(data)
 
 
+
+                return date_of_birth_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.date | None | Unset, data)
+
+        date_of_birth = _parse_date_of_birth(d.pop("dateOfBirth", UNSET))
 
 
         _gender = d.pop("gender", UNSET)

@@ -17,7 +17,7 @@ from typing import cast
 
 def _get_kwargs(
     *,
-    box: str | Unset = UNSET,
+    box: str,
     page: int | Unset = UNSET,
     page_size: int | Unset = UNSET,
 
@@ -82,7 +82,7 @@ def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
-    box: str | Unset = UNSET,
+    box: str,
     page: int | Unset = UNSET,
     page_size: int | Unset = UNSET,
 
@@ -90,7 +90,7 @@ def sync_detailed(
     """ Danh sách chỉ đạo, chọn hộp bằng box.
 
     Args:
-        box (str | Unset):
+        box (str):
         page (int | Unset):
         page_size (int | Unset):
 
@@ -119,7 +119,7 @@ page_size=page_size,
 def sync(
     *,
     client: AuthenticatedClient | Client,
-    box: str | Unset = UNSET,
+    box: str,
     page: int | Unset = UNSET,
     page_size: int | Unset = UNSET,
 
@@ -127,7 +127,7 @@ def sync(
     """ Danh sách chỉ đạo, chọn hộp bằng box.
 
     Args:
-        box (str | Unset):
+        box (str):
         page (int | Unset):
         page_size (int | Unset):
 
@@ -151,7 +151,7 @@ page_size=page_size,
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
-    box: str | Unset = UNSET,
+    box: str,
     page: int | Unset = UNSET,
     page_size: int | Unset = UNSET,
 
@@ -159,7 +159,7 @@ async def asyncio_detailed(
     """ Danh sách chỉ đạo, chọn hộp bằng box.
 
     Args:
-        box (str | Unset):
+        box (str):
         page (int | Unset):
         page_size (int | Unset):
 
@@ -188,7 +188,7 @@ page_size=page_size,
 async def asyncio(
     *,
     client: AuthenticatedClient | Client,
-    box: str | Unset = UNSET,
+    box: str,
     page: int | Unset = UNSET,
     page_size: int | Unset = UNSET,
 
@@ -196,7 +196,7 @@ async def asyncio(
     """ Danh sách chỉ đạo, chọn hộp bằng box.
 
     Args:
-        box (str | Unset):
+        box (str):
         page (int | Unset):
         page_size (int | Unset):
 

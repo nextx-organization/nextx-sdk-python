@@ -17,8 +17,8 @@ import datetime
 
 def _get_kwargs(
     *,
-    date_from: datetime.date | Unset = UNSET,
-    date_to: datetime.date | Unset = UNSET,
+    date_from: datetime.date,
+    date_to: datetime.date,
     sla_minutes: int | Unset = 15,
     status: str | Unset = UNSET,
     assignee: str | Unset = UNSET,
@@ -31,14 +31,10 @@ def _get_kwargs(
 
     params: dict[str, Any] = {}
 
-    json_date_from: str | Unset = UNSET
-    if not isinstance(date_from, Unset):
-        json_date_from = date_from.isoformat()
+    json_date_from = date_from.isoformat()
     params["dateFrom"] = json_date_from
 
-    json_date_to: str | Unset = UNSET
-    if not isinstance(date_to, Unset):
-        json_date_to = date_to.isoformat()
+    json_date_to = date_to.isoformat()
     params["dateTo"] = json_date_to
 
     params["slaMinutes"] = sla_minutes
@@ -90,8 +86,8 @@ def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
-    date_from: datetime.date | Unset = UNSET,
-    date_to: datetime.date | Unset = UNSET,
+    date_from: datetime.date,
+    date_to: datetime.date,
     sla_minutes: int | Unset = 15,
     status: str | Unset = UNSET,
     assignee: str | Unset = UNSET,
@@ -102,8 +98,8 @@ def sync_detailed(
     tiên.
 
     Args:
-        date_from (datetime.date | Unset):
-        date_to (datetime.date | Unset):
+        date_from (datetime.date):
+        date_to (datetime.date):
         sla_minutes (int | Unset):  Default: 15.
         status (str | Unset):
         assignee (str | Unset):
@@ -137,8 +133,8 @@ team=team,
 def sync(
     *,
     client: AuthenticatedClient | Client,
-    date_from: datetime.date | Unset = UNSET,
-    date_to: datetime.date | Unset = UNSET,
+    date_from: datetime.date,
+    date_to: datetime.date,
     sla_minutes: int | Unset = 15,
     status: str | Unset = UNSET,
     assignee: str | Unset = UNSET,
@@ -149,8 +145,8 @@ def sync(
     tiên.
 
     Args:
-        date_from (datetime.date | Unset):
-        date_to (datetime.date | Unset):
+        date_from (datetime.date):
+        date_to (datetime.date):
         sla_minutes (int | Unset):  Default: 15.
         status (str | Unset):
         assignee (str | Unset):
@@ -179,8 +175,8 @@ team=team,
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
-    date_from: datetime.date | Unset = UNSET,
-    date_to: datetime.date | Unset = UNSET,
+    date_from: datetime.date,
+    date_to: datetime.date,
     sla_minutes: int | Unset = 15,
     status: str | Unset = UNSET,
     assignee: str | Unset = UNSET,
@@ -191,8 +187,8 @@ async def asyncio_detailed(
     tiên.
 
     Args:
-        date_from (datetime.date | Unset):
-        date_to (datetime.date | Unset):
+        date_from (datetime.date):
+        date_to (datetime.date):
         sla_minutes (int | Unset):  Default: 15.
         status (str | Unset):
         assignee (str | Unset):
@@ -226,8 +222,8 @@ team=team,
 async def asyncio(
     *,
     client: AuthenticatedClient | Client,
-    date_from: datetime.date | Unset = UNSET,
-    date_to: datetime.date | Unset = UNSET,
+    date_from: datetime.date,
+    date_to: datetime.date,
     sla_minutes: int | Unset = 15,
     status: str | Unset = UNSET,
     assignee: str | Unset = UNSET,
@@ -238,8 +234,8 @@ async def asyncio(
     tiên.
 
     Args:
-        date_from (datetime.date | Unset):
-        date_to (datetime.date | Unset):
+        date_from (datetime.date):
+        date_to (datetime.date):
         sla_minutes (int | Unset):  Default: 15.
         status (str | Unset):
         assignee (str | Unset):

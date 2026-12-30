@@ -20,8 +20,8 @@ import datetime
 
 def _get_kwargs(
     *,
-    date_from: datetime.date | Unset = UNSET,
-    date_to: datetime.date | Unset = UNSET,
+    date_from: datetime.date,
+    date_to: datetime.date,
     queue_id: UUID | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -31,14 +31,10 @@ def _get_kwargs(
 
     params: dict[str, Any] = {}
 
-    json_date_from: str | Unset = UNSET
-    if not isinstance(date_from, Unset):
-        json_date_from = date_from.isoformat()
+    json_date_from = date_from.isoformat()
     params["dateFrom"] = json_date_from
 
-    json_date_to: str | Unset = UNSET
-    if not isinstance(date_to, Unset):
-        json_date_to = date_to.isoformat()
+    json_date_to = date_to.isoformat()
     params["dateTo"] = json_date_to
 
     json_queue_id: str | Unset = UNSET
@@ -101,16 +97,16 @@ def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
-    date_from: datetime.date | Unset = UNSET,
-    date_to: datetime.date | Unset = UNSET,
+    date_from: datetime.date,
+    date_to: datetime.date,
     queue_id: UUID | Unset = UNSET,
 
 ) -> Response[ProblemDetails | QueueReportDto | ReportJobDto]:
     """ Hiệu suất các hàng chờ trong một khoảng thời gian.
 
     Args:
-        date_from (datetime.date | Unset):
-        date_to (datetime.date | Unset):
+        date_from (datetime.date):
+        date_to (datetime.date):
         queue_id (UUID | Unset):
 
     Raises:
@@ -138,16 +134,16 @@ queue_id=queue_id,
 def sync(
     *,
     client: AuthenticatedClient | Client,
-    date_from: datetime.date | Unset = UNSET,
-    date_to: datetime.date | Unset = UNSET,
+    date_from: datetime.date,
+    date_to: datetime.date,
     queue_id: UUID | Unset = UNSET,
 
 ) -> ProblemDetails | QueueReportDto | ReportJobDto | None:
     """ Hiệu suất các hàng chờ trong một khoảng thời gian.
 
     Args:
-        date_from (datetime.date | Unset):
-        date_to (datetime.date | Unset):
+        date_from (datetime.date):
+        date_to (datetime.date):
         queue_id (UUID | Unset):
 
     Raises:
@@ -170,16 +166,16 @@ queue_id=queue_id,
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
-    date_from: datetime.date | Unset = UNSET,
-    date_to: datetime.date | Unset = UNSET,
+    date_from: datetime.date,
+    date_to: datetime.date,
     queue_id: UUID | Unset = UNSET,
 
 ) -> Response[ProblemDetails | QueueReportDto | ReportJobDto]:
     """ Hiệu suất các hàng chờ trong một khoảng thời gian.
 
     Args:
-        date_from (datetime.date | Unset):
-        date_to (datetime.date | Unset):
+        date_from (datetime.date):
+        date_to (datetime.date):
         queue_id (UUID | Unset):
 
     Raises:
@@ -207,16 +203,16 @@ queue_id=queue_id,
 async def asyncio(
     *,
     client: AuthenticatedClient | Client,
-    date_from: datetime.date | Unset = UNSET,
-    date_to: datetime.date | Unset = UNSET,
+    date_from: datetime.date,
+    date_to: datetime.date,
     queue_id: UUID | Unset = UNSET,
 
 ) -> ProblemDetails | QueueReportDto | ReportJobDto | None:
     """ Hiệu suất các hàng chờ trong một khoảng thời gian.
 
     Args:
-        date_from (datetime.date | Unset):
-        date_to (datetime.date | Unset):
+        date_from (datetime.date):
+        date_to (datetime.date):
         queue_id (UUID | Unset):
 
     Raises:

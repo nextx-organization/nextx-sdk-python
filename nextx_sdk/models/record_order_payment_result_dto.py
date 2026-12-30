@@ -31,6 +31,8 @@ class RecordOrderPaymentResultDto:
     """ Số tiền còn lại, VND """
     order_status: None | str | Unset = UNSET
     """ Trạng thái đơn """
+    paid_amount: float | Unset = UNSET
+    """ Số tiền đã trả, VND """
 
 
 
@@ -49,6 +51,8 @@ class RecordOrderPaymentResultDto:
         else:
             order_status = self.order_status
 
+        paid_amount = self.paid_amount
+
 
         field_dict: dict[str, Any] = {}
 
@@ -60,6 +64,8 @@ class RecordOrderPaymentResultDto:
             field_dict["remainingAmount"] = remaining_amount
         if order_status is not UNSET:
             field_dict["orderStatus"] = order_status
+        if paid_amount is not UNSET:
+            field_dict["paidAmount"] = paid_amount
 
         return field_dict
 
@@ -90,10 +96,13 @@ class RecordOrderPaymentResultDto:
         order_status = _parse_order_status(d.pop("orderStatus", UNSET))
 
 
+        paid_amount = d.pop("paidAmount", UNSET)
+
         record_order_payment_result_dto = cls(
             payment_id=payment_id,
             remaining_amount=remaining_amount,
             order_status=order_status,
+            paid_amount=paid_amount,
         )
 
         return record_order_payment_result_dto

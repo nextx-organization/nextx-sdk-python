@@ -18,8 +18,8 @@ import datetime
 
 def _get_kwargs(
     *,
-    from_: datetime.datetime | Unset = UNSET,
-    to: datetime.datetime | Unset = UNSET,
+    from_: datetime.datetime,
+    to: datetime.datetime,
     event_type: str | Unset = UNSET,
     mine_only: bool | Unset = False,
 
@@ -30,14 +30,10 @@ def _get_kwargs(
 
     params: dict[str, Any] = {}
 
-    json_from_: str | Unset = UNSET
-    if not isinstance(from_, Unset):
-        json_from_ = from_.isoformat()
+    json_from_ = from_.isoformat()
     params["from"] = json_from_
 
-    json_to: str | Unset = UNSET
-    if not isinstance(to, Unset):
-        json_to = to.isoformat()
+    json_to = to.isoformat()
     params["to"] = json_to
 
     params["eventType"] = event_type
@@ -92,8 +88,8 @@ def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
-    from_: datetime.datetime | Unset = UNSET,
-    to: datetime.datetime | Unset = UNSET,
+    from_: datetime.datetime,
+    to: datetime.datetime,
     event_type: str | Unset = UNSET,
     mine_only: bool | Unset = False,
 
@@ -101,8 +97,8 @@ def sync_detailed(
     """ Sự kiện lịch trong một khoảng thời gian, tối đa 120 ngày. truncated=true là danh sách bị cắt bớt.
 
     Args:
-        from_ (datetime.datetime | Unset):
-        to (datetime.datetime | Unset):
+        from_ (datetime.datetime):
+        to (datetime.datetime):
         event_type (str | Unset):
         mine_only (bool | Unset):  Default: False.
 
@@ -132,8 +128,8 @@ mine_only=mine_only,
 def sync(
     *,
     client: AuthenticatedClient | Client,
-    from_: datetime.datetime | Unset = UNSET,
-    to: datetime.datetime | Unset = UNSET,
+    from_: datetime.datetime,
+    to: datetime.datetime,
     event_type: str | Unset = UNSET,
     mine_only: bool | Unset = False,
 
@@ -141,8 +137,8 @@ def sync(
     """ Sự kiện lịch trong một khoảng thời gian, tối đa 120 ngày. truncated=true là danh sách bị cắt bớt.
 
     Args:
-        from_ (datetime.datetime | Unset):
-        to (datetime.datetime | Unset):
+        from_ (datetime.datetime):
+        to (datetime.datetime):
         event_type (str | Unset):
         mine_only (bool | Unset):  Default: False.
 
@@ -167,8 +163,8 @@ mine_only=mine_only,
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
-    from_: datetime.datetime | Unset = UNSET,
-    to: datetime.datetime | Unset = UNSET,
+    from_: datetime.datetime,
+    to: datetime.datetime,
     event_type: str | Unset = UNSET,
     mine_only: bool | Unset = False,
 
@@ -176,8 +172,8 @@ async def asyncio_detailed(
     """ Sự kiện lịch trong một khoảng thời gian, tối đa 120 ngày. truncated=true là danh sách bị cắt bớt.
 
     Args:
-        from_ (datetime.datetime | Unset):
-        to (datetime.datetime | Unset):
+        from_ (datetime.datetime):
+        to (datetime.datetime):
         event_type (str | Unset):
         mine_only (bool | Unset):  Default: False.
 
@@ -207,8 +203,8 @@ mine_only=mine_only,
 async def asyncio(
     *,
     client: AuthenticatedClient | Client,
-    from_: datetime.datetime | Unset = UNSET,
-    to: datetime.datetime | Unset = UNSET,
+    from_: datetime.datetime,
+    to: datetime.datetime,
     event_type: str | Unset = UNSET,
     mine_only: bool | Unset = False,
 
@@ -216,8 +212,8 @@ async def asyncio(
     """ Sự kiện lịch trong một khoảng thời gian, tối đa 120 ngày. truncated=true là danh sách bị cắt bớt.
 
     Args:
-        from_ (datetime.datetime | Unset):
-        to (datetime.datetime | Unset):
+        from_ (datetime.datetime):
+        to (datetime.datetime):
         event_type (str | Unset):
         mine_only (bool | Unset):  Default: False.
 

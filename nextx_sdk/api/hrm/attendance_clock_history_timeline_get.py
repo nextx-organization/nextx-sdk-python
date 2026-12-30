@@ -9,7 +9,6 @@ from ...types import Response, UNSET
 from ... import errors
 
 from ...models.timeline_event_row import TimelineEventRow
-from ...types import UNSET, Unset
 from typing import cast
 from uuid import UUID
 import datetime
@@ -19,8 +18,8 @@ import datetime
 def _get_kwargs(
     employee_id: UUID,
     *,
-    from_: datetime.date | Unset = UNSET,
-    to: datetime.date | Unset = UNSET,
+    from_: datetime.date,
+    to: datetime.date,
 
 ) -> dict[str, Any]:
     
@@ -29,14 +28,10 @@ def _get_kwargs(
 
     params: dict[str, Any] = {}
 
-    json_from_: str | Unset = UNSET
-    if not isinstance(from_, Unset):
-        json_from_ = from_.isoformat()
+    json_from_ = from_.isoformat()
     params["from"] = json_from_
 
-    json_to: str | Unset = UNSET
-    if not isinstance(to, Unset):
-        json_to = to.isoformat()
+    json_to = to.isoformat()
     params["to"] = json_to
 
 
@@ -86,16 +81,16 @@ def sync_detailed(
     employee_id: UUID,
     *,
     client: AuthenticatedClient | Client,
-    from_: datetime.date | Unset = UNSET,
-    to: datetime.date | Unset = UNSET,
+    from_: datetime.date,
+    to: datetime.date,
 
 ) -> Response[list[TimelineEventRow]]:
     """ Dòng thời gian chấm công của 1 nhân viên.
 
     Args:
         employee_id (UUID):
-        from_ (datetime.date | Unset):
-        to (datetime.date | Unset):
+        from_ (datetime.date):
+        to (datetime.date):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -123,16 +118,16 @@ def sync(
     employee_id: UUID,
     *,
     client: AuthenticatedClient | Client,
-    from_: datetime.date | Unset = UNSET,
-    to: datetime.date | Unset = UNSET,
+    from_: datetime.date,
+    to: datetime.date,
 
 ) -> list[TimelineEventRow] | None:
     """ Dòng thời gian chấm công của 1 nhân viên.
 
     Args:
         employee_id (UUID):
-        from_ (datetime.date | Unset):
-        to (datetime.date | Unset):
+        from_ (datetime.date):
+        to (datetime.date):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -155,16 +150,16 @@ async def asyncio_detailed(
     employee_id: UUID,
     *,
     client: AuthenticatedClient | Client,
-    from_: datetime.date | Unset = UNSET,
-    to: datetime.date | Unset = UNSET,
+    from_: datetime.date,
+    to: datetime.date,
 
 ) -> Response[list[TimelineEventRow]]:
     """ Dòng thời gian chấm công của 1 nhân viên.
 
     Args:
         employee_id (UUID):
-        from_ (datetime.date | Unset):
-        to (datetime.date | Unset):
+        from_ (datetime.date):
+        to (datetime.date):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -192,16 +187,16 @@ async def asyncio(
     employee_id: UUID,
     *,
     client: AuthenticatedClient | Client,
-    from_: datetime.date | Unset = UNSET,
-    to: datetime.date | Unset = UNSET,
+    from_: datetime.date,
+    to: datetime.date,
 
 ) -> list[TimelineEventRow] | None:
     """ Dòng thời gian chấm công của 1 nhân viên.
 
     Args:
         employee_id (UUID):
-        from_ (datetime.date | Unset):
-        to (datetime.date | Unset):
+        from_ (datetime.date):
+        to (datetime.date):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

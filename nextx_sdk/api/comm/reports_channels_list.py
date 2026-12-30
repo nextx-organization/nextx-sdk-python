@@ -9,8 +9,8 @@ from ...types import Response, UNSET
 from ... import errors
 
 from ...models.channels_report_dto import ChannelsReportDto
-from ...models.comm_reports_channels_list_kind import check_comm_reports_channels_list_kind
-from ...models.comm_reports_channels_list_kind import CommReportsChannelsListKind
+from ...models.reports_channels_list_kind import check_reports_channels_list_kind
+from ...models.reports_channels_list_kind import ReportsChannelsListKind
 from ...types import UNSET, Unset
 from typing import cast
 import datetime
@@ -21,7 +21,7 @@ def _get_kwargs(
     *,
     from_: datetime.datetime | Unset = UNSET,
     to: datetime.datetime | Unset = UNSET,
-    kind: CommReportsChannelsListKind | Unset = UNSET,
+    kind: ReportsChannelsListKind | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -89,7 +89,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     from_: datetime.datetime | Unset = UNSET,
     to: datetime.datetime | Unset = UNSET,
-    kind: CommReportsChannelsListKind | Unset = UNSET,
+    kind: ReportsChannelsListKind | Unset = UNSET,
 
 ) -> Response[ChannelsReportDto]:
     """ So sánh các kênh chat: số hội thoại, thời gian phản hồi đầu, tỷ lệ đã xử lý và doanh thu.
@@ -97,7 +97,7 @@ def sync_detailed(
     Args:
         from_ (datetime.datetime | Unset):
         to (datetime.datetime | Unset):
-        kind (CommReportsChannelsListKind | Unset):
+        kind (ReportsChannelsListKind | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -126,7 +126,7 @@ def sync(
     client: AuthenticatedClient | Client,
     from_: datetime.datetime | Unset = UNSET,
     to: datetime.datetime | Unset = UNSET,
-    kind: CommReportsChannelsListKind | Unset = UNSET,
+    kind: ReportsChannelsListKind | Unset = UNSET,
 
 ) -> ChannelsReportDto | None:
     """ So sánh các kênh chat: số hội thoại, thời gian phản hồi đầu, tỷ lệ đã xử lý và doanh thu.
@@ -134,7 +134,7 @@ def sync(
     Args:
         from_ (datetime.datetime | Unset):
         to (datetime.datetime | Unset):
-        kind (CommReportsChannelsListKind | Unset):
+        kind (ReportsChannelsListKind | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -158,7 +158,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     from_: datetime.datetime | Unset = UNSET,
     to: datetime.datetime | Unset = UNSET,
-    kind: CommReportsChannelsListKind | Unset = UNSET,
+    kind: ReportsChannelsListKind | Unset = UNSET,
 
 ) -> Response[ChannelsReportDto]:
     """ So sánh các kênh chat: số hội thoại, thời gian phản hồi đầu, tỷ lệ đã xử lý và doanh thu.
@@ -166,7 +166,7 @@ async def asyncio_detailed(
     Args:
         from_ (datetime.datetime | Unset):
         to (datetime.datetime | Unset):
-        kind (CommReportsChannelsListKind | Unset):
+        kind (ReportsChannelsListKind | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -195,7 +195,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     from_: datetime.datetime | Unset = UNSET,
     to: datetime.datetime | Unset = UNSET,
-    kind: CommReportsChannelsListKind | Unset = UNSET,
+    kind: ReportsChannelsListKind | Unset = UNSET,
 
 ) -> ChannelsReportDto | None:
     """ So sánh các kênh chat: số hội thoại, thời gian phản hồi đầu, tỷ lệ đã xử lý và doanh thu.
@@ -203,7 +203,7 @@ async def asyncio(
     Args:
         from_ (datetime.datetime | Unset):
         to (datetime.datetime | Unset):
-        kind (CommReportsChannelsListKind | Unset):
+        kind (ReportsChannelsListKind | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
