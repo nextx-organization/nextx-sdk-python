@@ -18,8 +18,8 @@ from uuid import UUID
 
 def _get_kwargs(
     *,
-    year: int | Unset = UNSET,
-    month: int | Unset = UNSET,
+    year: int,
+    month: int,
     employee_id: UUID | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -86,16 +86,16 @@ def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
-    year: int | Unset = UNSET,
-    month: int | Unset = UNSET,
+    year: int,
+    month: int,
     employee_id: UUID | Unset = UNSET,
 
 ) -> Response[MonthlyLeaveBalanceDto | ProblemDetails]:
     """ Số phép đã tích, đã dùng và còn lại tính đến cuối tháng được hỏi.
 
     Args:
-        year (int | Unset):
-        month (int | Unset):
+        year (int):
+        month (int):
         employee_id (UUID | Unset):
 
     Raises:
@@ -123,16 +123,16 @@ employee_id=employee_id,
 def sync(
     *,
     client: AuthenticatedClient | Client,
-    year: int | Unset = UNSET,
-    month: int | Unset = UNSET,
+    year: int,
+    month: int,
     employee_id: UUID | Unset = UNSET,
 
 ) -> MonthlyLeaveBalanceDto | ProblemDetails | None:
     """ Số phép đã tích, đã dùng và còn lại tính đến cuối tháng được hỏi.
 
     Args:
-        year (int | Unset):
-        month (int | Unset):
+        year (int):
+        month (int):
         employee_id (UUID | Unset):
 
     Raises:
@@ -155,16 +155,16 @@ employee_id=employee_id,
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
-    year: int | Unset = UNSET,
-    month: int | Unset = UNSET,
+    year: int,
+    month: int,
     employee_id: UUID | Unset = UNSET,
 
 ) -> Response[MonthlyLeaveBalanceDto | ProblemDetails]:
     """ Số phép đã tích, đã dùng và còn lại tính đến cuối tháng được hỏi.
 
     Args:
-        year (int | Unset):
-        month (int | Unset):
+        year (int):
+        month (int):
         employee_id (UUID | Unset):
 
     Raises:
@@ -192,16 +192,16 @@ employee_id=employee_id,
 async def asyncio(
     *,
     client: AuthenticatedClient | Client,
-    year: int | Unset = UNSET,
-    month: int | Unset = UNSET,
+    year: int,
+    month: int,
     employee_id: UUID | Unset = UNSET,
 
 ) -> MonthlyLeaveBalanceDto | ProblemDetails | None:
     """ Số phép đã tích, đã dùng và còn lại tính đến cuối tháng được hỏi.
 
     Args:
-        year (int | Unset):
-        month (int | Unset):
+        year (int):
+        month (int):
         employee_id (UUID | Unset):
 
     Raises:

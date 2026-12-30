@@ -18,8 +18,8 @@ import datetime
 
 def _get_kwargs(
     *,
-    from_: datetime.date | Unset = UNSET,
-    to: datetime.date | Unset = UNSET,
+    from_: datetime.date,
+    to: datetime.date,
     compare: str | Unset = UNSET,
     branch_ids: list[UUID] | Unset = UNSET,
     staff_ids: list[UUID] | Unset = UNSET,
@@ -38,14 +38,10 @@ def _get_kwargs(
 
     params: dict[str, Any] = {}
 
-    json_from_: str | Unset = UNSET
-    if not isinstance(from_, Unset):
-        json_from_ = from_.isoformat()
+    json_from_ = from_.isoformat()
     params["from"] = json_from_
 
-    json_to: str | Unset = UNSET
-    if not isinstance(to, Unset):
-        json_to = to.isoformat()
+    json_to = to.isoformat()
     params["to"] = json_to
 
     params["compare"] = compare
@@ -130,8 +126,8 @@ def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
-    from_: datetime.date | Unset = UNSET,
-    to: datetime.date | Unset = UNSET,
+    from_: datetime.date,
+    to: datetime.date,
     compare: str | Unset = UNSET,
     branch_ids: list[UUID] | Unset = UNSET,
     staff_ids: list[UUID] | Unset = UNSET,
@@ -147,8 +143,8 @@ def sync_detailed(
     """ Danh sách khách đứng sau một con số trong báo cáo khách tiềm năng.
 
     Args:
-        from_ (datetime.date | Unset):
-        to (datetime.date | Unset):
+        from_ (datetime.date):
+        to (datetime.date):
         compare (str | Unset):
         branch_ids (list[UUID] | Unset):
         staff_ids (list[UUID] | Unset):
@@ -194,8 +190,8 @@ basis=basis,
 def sync(
     *,
     client: AuthenticatedClient | Client,
-    from_: datetime.date | Unset = UNSET,
-    to: datetime.date | Unset = UNSET,
+    from_: datetime.date,
+    to: datetime.date,
     compare: str | Unset = UNSET,
     branch_ids: list[UUID] | Unset = UNSET,
     staff_ids: list[UUID] | Unset = UNSET,
@@ -211,8 +207,8 @@ def sync(
     """ Danh sách khách đứng sau một con số trong báo cáo khách tiềm năng.
 
     Args:
-        from_ (datetime.date | Unset):
-        to (datetime.date | Unset):
+        from_ (datetime.date):
+        to (datetime.date):
         compare (str | Unset):
         branch_ids (list[UUID] | Unset):
         staff_ids (list[UUID] | Unset):
@@ -253,8 +249,8 @@ basis=basis,
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
-    from_: datetime.date | Unset = UNSET,
-    to: datetime.date | Unset = UNSET,
+    from_: datetime.date,
+    to: datetime.date,
     compare: str | Unset = UNSET,
     branch_ids: list[UUID] | Unset = UNSET,
     staff_ids: list[UUID] | Unset = UNSET,
@@ -270,8 +266,8 @@ async def asyncio_detailed(
     """ Danh sách khách đứng sau một con số trong báo cáo khách tiềm năng.
 
     Args:
-        from_ (datetime.date | Unset):
-        to (datetime.date | Unset):
+        from_ (datetime.date):
+        to (datetime.date):
         compare (str | Unset):
         branch_ids (list[UUID] | Unset):
         staff_ids (list[UUID] | Unset):
@@ -317,8 +313,8 @@ basis=basis,
 async def asyncio(
     *,
     client: AuthenticatedClient | Client,
-    from_: datetime.date | Unset = UNSET,
-    to: datetime.date | Unset = UNSET,
+    from_: datetime.date,
+    to: datetime.date,
     compare: str | Unset = UNSET,
     branch_ids: list[UUID] | Unset = UNSET,
     staff_ids: list[UUID] | Unset = UNSET,
@@ -334,8 +330,8 @@ async def asyncio(
     """ Danh sách khách đứng sau một con số trong báo cáo khách tiềm năng.
 
     Args:
-        from_ (datetime.date | Unset):
-        to (datetime.date | Unset):
+        from_ (datetime.date):
+        to (datetime.date):
         compare (str | Unset):
         branch_ids (list[UUID] | Unset):
         staff_ids (list[UUID] | Unset):

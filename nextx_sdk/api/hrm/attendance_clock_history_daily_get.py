@@ -18,8 +18,8 @@ import datetime
 
 def _get_kwargs(
     *,
-    from_: datetime.date | Unset = UNSET,
-    to: datetime.date | Unset = UNSET,
+    from_: datetime.date,
+    to: datetime.date,
     employee_id: UUID | Unset = UNSET,
     org_unit_id: UUID | Unset = UNSET,
     page: int | Unset = 1,
@@ -34,14 +34,10 @@ def _get_kwargs(
 
     params: dict[str, Any] = {}
 
-    json_from_: str | Unset = UNSET
-    if not isinstance(from_, Unset):
-        json_from_ = from_.isoformat()
+    json_from_ = from_.isoformat()
     params["from"] = json_from_
 
-    json_to: str | Unset = UNSET
-    if not isinstance(to, Unset):
-        json_to = to.isoformat()
+    json_to = to.isoformat()
     params["to"] = json_to
 
     json_employee_id: str | Unset = UNSET
@@ -106,8 +102,8 @@ def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
-    from_: datetime.date | Unset = UNSET,
-    to: datetime.date | Unset = UNSET,
+    from_: datetime.date,
+    to: datetime.date,
     employee_id: UUID | Unset = UNSET,
     org_unit_id: UUID | Unset = UNSET,
     page: int | Unset = 1,
@@ -119,8 +115,8 @@ def sync_detailed(
     """ Tổng hợp chấm công theo ngày.
 
     Args:
-        from_ (datetime.date | Unset):
-        to (datetime.date | Unset):
+        from_ (datetime.date):
+        to (datetime.date):
         employee_id (UUID | Unset):
         org_unit_id (UUID | Unset):
         page (int | Unset):  Default: 1.
@@ -158,8 +154,8 @@ all_branches=all_branches,
 def sync(
     *,
     client: AuthenticatedClient | Client,
-    from_: datetime.date | Unset = UNSET,
-    to: datetime.date | Unset = UNSET,
+    from_: datetime.date,
+    to: datetime.date,
     employee_id: UUID | Unset = UNSET,
     org_unit_id: UUID | Unset = UNSET,
     page: int | Unset = 1,
@@ -171,8 +167,8 @@ def sync(
     """ Tổng hợp chấm công theo ngày.
 
     Args:
-        from_ (datetime.date | Unset):
-        to (datetime.date | Unset):
+        from_ (datetime.date):
+        to (datetime.date):
         employee_id (UUID | Unset):
         org_unit_id (UUID | Unset):
         page (int | Unset):  Default: 1.
@@ -205,8 +201,8 @@ all_branches=all_branches,
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
-    from_: datetime.date | Unset = UNSET,
-    to: datetime.date | Unset = UNSET,
+    from_: datetime.date,
+    to: datetime.date,
     employee_id: UUID | Unset = UNSET,
     org_unit_id: UUID | Unset = UNSET,
     page: int | Unset = 1,
@@ -218,8 +214,8 @@ async def asyncio_detailed(
     """ Tổng hợp chấm công theo ngày.
 
     Args:
-        from_ (datetime.date | Unset):
-        to (datetime.date | Unset):
+        from_ (datetime.date):
+        to (datetime.date):
         employee_id (UUID | Unset):
         org_unit_id (UUID | Unset):
         page (int | Unset):  Default: 1.
@@ -257,8 +253,8 @@ all_branches=all_branches,
 async def asyncio(
     *,
     client: AuthenticatedClient | Client,
-    from_: datetime.date | Unset = UNSET,
-    to: datetime.date | Unset = UNSET,
+    from_: datetime.date,
+    to: datetime.date,
     employee_id: UUID | Unset = UNSET,
     org_unit_id: UUID | Unset = UNSET,
     page: int | Unset = 1,
@@ -270,8 +266,8 @@ async def asyncio(
     """ Tổng hợp chấm công theo ngày.
 
     Args:
-        from_ (datetime.date | Unset):
-        to (datetime.date | Unset):
+        from_ (datetime.date):
+        to (datetime.date):
         employee_id (UUID | Unset):
         org_unit_id (UUID | Unset):
         page (int | Unset):  Default: 1.

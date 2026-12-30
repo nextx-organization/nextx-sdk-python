@@ -19,7 +19,7 @@ import datetime
 
 def _get_kwargs(
     *,
-    date: datetime.date | Unset = UNSET,
+    date: datetime.date,
     employee_id: UUID | Unset = UNSET,
     org_unit_id: UUID | Unset = UNSET,
     page: int | Unset = 1,
@@ -32,9 +32,7 @@ def _get_kwargs(
 
     params: dict[str, Any] = {}
 
-    json_date: str | Unset = UNSET
-    if not isinstance(date, Unset):
-        json_date = date.isoformat()
+    json_date = date.isoformat()
     params["date"] = json_date
 
     json_employee_id: str | Unset = UNSET
@@ -99,7 +97,7 @@ def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
-    date: datetime.date | Unset = UNSET,
+    date: datetime.date,
     employee_id: UUID | Unset = UNSET,
     org_unit_id: UUID | Unset = UNSET,
     page: int | Unset = 1,
@@ -109,7 +107,7 @@ def sync_detailed(
     """ Dữ liệu chấm công thô theo ngày.
 
     Args:
-        date (datetime.date | Unset):
+        date (datetime.date):
         employee_id (UUID | Unset):
         org_unit_id (UUID | Unset):
         page (int | Unset):  Default: 1.
@@ -142,7 +140,7 @@ page_size=page_size,
 def sync(
     *,
     client: AuthenticatedClient | Client,
-    date: datetime.date | Unset = UNSET,
+    date: datetime.date,
     employee_id: UUID | Unset = UNSET,
     org_unit_id: UUID | Unset = UNSET,
     page: int | Unset = 1,
@@ -152,7 +150,7 @@ def sync(
     """ Dữ liệu chấm công thô theo ngày.
 
     Args:
-        date (datetime.date | Unset):
+        date (datetime.date):
         employee_id (UUID | Unset):
         org_unit_id (UUID | Unset):
         page (int | Unset):  Default: 1.
@@ -180,7 +178,7 @@ page_size=page_size,
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
-    date: datetime.date | Unset = UNSET,
+    date: datetime.date,
     employee_id: UUID | Unset = UNSET,
     org_unit_id: UUID | Unset = UNSET,
     page: int | Unset = 1,
@@ -190,7 +188,7 @@ async def asyncio_detailed(
     """ Dữ liệu chấm công thô theo ngày.
 
     Args:
-        date (datetime.date | Unset):
+        date (datetime.date):
         employee_id (UUID | Unset):
         org_unit_id (UUID | Unset):
         page (int | Unset):  Default: 1.
@@ -223,7 +221,7 @@ page_size=page_size,
 async def asyncio(
     *,
     client: AuthenticatedClient | Client,
-    date: datetime.date | Unset = UNSET,
+    date: datetime.date,
     employee_id: UUID | Unset = UNSET,
     org_unit_id: UUID | Unset = UNSET,
     page: int | Unset = 1,
@@ -233,7 +231,7 @@ async def asyncio(
     """ Dữ liệu chấm công thô theo ngày.
 
     Args:
-        date (datetime.date | Unset):
+        date (datetime.date):
         employee_id (UUID | Unset):
         org_unit_id (UUID | Unset):
         page (int | Unset):  Default: 1.

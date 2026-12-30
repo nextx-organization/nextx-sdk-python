@@ -9,8 +9,8 @@ from ...types import Response, UNSET
 from ... import errors
 
 from ...models.contact_app_fields_result import ContactAppFieldsResult
-from ...models.contacts_controller_set_app_fields_request import ContactsControllerSetAppFieldsRequest
 from ...models.problem_details import ProblemDetails
+from ...models.set_app_fields_request import SetAppFieldsRequest
 from ...types import UNSET, Unset
 from typing import cast
 from uuid import UUID
@@ -20,7 +20,7 @@ from uuid import UUID
 def _get_kwargs(
     id: UUID,
     *,
-    body: ContactsControllerSetAppFieldsRequest | Unset = UNSET,
+    body: SetAppFieldsRequest | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
@@ -94,7 +94,7 @@ def sync_detailed(
     id: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body: ContactsControllerSetAppFieldsRequest | Unset = UNSET,
+    body: SetAppFieldsRequest | Unset = UNSET,
 
 ) -> Response[ContactAppFieldsResult | ProblemDetails]:
     """ Ứng dụng ghi giá trị trường của chính nó lên hồ sơ khách. Chỉ dùng được bằng token của ứng dụng; gửi
@@ -102,7 +102,7 @@ def sync_detailed(
 
     Args:
         id (UUID):
-        body (ContactsControllerSetAppFieldsRequest | Unset):
+        body (SetAppFieldsRequest | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -129,7 +129,7 @@ def sync(
     id: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body: ContactsControllerSetAppFieldsRequest | Unset = UNSET,
+    body: SetAppFieldsRequest | Unset = UNSET,
 
 ) -> ContactAppFieldsResult | ProblemDetails | None:
     """ Ứng dụng ghi giá trị trường của chính nó lên hồ sơ khách. Chỉ dùng được bằng token của ứng dụng; gửi
@@ -137,7 +137,7 @@ def sync(
 
     Args:
         id (UUID):
-        body (ContactsControllerSetAppFieldsRequest | Unset):
+        body (SetAppFieldsRequest | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -159,7 +159,7 @@ async def asyncio_detailed(
     id: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body: ContactsControllerSetAppFieldsRequest | Unset = UNSET,
+    body: SetAppFieldsRequest | Unset = UNSET,
 
 ) -> Response[ContactAppFieldsResult | ProblemDetails]:
     """ Ứng dụng ghi giá trị trường của chính nó lên hồ sơ khách. Chỉ dùng được bằng token của ứng dụng; gửi
@@ -167,7 +167,7 @@ async def asyncio_detailed(
 
     Args:
         id (UUID):
-        body (ContactsControllerSetAppFieldsRequest | Unset):
+        body (SetAppFieldsRequest | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -194,7 +194,7 @@ async def asyncio(
     id: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body: ContactsControllerSetAppFieldsRequest | Unset = UNSET,
+    body: SetAppFieldsRequest | Unset = UNSET,
 
 ) -> ContactAppFieldsResult | ProblemDetails | None:
     """ Ứng dụng ghi giá trị trường của chính nó lên hồ sơ khách. Chỉ dùng được bằng token của ứng dụng; gửi
@@ -202,7 +202,7 @@ async def asyncio(
 
     Args:
         id (UUID):
-        body (ContactsControllerSetAppFieldsRequest | Unset):
+        body (SetAppFieldsRequest | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
