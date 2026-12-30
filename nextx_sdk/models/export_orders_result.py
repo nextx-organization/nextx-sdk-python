@@ -25,6 +25,7 @@ class ExportOrdersResult:
     
 
     job_id: UUID | Unset = UNSET
+    """ Id tác vụ chạy nền """
 
 
 

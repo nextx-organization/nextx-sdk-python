@@ -76,9 +76,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[ProblemDetails | list[ProductBranchStockDto]]:
-    """ Tồn kho theo chi nhánh
-
-     Trả về số lượng tồn kho per chi nhánh từ stock_movements.
+    """ Tồn kho 1 sản phẩm ở mọi chi nhánh (không lọc theo giới hạn chi nhánh của API key).
 
     Args:
         id (UUID):
@@ -109,9 +107,7 @@ def sync(
     client: AuthenticatedClient | Client,
 
 ) -> ProblemDetails | list[ProductBranchStockDto] | None:
-    """ Tồn kho theo chi nhánh
-
-     Trả về số lượng tồn kho per chi nhánh từ stock_movements.
+    """ Tồn kho 1 sản phẩm ở mọi chi nhánh (không lọc theo giới hạn chi nhánh của API key).
 
     Args:
         id (UUID):
@@ -137,9 +133,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[ProblemDetails | list[ProductBranchStockDto]]:
-    """ Tồn kho theo chi nhánh
-
-     Trả về số lượng tồn kho per chi nhánh từ stock_movements.
+    """ Tồn kho 1 sản phẩm ở mọi chi nhánh (không lọc theo giới hạn chi nhánh của API key).
 
     Args:
         id (UUID):
@@ -170,9 +164,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
 
 ) -> ProblemDetails | list[ProductBranchStockDto] | None:
-    """ Tồn kho theo chi nhánh
-
-     Trả về số lượng tồn kho per chi nhánh từ stock_movements.
+    """ Tồn kho 1 sản phẩm ở mọi chi nhánh (không lọc theo giới hạn chi nhánh của API key).
 
     Args:
         id (UUID):

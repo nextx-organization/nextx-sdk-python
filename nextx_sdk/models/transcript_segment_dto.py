@@ -25,10 +25,15 @@ class TranscriptSegmentDto:
     
 
     speaker: None | str | Unset = UNSET
+    """ Người nói """
     text: None | str | Unset = UNSET
+    """ Nội dung """
     start_ms: int | Unset = UNSET
+    """ Bắt đầu ở mili giây """
     end_ms: int | Unset = UNSET
+    """ Kết thúc ở mili giây """
     confidence: float | Unset = UNSET
+    """ Độ tin cậy """
 
 
 

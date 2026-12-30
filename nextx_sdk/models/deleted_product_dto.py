@@ -27,19 +27,33 @@ class DeletedProductDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     code: None | str | Unset = UNSET
+    """ Mã """
     name: None | str | Unset = UNSET
+    """ Tên """
     product_type: None | str | Unset = UNSET
+    """ Loại sản phẩm: `SIMPLE` đơn, `VARIANT` có biến thể """
     tracking_type: None | str | Unset = UNSET
+    """ Cách quản lý tồn, ví dụ `STANDARD` thường, `LOT` theo lô, `SERVICE` dịch vụ """
     category_name: None | str | Unset = UNSET
+    """ Tên danh mục """
     unit_name: None | str | Unset = UNSET
+    """ Tên đơn vị tính """
     selling_price: float | None | Unset = UNSET
+    """ Giá bán, VND """
     cost_price: float | None | Unset = UNSET
+    """ Giá vốn, VND """
     status: None | str | Unset = UNSET
+    """ Trạng thái """
     image_url: None | str | Unset = UNSET
+    """ Đường dẫn ảnh """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
     deleted_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm xoá """
     deleted_by: None | Unset | UUID = UNSET
+    """ Id người xoá """
 
 
 

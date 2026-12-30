@@ -29,6 +29,7 @@ class InvoiceDetailDto:
 
     invoice: InvoiceDto | Unset = UNSET
     items: list[InvoiceItemDto] | None | Unset = UNSET
+    """ Danh sách các dòng """
 
 
 

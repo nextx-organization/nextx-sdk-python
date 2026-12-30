@@ -71,9 +71,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[ContactDetailDto | ProblemDetails]:
-    """ Lấy chi tiết contact
-
-     Bao gồm thông tin customer profile, tags, leads liên kết và thông tin nhà cung cấp từ Sales.
+    """ Chi tiết 1 liên hệ.
 
     Args:
         id (UUID):
@@ -104,9 +102,7 @@ def sync(
     client: AuthenticatedClient | Client,
 
 ) -> ContactDetailDto | ProblemDetails | None:
-    """ Lấy chi tiết contact
-
-     Bao gồm thông tin customer profile, tags, leads liên kết và thông tin nhà cung cấp từ Sales.
+    """ Chi tiết 1 liên hệ.
 
     Args:
         id (UUID):
@@ -132,9 +128,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[ContactDetailDto | ProblemDetails]:
-    """ Lấy chi tiết contact
-
-     Bao gồm thông tin customer profile, tags, leads liên kết và thông tin nhà cung cấp từ Sales.
+    """ Chi tiết 1 liên hệ.
 
     Args:
         id (UUID):
@@ -165,9 +159,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
 
 ) -> ContactDetailDto | ProblemDetails | None:
-    """ Lấy chi tiết contact
-
-     Bao gồm thông tin customer profile, tags, leads liên kết và thông tin nhà cung cấp từ Sales.
+    """ Chi tiết 1 liên hệ.
 
     Args:
         id (UUID):

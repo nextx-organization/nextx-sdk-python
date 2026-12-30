@@ -79,9 +79,7 @@ def sync_detailed(
     page_size: int | Unset = 50,
 
 ) -> Response[Any | CatalogProductPagedDto]:
-    """ Danh sách sản phẩm
-
-     Proxy sang Sales service. Trả về danh sách sản phẩm phân trang.
+    """ Liệt kê sản phẩm danh mục.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -115,9 +113,7 @@ def sync(
     page_size: int | Unset = 50,
 
 ) -> Any | CatalogProductPagedDto | None:
-    """ Danh sách sản phẩm
-
-     Proxy sang Sales service. Trả về danh sách sản phẩm phân trang.
+    """ Liệt kê sản phẩm danh mục.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -146,9 +142,7 @@ async def asyncio_detailed(
     page_size: int | Unset = 50,
 
 ) -> Response[Any | CatalogProductPagedDto]:
-    """ Danh sách sản phẩm
-
-     Proxy sang Sales service. Trả về danh sách sản phẩm phân trang.
+    """ Liệt kê sản phẩm danh mục.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -182,9 +176,7 @@ async def asyncio(
     page_size: int | Unset = 50,
 
 ) -> Any | CatalogProductPagedDto | None:
-    """ Danh sách sản phẩm
-
-     Proxy sang Sales service. Trả về danh sách sản phẩm phân trang.
+    """ Liệt kê sản phẩm danh mục.
 
     Args:
         page (int | Unset):  Default: 1.

@@ -92,10 +92,9 @@ def sync_detailed(
     page_size: int | Unset = 50,
 
 ) -> Response[list[StockForecastDto]]:
-    """ Dự báo hết hàng
-
-     Tính tốc độ bán trung bình 30 ngày và dự báo số ngày hết hàng. Chỉ trả sản phẩm sắp hết trong
-    DaysThreshold ngày.
+    """ Dự báo hết hàng dựa trên xuất bán 30 ngày. branchId chỉ lọc doanh số; currentStock luôn là
+    products.stock_quantity (toàn workspace). Pagination: Skip/Take, không có totalCount. Dòng no_sales
+    bị lọc khỏi kết quả.
 
     Args:
         days_threshold (int | Unset):  Default: 30.
@@ -135,10 +134,9 @@ def sync(
     page_size: int | Unset = 50,
 
 ) -> list[StockForecastDto] | None:
-    """ Dự báo hết hàng
-
-     Tính tốc độ bán trung bình 30 ngày và dự báo số ngày hết hàng. Chỉ trả sản phẩm sắp hết trong
-    DaysThreshold ngày.
+    """ Dự báo hết hàng dựa trên xuất bán 30 ngày. branchId chỉ lọc doanh số; currentStock luôn là
+    products.stock_quantity (toàn workspace). Pagination: Skip/Take, không có totalCount. Dòng no_sales
+    bị lọc khỏi kết quả.
 
     Args:
         days_threshold (int | Unset):  Default: 30.
@@ -173,10 +171,9 @@ async def asyncio_detailed(
     page_size: int | Unset = 50,
 
 ) -> Response[list[StockForecastDto]]:
-    """ Dự báo hết hàng
-
-     Tính tốc độ bán trung bình 30 ngày và dự báo số ngày hết hàng. Chỉ trả sản phẩm sắp hết trong
-    DaysThreshold ngày.
+    """ Dự báo hết hàng dựa trên xuất bán 30 ngày. branchId chỉ lọc doanh số; currentStock luôn là
+    products.stock_quantity (toàn workspace). Pagination: Skip/Take, không có totalCount. Dòng no_sales
+    bị lọc khỏi kết quả.
 
     Args:
         days_threshold (int | Unset):  Default: 30.
@@ -216,10 +213,9 @@ async def asyncio(
     page_size: int | Unset = 50,
 
 ) -> list[StockForecastDto] | None:
-    """ Dự báo hết hàng
-
-     Tính tốc độ bán trung bình 30 ngày và dự báo số ngày hết hàng. Chỉ trả sản phẩm sắp hết trong
-    DaysThreshold ngày.
+    """ Dự báo hết hàng dựa trên xuất bán 30 ngày. branchId chỉ lọc doanh số; currentStock luôn là
+    products.stock_quantity (toàn workspace). Pagination: Skip/Take, không có totalCount. Dòng no_sales
+    bị lọc khỏi kết quả.
 
     Args:
         days_threshold (int | Unset):  Default: 30.

@@ -26,9 +26,17 @@ class CheckInActiveRentalDto:
     
 
     rental_id: UUID
+    """ Id lượt thuê """
     item_quantity: int
+    """ Số món """
+    outstanding_quantity: int
+    """ Số chưa trả """
+    is_partially_returned: bool
+    """ Đã trả một phần """
     locker_number: None | str | Unset = UNSET
+    """ Số tủ """
     items_summary: None | str | Unset = UNSET
+    """ Tóm tắt các món """
 
 
 
@@ -38,6 +46,10 @@ class CheckInActiveRentalDto:
         rental_id = str(self.rental_id)
 
         item_quantity = self.item_quantity
+
+        outstanding_quantity = self.outstanding_quantity
+
+        is_partially_returned = self.is_partially_returned
 
         locker_number: None | str | Unset
         if isinstance(self.locker_number, Unset):
@@ -57,6 +69,8 @@ class CheckInActiveRentalDto:
         field_dict.update({
             "rentalId": rental_id,
             "itemQuantity": item_quantity,
+            "outstandingQuantity": outstanding_quantity,
+            "isPartiallyReturned": is_partially_returned,
         })
         if locker_number is not UNSET:
             field_dict["lockerNumber"] = locker_number
@@ -76,6 +90,10 @@ class CheckInActiveRentalDto:
 
 
         item_quantity = d.pop("itemQuantity")
+
+        outstanding_quantity = d.pop("outstandingQuantity")
+
+        is_partially_returned = d.pop("isPartiallyReturned")
 
         def _parse_locker_number(data: object) -> None | str | Unset:
             if data is None:
@@ -100,6 +118,8 @@ class CheckInActiveRentalDto:
         check_in_active_rental_dto = cls(
             rental_id=rental_id,
             item_quantity=item_quantity,
+            outstanding_quantity=outstanding_quantity,
+            is_partially_returned=is_partially_returned,
             locker_number=locker_number,
             items_summary=items_summary,
         )

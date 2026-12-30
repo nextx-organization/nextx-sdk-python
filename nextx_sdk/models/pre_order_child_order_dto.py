@@ -27,12 +27,19 @@ class PreOrderChildOrderDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     code: None | str | Unset = UNSET
+    """ Mã """
     status: None | str | Unset = UNSET
+    """ Trạng thái """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
     order_date: datetime.datetime | None | Unset = UNSET
+    """ Ngày đặt hàng """
     total: float | Unset = UNSET
+    """ Tổng cộng """
     paid_amount: float | Unset = UNSET
+    """ Số tiền đã trả, VND """
 
 
 

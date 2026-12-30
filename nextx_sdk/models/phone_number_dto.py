@@ -27,18 +27,33 @@ class PhoneNumberDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     inbound_sip_trunk_id: None | Unset | UUID = UNSET
+    """ Id đường kết nối cuộc gọi đến """
     outbound_sip_trunk_id: None | Unset | UUID = UNSET
+    """ Id đường kết nối cuộc gọi đi """
     did_number: None | str | Unset = UNSET
+    """ Đầu số """
     direction: None | str | Unset = UNSET
+    """ Chiều cuộc gọi: `inbound` gọi đến, `outbound` gọi đi """
     routing_target_type: None | str | Unset = UNSET
+    """ Loại nơi nhận cuộc gọi """
     routing_target_id: None | Unset | UUID = UNSET
+    """ Id nơi nhận cuộc gọi """
     routing_target_name: None | str | Unset = UNSET
+    """ Tên nơi nhận cuộc gọi """
     is_active: bool | Unset = UNSET
+    """ Đang dùng """
     inbound_sip_trunk_name: None | str | Unset = UNSET
+    """ Tên đường kết nối cuộc gọi đến """
     outbound_sip_trunk_name: None | str | Unset = UNSET
+    """ Tên đường kết nối cuộc gọi đi """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
     is_default_outbound_cid: bool | Unset = UNSET
+    """ Là đầu số gọi ra mặc định """
+    branch_id: None | Unset | UUID = UNSET
+    """ Id chi nhánh """
 
 
 
@@ -117,6 +132,14 @@ class PhoneNumberDto:
 
         is_default_outbound_cid = self.is_default_outbound_cid
 
+        branch_id: None | str | Unset
+        if isinstance(self.branch_id, Unset):
+            branch_id = UNSET
+        elif isinstance(self.branch_id, UUID):
+            branch_id = str(self.branch_id)
+        else:
+            branch_id = self.branch_id
+
 
         field_dict: dict[str, Any] = {}
 
@@ -148,6 +171,8 @@ class PhoneNumberDto:
             field_dict["createdAt"] = created_at
         if is_default_outbound_cid is not UNSET:
             field_dict["isDefaultOutboundCid"] = is_default_outbound_cid
+        if branch_id is not UNSET:
+            field_dict["branchId"] = branch_id
 
         return field_dict
 
@@ -300,6 +325,26 @@ class PhoneNumberDto:
 
         is_default_outbound_cid = d.pop("isDefaultOutboundCid", UNSET)
 
+        def _parse_branch_id(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                branch_id_type_0 = UUID(data)
+
+
+
+                return branch_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        branch_id = _parse_branch_id(d.pop("branchId", UNSET))
+
+
         phone_number_dto = cls(
             id=id,
             inbound_sip_trunk_id=inbound_sip_trunk_id,
@@ -314,6 +359,7 @@ class PhoneNumberDto:
             outbound_sip_trunk_name=outbound_sip_trunk_name,
             created_at=created_at,
             is_default_outbound_cid=is_default_outbound_cid,
+            branch_id=branch_id,
         )
 
         return phone_number_dto

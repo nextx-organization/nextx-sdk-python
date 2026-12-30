@@ -29,7 +29,9 @@ class RecordUpdateResult:
     applied: bool | Unset = UNSET
     conflicts: list[RecordCellConflictDto] | None | Unset = UNSET
     message_key: None | str | Unset = UNSET
+    """ Mã câu thông báo """
     message: None | str | Unset = UNSET
+    """ Nội dung """
 
 
 

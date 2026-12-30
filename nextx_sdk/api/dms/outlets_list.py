@@ -214,10 +214,7 @@ def sync_detailed(
     suspected_duplicates: bool | Unset = False,
 
 ) -> Response[OutletDtoPagedResult]:
-    """ Danh sách outlets
-
-     Query DMS DB. Multi-select filter: channelCodes, statuses, zoneIds, branchIds, routeIds,
-    salesRepIds, tiers, ranks, hasCoordinates, q.
+    """ Liệt kê điểm bán/outlet.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -302,10 +299,7 @@ def sync(
     suspected_duplicates: bool | Unset = False,
 
 ) -> OutletDtoPagedResult | None:
-    """ Danh sách outlets
-
-     Query DMS DB. Multi-select filter: channelCodes, statuses, zoneIds, branchIds, routeIds,
-    salesRepIds, tiers, ranks, hasCoordinates, q.
+    """ Liệt kê điểm bán/outlet.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -385,10 +379,7 @@ async def asyncio_detailed(
     suspected_duplicates: bool | Unset = False,
 
 ) -> Response[OutletDtoPagedResult]:
-    """ Danh sách outlets
-
-     Query DMS DB. Multi-select filter: channelCodes, statuses, zoneIds, branchIds, routeIds,
-    salesRepIds, tiers, ranks, hasCoordinates, q.
+    """ Liệt kê điểm bán/outlet.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -473,10 +464,7 @@ async def asyncio(
     suspected_duplicates: bool | Unset = False,
 
 ) -> OutletDtoPagedResult | None:
-    """ Danh sách outlets
-
-     Query DMS DB. Multi-select filter: channelCodes, statuses, zoneIds, branchIds, routeIds,
-    salesRepIds, tiers, ranks, hasCoordinates, q.
+    """ Liệt kê điểm bán/outlet.
 
     Args:
         page (int | Unset):  Default: 1.

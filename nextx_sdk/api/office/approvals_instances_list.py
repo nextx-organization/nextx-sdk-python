@@ -79,13 +79,7 @@ def sync_detailed(
     page_size: int | Unset = 20,
 
 ) -> Response[PagedResultOfApprovalInstanceDto]:
-    """ Hộp đơn (role=mine | todo | acted)
-
-     mine = đơn tôi nộp · todo = đơn đang chờ tôi duyệt · acted = đơn tôi ĐÃ quyết (duyệt/từ chối/chuyển
-    đi), mới trước cũ sau theo thời điểm quyết. Giá trị khác ba giá trị trên trả 400 — không đoán hộ
-    người gọi. Mỗi dòng kèm sẵn definitionName (tên quy trình) và myPendingTaskId (việc đang chờ của
-    người gọi, rỗng nếu không có), nên giao diện không phải gọi chi tiết từng phiếu để dựng nút Duyệt/Từ
-    chối.
+    """ Liệt kê đơn phê duyệt.
 
     Args:
         role (str | Unset):  Default: 'mine'.
@@ -122,13 +116,7 @@ def sync(
     page_size: int | Unset = 20,
 
 ) -> PagedResultOfApprovalInstanceDto | None:
-    """ Hộp đơn (role=mine | todo | acted)
-
-     mine = đơn tôi nộp · todo = đơn đang chờ tôi duyệt · acted = đơn tôi ĐÃ quyết (duyệt/từ chối/chuyển
-    đi), mới trước cũ sau theo thời điểm quyết. Giá trị khác ba giá trị trên trả 400 — không đoán hộ
-    người gọi. Mỗi dòng kèm sẵn definitionName (tên quy trình) và myPendingTaskId (việc đang chờ của
-    người gọi, rỗng nếu không có), nên giao diện không phải gọi chi tiết từng phiếu để dựng nút Duyệt/Từ
-    chối.
+    """ Liệt kê đơn phê duyệt.
 
     Args:
         role (str | Unset):  Default: 'mine'.
@@ -160,13 +148,7 @@ async def asyncio_detailed(
     page_size: int | Unset = 20,
 
 ) -> Response[PagedResultOfApprovalInstanceDto]:
-    """ Hộp đơn (role=mine | todo | acted)
-
-     mine = đơn tôi nộp · todo = đơn đang chờ tôi duyệt · acted = đơn tôi ĐÃ quyết (duyệt/từ chối/chuyển
-    đi), mới trước cũ sau theo thời điểm quyết. Giá trị khác ba giá trị trên trả 400 — không đoán hộ
-    người gọi. Mỗi dòng kèm sẵn definitionName (tên quy trình) và myPendingTaskId (việc đang chờ của
-    người gọi, rỗng nếu không có), nên giao diện không phải gọi chi tiết từng phiếu để dựng nút Duyệt/Từ
-    chối.
+    """ Liệt kê đơn phê duyệt.
 
     Args:
         role (str | Unset):  Default: 'mine'.
@@ -203,13 +185,7 @@ async def asyncio(
     page_size: int | Unset = 20,
 
 ) -> PagedResultOfApprovalInstanceDto | None:
-    """ Hộp đơn (role=mine | todo | acted)
-
-     mine = đơn tôi nộp · todo = đơn đang chờ tôi duyệt · acted = đơn tôi ĐÃ quyết (duyệt/từ chối/chuyển
-    đi), mới trước cũ sau theo thời điểm quyết. Giá trị khác ba giá trị trên trả 400 — không đoán hộ
-    người gọi. Mỗi dòng kèm sẵn definitionName (tên quy trình) và myPendingTaskId (việc đang chờ của
-    người gọi, rỗng nếu không có), nên giao diện không phải gọi chi tiết từng phiếu để dựng nút Duyệt/Từ
-    chối.
+    """ Liệt kê đơn phê duyệt.
 
     Args:
         role (str | Unset):  Default: 'mine'.

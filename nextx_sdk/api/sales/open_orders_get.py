@@ -70,10 +70,8 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[OpenApiOrderStatusDto | ProblemDetails]:
-    """ Tra trạng thái đơn theo mã đơn ngoài
-
-     Trả trạng thái đơn, thanh toán (UNPAID/PARTIAL/PAID, đã trả, còn nợ) và vận chuyển (hãng, mã vận
-    đơn, trạng thái).
+    """ Tra đơn đã đẩy theo mã đơn của bạn: trạng thái đơn, thanh toán (đã trả, còn nợ) và vận chuyển. Chỉ
+    kênh open_api; ngoài giới hạn chi nhánh của API key hoặc khác kênh thì 404 ORDER_NOT_FOUND.
 
     Args:
         external_order_id (str):
@@ -104,10 +102,8 @@ def sync(
     client: AuthenticatedClient | Client,
 
 ) -> OpenApiOrderStatusDto | ProblemDetails | None:
-    """ Tra trạng thái đơn theo mã đơn ngoài
-
-     Trả trạng thái đơn, thanh toán (UNPAID/PARTIAL/PAID, đã trả, còn nợ) và vận chuyển (hãng, mã vận
-    đơn, trạng thái).
+    """ Tra đơn đã đẩy theo mã đơn của bạn: trạng thái đơn, thanh toán (đã trả, còn nợ) và vận chuyển. Chỉ
+    kênh open_api; ngoài giới hạn chi nhánh của API key hoặc khác kênh thì 404 ORDER_NOT_FOUND.
 
     Args:
         external_order_id (str):
@@ -133,10 +129,8 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[OpenApiOrderStatusDto | ProblemDetails]:
-    """ Tra trạng thái đơn theo mã đơn ngoài
-
-     Trả trạng thái đơn, thanh toán (UNPAID/PARTIAL/PAID, đã trả, còn nợ) và vận chuyển (hãng, mã vận
-    đơn, trạng thái).
+    """ Tra đơn đã đẩy theo mã đơn của bạn: trạng thái đơn, thanh toán (đã trả, còn nợ) và vận chuyển. Chỉ
+    kênh open_api; ngoài giới hạn chi nhánh của API key hoặc khác kênh thì 404 ORDER_NOT_FOUND.
 
     Args:
         external_order_id (str):
@@ -167,10 +161,8 @@ async def asyncio(
     client: AuthenticatedClient | Client,
 
 ) -> OpenApiOrderStatusDto | ProblemDetails | None:
-    """ Tra trạng thái đơn theo mã đơn ngoài
-
-     Trả trạng thái đơn, thanh toán (UNPAID/PARTIAL/PAID, đã trả, còn nợ) và vận chuyển (hãng, mã vận
-    đơn, trạng thái).
+    """ Tra đơn đã đẩy theo mã đơn của bạn: trạng thái đơn, thanh toán (đã trả, còn nợ) và vận chuyển. Chỉ
+    kênh open_api; ngoài giới hạn chi nhánh của API key hoặc khác kênh thì 404 ORDER_NOT_FOUND.
 
     Args:
         external_order_id (str):

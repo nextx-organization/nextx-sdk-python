@@ -28,9 +28,13 @@ class SalesOrderPagedDto:
     
 
     items: list[SalesOrderDto] | None | Unset = UNSET
+    """ Danh sách các dòng """
     total_count: int | Unset = UNSET
+    """ Tổng số bản ghi khớp bộ lọc """
     page: int | Unset = UNSET
+    """ Trang cần lấy, bắt đầu từ 1 """
     page_size: int | Unset = UNSET
+    """ Số bản ghi mỗi trang """
     totals: SalesOrderTotalsDto | Unset = UNSET
 
 

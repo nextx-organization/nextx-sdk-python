@@ -71,9 +71,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[OpportunityDetailDto | ProblemDetails]:
-    """ Lấy chi tiết opportunity
-
-     Bao gồm đầy đủ thông tin opportunity, stage, customFields.
+    """ Chi tiết deal.
 
     Args:
         id (UUID):
@@ -104,9 +102,7 @@ def sync(
     client: AuthenticatedClient | Client,
 
 ) -> OpportunityDetailDto | ProblemDetails | None:
-    """ Lấy chi tiết opportunity
-
-     Bao gồm đầy đủ thông tin opportunity, stage, customFields.
+    """ Chi tiết deal.
 
     Args:
         id (UUID):
@@ -132,9 +128,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[OpportunityDetailDto | ProblemDetails]:
-    """ Lấy chi tiết opportunity
-
-     Bao gồm đầy đủ thông tin opportunity, stage, customFields.
+    """ Chi tiết deal.
 
     Args:
         id (UUID):
@@ -165,9 +159,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
 
 ) -> OpportunityDetailDto | ProblemDetails | None:
-    """ Lấy chi tiết opportunity
-
-     Bao gồm đầy đủ thông tin opportunity, stage, customFields.
+    """ Chi tiết deal.
 
     Args:
         id (UUID):

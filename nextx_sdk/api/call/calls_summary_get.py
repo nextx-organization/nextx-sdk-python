@@ -71,9 +71,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[CallSummaryAiDto | ProblemDetails]:
-    """ AI summary + sentiment
-
-     Summary, sentiment, keywords, action items từ Transcription pipeline.
+    """ Bản tóm tắt do AI viết: nội dung chính, cảm xúc, từ khoá và việc cần làm.
 
     Args:
         id (UUID):
@@ -104,9 +102,7 @@ def sync(
     client: AuthenticatedClient | Client,
 
 ) -> CallSummaryAiDto | ProblemDetails | None:
-    """ AI summary + sentiment
-
-     Summary, sentiment, keywords, action items từ Transcription pipeline.
+    """ Bản tóm tắt do AI viết: nội dung chính, cảm xúc, từ khoá và việc cần làm.
 
     Args:
         id (UUID):
@@ -132,9 +128,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[CallSummaryAiDto | ProblemDetails]:
-    """ AI summary + sentiment
-
-     Summary, sentiment, keywords, action items từ Transcription pipeline.
+    """ Bản tóm tắt do AI viết: nội dung chính, cảm xúc, từ khoá và việc cần làm.
 
     Args:
         id (UUID):
@@ -165,9 +159,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
 
 ) -> CallSummaryAiDto | ProblemDetails | None:
-    """ AI summary + sentiment
-
-     Summary, sentiment, keywords, action items từ Transcription pipeline.
+    """ Bản tóm tắt do AI viết: nội dung chính, cảm xúc, từ khoá và việc cần làm.
 
     Args:
         id (UUID):

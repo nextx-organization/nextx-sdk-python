@@ -26,14 +26,23 @@ class ProductUnitConversionDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     unit_id: UUID | Unset = UNSET
+    """ Id đơn vị """
     unit_code: None | str | Unset = UNSET
+    """ Mã đơn vị tính """
     unit_name: None | str | Unset = UNSET
+    """ Tên đơn vị tính """
     conversion_to_base: float | Unset = UNSET
+    """ Một đơn vị này bằng bao nhiêu đơn vị cơ bản """
     is_base: bool | Unset = UNSET
+    """ Là đơn vị cơ bản """
     is_active: bool | Unset = UNSET
+    """ Đang dùng """
     selling_price: float | None | Unset = UNSET
+    """ Giá bán, VND """
     barcode: None | str | Unset = UNSET
+    """ Mã vạch """
 
 
 

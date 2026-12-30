@@ -8,9 +8,9 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
+from ...models.office_update_record_request import OfficeUpdateRecordRequest
 from ...models.problem_details import ProblemDetails
 from ...models.record_update_result import RecordUpdateResult
-from ...models.update_record_request import UpdateRecordRequest
 from ...types import UNSET, Unset
 from typing import cast
 from uuid import UUID
@@ -21,7 +21,7 @@ def _get_kwargs(
     table_id: UUID,
     record_id: UUID,
     *,
-    body: UpdateRecordRequest | Unset = UNSET,
+    body: OfficeUpdateRecordRequest | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
@@ -86,20 +86,15 @@ def sync_detailed(
     record_id: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body: UpdateRecordRequest | Unset = UNSET,
+    body: OfficeUpdateRecordRequest | Unset = UNSET,
 
 ) -> Response[Any | ProblemDetails | RecordUpdateResult]:
-    """ Cập nhật record (merge mặc định; replace=true để ghi đè)
-
-     Gửi kèm `expectedValues` — bản đồ field_id → giá trị mà giao diện ĐANG HIỆN của đúng những ô đang
-    sửa — để bật khoá lạc quan. Ô nào đã bị người khác đổi thì lời gọi trả **409** kèm danh sách ô xung
-    đột và giá trị hiện tại của chúng, và **không ô nào được ghi**. Bỏ trống `expectedValues` thì không
-    kiểm, đúng như nếp cũ — nên client đang chạy không đổi hành vi.
+    """ Sửa record.
 
     Args:
         table_id (UUID):
         record_id (UUID):
-        body (UpdateRecordRequest | Unset):
+        body (OfficeUpdateRecordRequest | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -128,20 +123,15 @@ def sync(
     record_id: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body: UpdateRecordRequest | Unset = UNSET,
+    body: OfficeUpdateRecordRequest | Unset = UNSET,
 
 ) -> Any | ProblemDetails | RecordUpdateResult | None:
-    """ Cập nhật record (merge mặc định; replace=true để ghi đè)
-
-     Gửi kèm `expectedValues` — bản đồ field_id → giá trị mà giao diện ĐANG HIỆN của đúng những ô đang
-    sửa — để bật khoá lạc quan. Ô nào đã bị người khác đổi thì lời gọi trả **409** kèm danh sách ô xung
-    đột và giá trị hiện tại của chúng, và **không ô nào được ghi**. Bỏ trống `expectedValues` thì không
-    kiểm, đúng như nếp cũ — nên client đang chạy không đổi hành vi.
+    """ Sửa record.
 
     Args:
         table_id (UUID):
         record_id (UUID):
-        body (UpdateRecordRequest | Unset):
+        body (OfficeUpdateRecordRequest | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -165,20 +155,15 @@ async def asyncio_detailed(
     record_id: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body: UpdateRecordRequest | Unset = UNSET,
+    body: OfficeUpdateRecordRequest | Unset = UNSET,
 
 ) -> Response[Any | ProblemDetails | RecordUpdateResult]:
-    """ Cập nhật record (merge mặc định; replace=true để ghi đè)
-
-     Gửi kèm `expectedValues` — bản đồ field_id → giá trị mà giao diện ĐANG HIỆN của đúng những ô đang
-    sửa — để bật khoá lạc quan. Ô nào đã bị người khác đổi thì lời gọi trả **409** kèm danh sách ô xung
-    đột và giá trị hiện tại của chúng, và **không ô nào được ghi**. Bỏ trống `expectedValues` thì không
-    kiểm, đúng như nếp cũ — nên client đang chạy không đổi hành vi.
+    """ Sửa record.
 
     Args:
         table_id (UUID):
         record_id (UUID):
-        body (UpdateRecordRequest | Unset):
+        body (OfficeUpdateRecordRequest | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -207,20 +192,15 @@ async def asyncio(
     record_id: UUID,
     *,
     client: AuthenticatedClient | Client,
-    body: UpdateRecordRequest | Unset = UNSET,
+    body: OfficeUpdateRecordRequest | Unset = UNSET,
 
 ) -> Any | ProblemDetails | RecordUpdateResult | None:
-    """ Cập nhật record (merge mặc định; replace=true để ghi đè)
-
-     Gửi kèm `expectedValues` — bản đồ field_id → giá trị mà giao diện ĐANG HIỆN của đúng những ô đang
-    sửa — để bật khoá lạc quan. Ô nào đã bị người khác đổi thì lời gọi trả **409** kèm danh sách ô xung
-    đột và giá trị hiện tại của chúng, và **không ô nào được ghi**. Bỏ trống `expectedValues` thì không
-    kiểm, đúng như nếp cũ — nên client đang chạy không đổi hành vi.
+    """ Sửa record.
 
     Args:
         table_id (UUID):
         record_id (UUID):
-        body (UpdateRecordRequest | Unset):
+        body (OfficeUpdateRecordRequest | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

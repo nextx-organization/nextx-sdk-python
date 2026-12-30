@@ -25,7 +25,9 @@ class ReportPeriodDto:
     
 
     from_: None | str | Unset = UNSET
+    """ Từ ngày """
     to: None | str | Unset = UNSET
+    """ Đến ngày """
 
 
 

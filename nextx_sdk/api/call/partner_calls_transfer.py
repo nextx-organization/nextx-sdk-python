@@ -111,10 +111,8 @@ def sync_detailed(
     body: PartnerTransferRequest | Unset = UNSET,
 
 ) -> Response[PartnerCallDto | ProblemDetails]:
-    """ Chuyển máy
-
-     Chuyển khách sang tổng đài viên khác (toAgent), hàng chờ (toQueueId) hoặc số ngoài (toNumber — chỉ
-    cuộc gọi ra). Gửi đúng một đích.
+    """ Chuyển máy sang tổng đài viên khác, hàng chờ hoặc số ngoài. Gửi đúng một đích; số ngoài chỉ dùng cho
+    cuộc gọi ra.
 
     Args:
         id (UUID):
@@ -148,10 +146,8 @@ def sync(
     body: PartnerTransferRequest | Unset = UNSET,
 
 ) -> PartnerCallDto | ProblemDetails | None:
-    """ Chuyển máy
-
-     Chuyển khách sang tổng đài viên khác (toAgent), hàng chờ (toQueueId) hoặc số ngoài (toNumber — chỉ
-    cuộc gọi ra). Gửi đúng một đích.
+    """ Chuyển máy sang tổng đài viên khác, hàng chờ hoặc số ngoài. Gửi đúng một đích; số ngoài chỉ dùng cho
+    cuộc gọi ra.
 
     Args:
         id (UUID):
@@ -180,10 +176,8 @@ async def asyncio_detailed(
     body: PartnerTransferRequest | Unset = UNSET,
 
 ) -> Response[PartnerCallDto | ProblemDetails]:
-    """ Chuyển máy
-
-     Chuyển khách sang tổng đài viên khác (toAgent), hàng chờ (toQueueId) hoặc số ngoài (toNumber — chỉ
-    cuộc gọi ra). Gửi đúng một đích.
+    """ Chuyển máy sang tổng đài viên khác, hàng chờ hoặc số ngoài. Gửi đúng một đích; số ngoài chỉ dùng cho
+    cuộc gọi ra.
 
     Args:
         id (UUID):
@@ -217,10 +211,8 @@ async def asyncio(
     body: PartnerTransferRequest | Unset = UNSET,
 
 ) -> PartnerCallDto | ProblemDetails | None:
-    """ Chuyển máy
-
-     Chuyển khách sang tổng đài viên khác (toAgent), hàng chờ (toQueueId) hoặc số ngoài (toNumber — chỉ
-    cuộc gọi ra). Gửi đúng một đích.
+    """ Chuyển máy sang tổng đài viên khác, hàng chờ hoặc số ngoài. Gửi đúng một đích; số ngoài chỉ dùng cho
+    cuộc gọi ra.
 
     Args:
         id (UUID):

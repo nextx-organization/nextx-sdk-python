@@ -25,7 +25,9 @@ class ActionItemDto:
     
 
     text: None | str | Unset = UNSET
+    """ Nội dung """
     type_: None | str | Unset = UNSET
+    """ Loại """
 
 
 

@@ -26,10 +26,15 @@ class PartnerAgentDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     user_id: UUID | Unset = UNSET
+    """ Id tài khoản """
     name: None | str | Unset = UNSET
+    """ Tên """
     email: None | str | Unset = UNSET
+    """ Địa chỉ email """
     extension: None | str | Unset = UNSET
+    """ Số máy nhánh """
 
 
 

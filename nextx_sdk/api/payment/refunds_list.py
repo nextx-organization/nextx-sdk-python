@@ -98,7 +98,8 @@ def sync_detailed(
     page_size: int | Unset = 20,
 
 ) -> Response[PagedRefundsResult]:
-    """ 
+    """ Liệt kê hoàn tiền.
+
     Args:
         status (str | Unset):
         from_ (datetime.date | Unset):
@@ -143,7 +144,8 @@ def sync(
     page_size: int | Unset = 20,
 
 ) -> PagedRefundsResult | None:
-    """ 
+    """ Liệt kê hoàn tiền.
+
     Args:
         status (str | Unset):
         from_ (datetime.date | Unset):
@@ -183,7 +185,8 @@ async def asyncio_detailed(
     page_size: int | Unset = 20,
 
 ) -> Response[PagedRefundsResult]:
-    """ 
+    """ Liệt kê hoàn tiền.
+
     Args:
         status (str | Unset):
         from_ (datetime.date | Unset):
@@ -228,7 +231,8 @@ async def asyncio(
     page_size: int | Unset = 20,
 
 ) -> PagedRefundsResult | None:
-    """ 
+    """ Liệt kê hoàn tiền.
+
     Args:
         status (str | Unset):
         from_ (datetime.date | Unset):

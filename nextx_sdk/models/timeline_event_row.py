@@ -27,15 +27,25 @@ class TimelineEventRow:
     
 
     punch_id: None | Unset | UUID = UNSET
+    """ Id lượt chấm trên máy """
     clock_record_id: None | Unset | UUID = UNSET
+    """ Id lượt chấm công """
     at: datetime.datetime | Unset = UNSET
+    """ Thời điểm """
     type_: None | str | Unset = UNSET
+    """ Loại """
     source: None | str | Unset = UNSET
+    """ Nguồn """
     is_manual: bool | Unset = UNSET
+    """ Nhập tay """
     device_name: None | str | Unset = UNSET
+    """ Tên thiết bị """
     credential_type: None | str | Unset = UNSET
+    """ Cách nhận diện: `FACE`, `FINGERPRINT`, `CARD`, `QR_CODE`, `MIFARE` """
     photo_storage_key: None | str | Unset = UNSET
+    """ Khoá ảnh chấm công """
     photo_url: None | str | Unset = UNSET
+    """ Đường dẫn ảnh """
 
 
 

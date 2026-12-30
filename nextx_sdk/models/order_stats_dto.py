@@ -9,7 +9,10 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 from ..types import UNSET, Unset
+from typing import cast
 
+if TYPE_CHECKING:
+  from ..models.order_stats_snapshot_dto import OrderStatsSnapshotDto
 
 
 
@@ -23,52 +26,32 @@ T = TypeVar("T", bound="OrderStatsDto")
 class OrderStatsDto:
     
 
-    pending: int | Unset = UNSET
-    processing: int | Unset = UNSET
-    completed: int | Unset = UNSET
-    cancelled: int | Unset = UNSET
-    total_amount: float | Unset = UNSET
-    paid_amount: float | Unset = UNSET
-    debt_amount: float | Unset = UNSET
+    current: OrderStatsSnapshotDto | Unset = UNSET
+    previous_month: OrderStatsSnapshotDto | Unset = UNSET
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
-        pending = self.pending
+        from ..models.order_stats_snapshot_dto import OrderStatsSnapshotDto # noqa: PLC0415
+        current: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.current, Unset):
+            current = self.current.to_dict()
 
-        processing = self.processing
-
-        completed = self.completed
-
-        cancelled = self.cancelled
-
-        total_amount = self.total_amount
-
-        paid_amount = self.paid_amount
-
-        debt_amount = self.debt_amount
+        previous_month: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.previous_month, Unset):
+            previous_month = self.previous_month.to_dict()
 
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
         })
-        if pending is not UNSET:
-            field_dict["pending"] = pending
-        if processing is not UNSET:
-            field_dict["processing"] = processing
-        if completed is not UNSET:
-            field_dict["completed"] = completed
-        if cancelled is not UNSET:
-            field_dict["cancelled"] = cancelled
-        if total_amount is not UNSET:
-            field_dict["totalAmount"] = total_amount
-        if paid_amount is not UNSET:
-            field_dict["paidAmount"] = paid_amount
-        if debt_amount is not UNSET:
-            field_dict["debtAmount"] = debt_amount
+        if current is not UNSET:
+            field_dict["current"] = current
+        if previous_month is not UNSET:
+            field_dict["previousMonth"] = previous_month
 
         return field_dict
 
@@ -76,29 +59,31 @@ class OrderStatsDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.order_stats_snapshot_dto import OrderStatsSnapshotDto # noqa: PLC0415
         d = dict(src_dict)
-        pending = d.pop("pending", UNSET)
+        _current = d.pop("current", UNSET)
+        current: OrderStatsSnapshotDto | Unset
+        if isinstance(_current,  Unset):
+            current = UNSET
+        else:
+            current = OrderStatsSnapshotDto.from_dict(_current)
 
-        processing = d.pop("processing", UNSET)
 
-        completed = d.pop("completed", UNSET)
 
-        cancelled = d.pop("cancelled", UNSET)
 
-        total_amount = d.pop("totalAmount", UNSET)
+        _previous_month = d.pop("previousMonth", UNSET)
+        previous_month: OrderStatsSnapshotDto | Unset
+        if isinstance(_previous_month,  Unset):
+            previous_month = UNSET
+        else:
+            previous_month = OrderStatsSnapshotDto.from_dict(_previous_month)
 
-        paid_amount = d.pop("paidAmount", UNSET)
 
-        debt_amount = d.pop("debtAmount", UNSET)
+
 
         order_stats_dto = cls(
-            pending=pending,
-            processing=processing,
-            completed=completed,
-            cancelled=cancelled,
-            total_amount=total_amount,
-            paid_amount=paid_amount,
-            debt_amount=debt_amount,
+            current=current,
+            previous_month=previous_month,
         )
 
         return order_stats_dto

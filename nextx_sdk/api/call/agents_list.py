@@ -101,10 +101,7 @@ def sync_detailed(
     search: str | Unset = UNSET,
 
 ) -> Response[AgentListResult]:
-    """ Danh sách agents
-
-     Danh sách có phân trang, kèm trạng thái trực tuyến hiện tại của từng agent. sip_password không trả
-    về.
+    """ Liệt kê tổng đài viên.
 
     Args:
         page_number (int | Unset):  Default: 1.
@@ -150,10 +147,7 @@ def sync(
     search: str | Unset = UNSET,
 
 ) -> AgentListResult | None:
-    """ Danh sách agents
-
-     Danh sách có phân trang, kèm trạng thái trực tuyến hiện tại của từng agent. sip_password không trả
-    về.
+    """ Liệt kê tổng đài viên.
 
     Args:
         page_number (int | Unset):  Default: 1.
@@ -194,10 +188,7 @@ async def asyncio_detailed(
     search: str | Unset = UNSET,
 
 ) -> Response[AgentListResult]:
-    """ Danh sách agents
-
-     Danh sách có phân trang, kèm trạng thái trực tuyến hiện tại của từng agent. sip_password không trả
-    về.
+    """ Liệt kê tổng đài viên.
 
     Args:
         page_number (int | Unset):  Default: 1.
@@ -243,10 +234,7 @@ async def asyncio(
     search: str | Unset = UNSET,
 
 ) -> AgentListResult | None:
-    """ Danh sách agents
-
-     Danh sách có phân trang, kèm trạng thái trực tuyến hiện tại của từng agent. sip_password không trả
-    về.
+    """ Liệt kê tổng đài viên.
 
     Args:
         page_number (int | Unset):  Default: 1.

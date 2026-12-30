@@ -87,11 +87,7 @@ def sync_detailed(
     days: int | Unset = UNSET,
 
 ) -> Response[PagedResultOfEmailCampaignDto]:
-    """ Lấy danh sách email campaigns
-
-     Trả về danh sách phân trang các email campaign trong workspace. Có thể lọc theo status
-    (Draft/Scheduled/Sending/Sent/…), từ khóa và `days` (chỉ lấy chiến dịch có ngày gửi/hẹn/tạo trong N
-    ngày qua).
+    """ Liệt kê chiến dịch email.
 
     Args:
         status (str | Unset):
@@ -134,11 +130,7 @@ def sync(
     days: int | Unset = UNSET,
 
 ) -> PagedResultOfEmailCampaignDto | None:
-    """ Lấy danh sách email campaigns
-
-     Trả về danh sách phân trang các email campaign trong workspace. Có thể lọc theo status
-    (Draft/Scheduled/Sending/Sent/…), từ khóa và `days` (chỉ lấy chiến dịch có ngày gửi/hẹn/tạo trong N
-    ngày qua).
+    """ Liệt kê chiến dịch email.
 
     Args:
         status (str | Unset):
@@ -176,11 +168,7 @@ async def asyncio_detailed(
     days: int | Unset = UNSET,
 
 ) -> Response[PagedResultOfEmailCampaignDto]:
-    """ Lấy danh sách email campaigns
-
-     Trả về danh sách phân trang các email campaign trong workspace. Có thể lọc theo status
-    (Draft/Scheduled/Sending/Sent/…), từ khóa và `days` (chỉ lấy chiến dịch có ngày gửi/hẹn/tạo trong N
-    ngày qua).
+    """ Liệt kê chiến dịch email.
 
     Args:
         status (str | Unset):
@@ -223,11 +211,7 @@ async def asyncio(
     days: int | Unset = UNSET,
 
 ) -> PagedResultOfEmailCampaignDto | None:
-    """ Lấy danh sách email campaigns
-
-     Trả về danh sách phân trang các email campaign trong workspace. Có thể lọc theo status
-    (Draft/Scheduled/Sending/Sent/…), từ khóa và `days` (chỉ lấy chiến dịch có ngày gửi/hẹn/tạo trong N
-    ngày qua).
+    """ Liệt kê chiến dịch email.
 
     Args:
         status (str | Unset):

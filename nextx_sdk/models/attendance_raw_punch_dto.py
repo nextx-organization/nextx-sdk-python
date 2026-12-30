@@ -27,22 +27,39 @@ class AttendanceRawPunchDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     employee_id: None | Unset | UUID = UNSET
+    """ Id nhân viên """
     employee_name: None | str | Unset = UNSET
+    """ Tên nhân viên """
     employee_code: None | str | Unset = UNSET
+    """ Mã nhân viên """
     device_id: None | Unset | UUID = UNSET
+    """ Id thiết bị """
     device_serial: None | str | Unset = UNSET
+    """ Số serial thiết bị """
     device_name: None | str | Unset = UNSET
+    """ Tên thiết bị """
     device_user_id: None | str | Unset = UNSET
+    """ Mã người dùng trên máy """
     punched_at: datetime.datetime | Unset = UNSET
+    """ Chấm lúc """
     credential_type: None | str | Unset = UNSET
+    """ Cách nhận diện: `FACE`, `FINGERPRINT`, `CARD`, `QR_CODE`, `MIFARE` """
     ingest_source: None | str | Unset = UNSET
+    """ Lượt chấm đến từ đâu """
     process_status: None | str | Unset = UNSET
+    """ Trạng thái xử lý """
     process_error: None | str | Unset = UNSET
+    """ Lỗi xử lý """
     photo_storage_key: None | str | Unset = UNSET
+    """ Khoá ảnh chấm công """
     photo_url: None | str | Unset = UNSET
+    """ Đường dẫn ảnh """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
     master_punch_id: None | Unset | UUID = UNSET
+    """ Id lượt chấm gốc """
 
 
 

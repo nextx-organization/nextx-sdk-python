@@ -128,10 +128,7 @@ def sync_detailed(
     total_lte: float | Unset = UNSET,
 
 ) -> Response[PagedResultOfQuotationSummaryDto]:
-    """ Lấy danh sách báo giá
-
-     Trả về danh sách báo giá phân trang. Hỗ trợ lọc theo status, contact, opportunity, assignee, ngày
-    tạo, khoảng tổng tiền (totalGte/totalLte — VND), và tìm kiếm theo code/tiêu đề.
+    """ Danh sách báo giá, lọc theo trạng thái, khách, cơ hội, ngày và khoảng tổng tiền.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -192,10 +189,7 @@ def sync(
     total_lte: float | Unset = UNSET,
 
 ) -> PagedResultOfQuotationSummaryDto | None:
-    """ Lấy danh sách báo giá
-
-     Trả về danh sách báo giá phân trang. Hỗ trợ lọc theo status, contact, opportunity, assignee, ngày
-    tạo, khoảng tổng tiền (totalGte/totalLte — VND), và tìm kiếm theo code/tiêu đề.
+    """ Danh sách báo giá, lọc theo trạng thái, khách, cơ hội, ngày và khoảng tổng tiền.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -251,10 +245,7 @@ async def asyncio_detailed(
     total_lte: float | Unset = UNSET,
 
 ) -> Response[PagedResultOfQuotationSummaryDto]:
-    """ Lấy danh sách báo giá
-
-     Trả về danh sách báo giá phân trang. Hỗ trợ lọc theo status, contact, opportunity, assignee, ngày
-    tạo, khoảng tổng tiền (totalGte/totalLte — VND), và tìm kiếm theo code/tiêu đề.
+    """ Danh sách báo giá, lọc theo trạng thái, khách, cơ hội, ngày và khoảng tổng tiền.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -315,10 +306,7 @@ async def asyncio(
     total_lte: float | Unset = UNSET,
 
 ) -> PagedResultOfQuotationSummaryDto | None:
-    """ Lấy danh sách báo giá
-
-     Trả về danh sách báo giá phân trang. Hỗ trợ lọc theo status, contact, opportunity, assignee, ngày
-    tạo, khoảng tổng tiền (totalGte/totalLte — VND), và tìm kiếm theo code/tiêu đề.
+    """ Danh sách báo giá, lọc theo trạng thái, khách, cơ hội, ngày và khoảng tổng tiền.
 
     Args:
         page (int | Unset):  Default: 1.

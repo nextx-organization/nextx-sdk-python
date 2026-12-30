@@ -90,10 +90,7 @@ def sync_detailed(
     provider_config_id: UUID | Unset = UNSET,
 
 ) -> Response[list[SeriesDto]]:
-    """ Lấy danh sách ký hiệu hóa đơn
-
-     Lọc theo tài khoản HĐĐT (providerConfigId) và/hoặc provider — cả hai tùy chọn. Trả về cả active và
-    inactive.
+    """ Liệt kê dải/ký hiệu hoá đơn.
 
     Args:
         provider_code (SeriesListProviderCode | Unset):
@@ -127,10 +124,7 @@ def sync(
     provider_config_id: UUID | Unset = UNSET,
 
 ) -> list[SeriesDto] | None:
-    """ Lấy danh sách ký hiệu hóa đơn
-
-     Lọc theo tài khoản HĐĐT (providerConfigId) và/hoặc provider — cả hai tùy chọn. Trả về cả active và
-    inactive.
+    """ Liệt kê dải/ký hiệu hoá đơn.
 
     Args:
         provider_code (SeriesListProviderCode | Unset):
@@ -159,10 +153,7 @@ async def asyncio_detailed(
     provider_config_id: UUID | Unset = UNSET,
 
 ) -> Response[list[SeriesDto]]:
-    """ Lấy danh sách ký hiệu hóa đơn
-
-     Lọc theo tài khoản HĐĐT (providerConfigId) và/hoặc provider — cả hai tùy chọn. Trả về cả active và
-    inactive.
+    """ Liệt kê dải/ký hiệu hoá đơn.
 
     Args:
         provider_code (SeriesListProviderCode | Unset):
@@ -196,10 +187,7 @@ async def asyncio(
     provider_config_id: UUID | Unset = UNSET,
 
 ) -> list[SeriesDto] | None:
-    """ Lấy danh sách ký hiệu hóa đơn
-
-     Lọc theo tài khoản HĐĐT (providerConfigId) và/hoặc provider — cả hai tùy chọn. Trả về cả active và
-    inactive.
+    """ Liệt kê dải/ký hiệu hoá đơn.
 
     Args:
         provider_code (SeriesListProviderCode | Unset):

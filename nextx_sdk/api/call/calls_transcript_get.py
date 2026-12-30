@@ -71,9 +71,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[CallTranscriptDto | ProblemDetails]:
-    """ Transcript STT
-
-     Transcript segments từ Whisper pipeline. Nếu chưa completed trả segments rỗng.
+    """ Lời thoại của cuộc gọi theo từng đoạn. Chưa xử lý xong thì danh sách đoạn rỗng.
 
     Args:
         id (UUID):
@@ -104,9 +102,7 @@ def sync(
     client: AuthenticatedClient | Client,
 
 ) -> CallTranscriptDto | ProblemDetails | None:
-    """ Transcript STT
-
-     Transcript segments từ Whisper pipeline. Nếu chưa completed trả segments rỗng.
+    """ Lời thoại của cuộc gọi theo từng đoạn. Chưa xử lý xong thì danh sách đoạn rỗng.
 
     Args:
         id (UUID):
@@ -132,9 +128,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[CallTranscriptDto | ProblemDetails]:
-    """ Transcript STT
-
-     Transcript segments từ Whisper pipeline. Nếu chưa completed trả segments rỗng.
+    """ Lời thoại của cuộc gọi theo từng đoạn. Chưa xử lý xong thì danh sách đoạn rỗng.
 
     Args:
         id (UUID):
@@ -165,9 +159,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
 
 ) -> CallTranscriptDto | ProblemDetails | None:
-    """ Transcript STT
-
-     Transcript segments từ Whisper pipeline. Nếu chưa completed trả segments rỗng.
+    """ Lời thoại của cuộc gọi theo từng đoạn. Chưa xử lý xong thì danh sách đoạn rỗng.
 
     Args:
         id (UUID):

@@ -24,10 +24,15 @@ class ProductStatsDto:
     
 
     total_products: int | Unset = UNSET
+    """ Tổng số sản phẩm """
     active_products: int | Unset = UNSET
+    """ Số sản phẩm đang bán """
     variant_products: int | Unset = UNSET
+    """ Số sản phẩm có biến thể """
     low_stock_products: int | Unset = UNSET
+    """ Số sản phẩm sắp hết """
     total_quantity: float | Unset = UNSET
+    """ Tổng số lượng """
 
 
 

@@ -26,13 +26,21 @@ class StockForecastDto:
     
 
     product_id: UUID | Unset = UNSET
+    """ Id sản phẩm """
     product_code: None | str | Unset = UNSET
+    """ Mã sản phẩm """
     product_name: None | str | Unset = UNSET
+    """ Tên sản phẩm """
     image_url: None | str | Unset = UNSET
+    """ Đường dẫn ảnh """
     current_stock: float | Unset = UNSET
+    """ Tồn hiện tại """
     avg_daily_sales: float | Unset = UNSET
+    """ Bán trung bình mỗi ngày """
     days_until_stockout: int | None | Unset = UNSET
+    """ Số ngày đến khi hết hàng """
     stock_status: None | str | Unset = UNSET
+    """ Tình trạng tồn """
 
 
 

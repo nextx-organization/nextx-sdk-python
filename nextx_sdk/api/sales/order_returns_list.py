@@ -32,6 +32,7 @@ def _get_kwargs(
     crm_contact_id: UUID | Unset = UNSET,
     outlet_id: UUID | Unset = UNSET,
     refund_bank_account_id: UUID | Unset = UNSET,
+    source_codes: list[str] | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -89,6 +90,13 @@ def _get_kwargs(
         json_refund_bank_account_id = str(refund_bank_account_id)
     params["refundBankAccountId"] = json_refund_bank_account_id
 
+    json_source_codes: list[str] | Unset = UNSET
+    if not isinstance(source_codes, Unset):
+        json_source_codes = source_codes
+
+
+    params["sourceCodes"] = json_source_codes
+
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -144,13 +152,10 @@ def sync_detailed(
     crm_contact_id: UUID | Unset = UNSET,
     outlet_id: UUID | Unset = UNSET,
     refund_bank_account_id: UUID | Unset = UNSET,
+    source_codes: list[str] | Unset = UNSET,
 
 ) -> Response[OrderReturnListResult]:
-    """ Danh sách đơn hoàn trả
-
-     Filter: status, orderId, returnType, branchId, date range, reason (lý do trả hàng — so khớp chính
-    xác), crmContactId, outletId (match cả phiếu tự ghi lẫn phiếu suy từ đơn gốc). Tìm kiếm theo mã
-    phiếu hoàn.
+    """ Liệt kê phiếu trả hàng. Cần scope sales.customer_returns.view.
 
     Args:
         status (str | Unset):
@@ -167,6 +172,7 @@ def sync_detailed(
         crm_contact_id (UUID | Unset):
         outlet_id (UUID | Unset):
         refund_bank_account_id (UUID | Unset):
+        source_codes (list[str] | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -192,6 +198,7 @@ sort_by=sort_by,
 crm_contact_id=crm_contact_id,
 outlet_id=outlet_id,
 refund_bank_account_id=refund_bank_account_id,
+source_codes=source_codes,
 
     )
 
@@ -218,13 +225,10 @@ def sync(
     crm_contact_id: UUID | Unset = UNSET,
     outlet_id: UUID | Unset = UNSET,
     refund_bank_account_id: UUID | Unset = UNSET,
+    source_codes: list[str] | Unset = UNSET,
 
 ) -> OrderReturnListResult | None:
-    """ Danh sách đơn hoàn trả
-
-     Filter: status, orderId, returnType, branchId, date range, reason (lý do trả hàng — so khớp chính
-    xác), crmContactId, outletId (match cả phiếu tự ghi lẫn phiếu suy từ đơn gốc). Tìm kiếm theo mã
-    phiếu hoàn.
+    """ Liệt kê phiếu trả hàng. Cần scope sales.customer_returns.view.
 
     Args:
         status (str | Unset):
@@ -241,6 +245,7 @@ def sync(
         crm_contact_id (UUID | Unset):
         outlet_id (UUID | Unset):
         refund_bank_account_id (UUID | Unset):
+        source_codes (list[str] | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -267,6 +272,7 @@ sort_by=sort_by,
 crm_contact_id=crm_contact_id,
 outlet_id=outlet_id,
 refund_bank_account_id=refund_bank_account_id,
+source_codes=source_codes,
 
     ).parsed
 
@@ -287,13 +293,10 @@ async def asyncio_detailed(
     crm_contact_id: UUID | Unset = UNSET,
     outlet_id: UUID | Unset = UNSET,
     refund_bank_account_id: UUID | Unset = UNSET,
+    source_codes: list[str] | Unset = UNSET,
 
 ) -> Response[OrderReturnListResult]:
-    """ Danh sách đơn hoàn trả
-
-     Filter: status, orderId, returnType, branchId, date range, reason (lý do trả hàng — so khớp chính
-    xác), crmContactId, outletId (match cả phiếu tự ghi lẫn phiếu suy từ đơn gốc). Tìm kiếm theo mã
-    phiếu hoàn.
+    """ Liệt kê phiếu trả hàng. Cần scope sales.customer_returns.view.
 
     Args:
         status (str | Unset):
@@ -310,6 +313,7 @@ async def asyncio_detailed(
         crm_contact_id (UUID | Unset):
         outlet_id (UUID | Unset):
         refund_bank_account_id (UUID | Unset):
+        source_codes (list[str] | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -335,6 +339,7 @@ sort_by=sort_by,
 crm_contact_id=crm_contact_id,
 outlet_id=outlet_id,
 refund_bank_account_id=refund_bank_account_id,
+source_codes=source_codes,
 
     )
 
@@ -361,13 +366,10 @@ async def asyncio(
     crm_contact_id: UUID | Unset = UNSET,
     outlet_id: UUID | Unset = UNSET,
     refund_bank_account_id: UUID | Unset = UNSET,
+    source_codes: list[str] | Unset = UNSET,
 
 ) -> OrderReturnListResult | None:
-    """ Danh sách đơn hoàn trả
-
-     Filter: status, orderId, returnType, branchId, date range, reason (lý do trả hàng — so khớp chính
-    xác), crmContactId, outletId (match cả phiếu tự ghi lẫn phiếu suy từ đơn gốc). Tìm kiếm theo mã
-    phiếu hoàn.
+    """ Liệt kê phiếu trả hàng. Cần scope sales.customer_returns.view.
 
     Args:
         status (str | Unset):
@@ -384,6 +386,7 @@ async def asyncio(
         crm_contact_id (UUID | Unset):
         outlet_id (UUID | Unset):
         refund_bank_account_id (UUID | Unset):
+        source_codes (list[str] | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -410,5 +413,6 @@ sort_by=sort_by,
 crm_contact_id=crm_contact_id,
 outlet_id=outlet_id,
 refund_bank_account_id=refund_bank_account_id,
+source_codes=source_codes,
 
     )).parsed

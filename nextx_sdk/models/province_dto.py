@@ -25,8 +25,11 @@ class ProvinceDto:
     
 
     code: None | str | Unset = UNSET
+    """ Mã """
     name: None | str | Unset = UNSET
+    """ Tên """
     name_en: None | str | Unset = UNSET
+    """ Tên tiếng Anh """
 
 
 

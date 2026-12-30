@@ -25,15 +25,25 @@ class OrderListOutletInfoDto:
     
 
     code: None | str | Unset = UNSET
+    """ Mã """
     name: None | str | Unset = UNSET
+    """ Tên """
     owner_name: None | str | Unset = UNSET
+    """ Tên người phụ trách """
     owner_phone: None | str | Unset = UNSET
+    """ Số điện thoại chủ """
     address: None | str | Unset = UNSET
+    """ Địa chỉ """
     channel_code: None | str | Unset = UNSET
+    """ Mã kênh bán """
     tier: None | str | Unset = UNSET
+    """ Hạng """
     rep_names: None | str | Unset = UNSET
+    """ Tên các nhân viên bán """
     route_names: None | str | Unset = UNSET
+    """ Tên các tuyến """
     tax_code: None | str | Unset = UNSET
+    """ Mã số thuế """
 
 
 

@@ -28,19 +28,34 @@ T = TypeVar("T", bound="CreateTaskRequest")
 class CreateTaskRequest:
     
 
-    title: None | str | Unset = UNSET
+    title: None | str
+    """ Tiêu đề """
+    status: None | str
+    """ Trạng thái """
+    priority: None | str
+    """ Mức ưu tiên """
     description: None | str | Unset = UNSET
-    status: None | str | Unset = UNSET
-    priority: None | str | Unset = UNSET
+    """ Mô tả """
     start_date: datetime.date | None | Unset = UNSET
+    """ Ngày bắt đầu """
     due_date: datetime.date | None | Unset = UNSET
+    """ Ngày đến hạn """
     assignee_id: None | Unset | UUID = UNSET
+    """ Id người được giao """
     contact_id: None | Unset | UUID = UNSET
+    """ Id khách hàng trong CRM """
     opportunity_id: None | Unset | UUID = UNSET
+    """ Id cơ hội bán hàng """
     ticket_id: None | Unset | UUID = UNSET
+    """ Id phiếu hỗ trợ """
     parent_task_id: None | Unset | UUID = UNSET
+    """ Id việc cha """
     custom_fields: CreateTaskRequestCustomFieldsType0 | None | Unset = UNSET
+    """ Giá trị các trường tuỳ chỉnh, dạng mã trường và giá trị """
     remind_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm nhắc """
+    task_kind: None | str | Unset = UNSET
+    """ Mã loại việc lấy từ cài đặt loại việc; chuỗi rỗng là bỏ loại """
 
 
 
@@ -48,29 +63,20 @@ class CreateTaskRequest:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.create_task_request_custom_fields_type_0 import CreateTaskRequestCustomFieldsType0 # noqa: PLC0415
-        title: None | str | Unset
-        if isinstance(self.title, Unset):
-            title = UNSET
-        else:
-            title = self.title
+        title: None | str
+        title = self.title
+
+        status: None | str
+        status = self.status
+
+        priority: None | str
+        priority = self.priority
 
         description: None | str | Unset
         if isinstance(self.description, Unset):
             description = UNSET
         else:
             description = self.description
-
-        status: None | str | Unset
-        if isinstance(self.status, Unset):
-            status = UNSET
-        else:
-            status = self.status
-
-        priority: None | str | Unset
-        if isinstance(self.priority, Unset):
-            priority = UNSET
-        else:
-            priority = self.priority
 
         start_date: None | str | Unset
         if isinstance(self.start_date, Unset):
@@ -144,19 +150,22 @@ class CreateTaskRequest:
         else:
             remind_at = self.remind_at
 
+        task_kind: None | str | Unset
+        if isinstance(self.task_kind, Unset):
+            task_kind = UNSET
+        else:
+            task_kind = self.task_kind
+
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
+            "title": title,
+            "status": status,
+            "priority": priority,
         })
-        if title is not UNSET:
-            field_dict["title"] = title
         if description is not UNSET:
             field_dict["description"] = description
-        if status is not UNSET:
-            field_dict["status"] = status
-        if priority is not UNSET:
-            field_dict["priority"] = priority
         if start_date is not UNSET:
             field_dict["startDate"] = start_date
         if due_date is not UNSET:
@@ -175,6 +184,8 @@ class CreateTaskRequest:
             field_dict["customFields"] = custom_fields
         if remind_at is not UNSET:
             field_dict["remindAt"] = remind_at
+        if task_kind is not UNSET:
+            field_dict["taskKind"] = task_kind
 
         return field_dict
 
@@ -184,14 +195,28 @@ class CreateTaskRequest:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.create_task_request_custom_fields_type_0 import CreateTaskRequestCustomFieldsType0 # noqa: PLC0415
         d = dict(src_dict)
-        def _parse_title(data: object) -> None | str | Unset:
+        def _parse_title(data: object) -> None | str:
             if data is None:
                 return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
+            return cast(None | str, data)
 
-        title = _parse_title(d.pop("title", UNSET))
+        title = _parse_title(d.pop("title"))
+
+
+        def _parse_status(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        status = _parse_status(d.pop("status"))
+
+
+        def _parse_priority(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        priority = _parse_priority(d.pop("priority"))
 
 
         def _parse_description(data: object) -> None | str | Unset:
@@ -202,26 +227,6 @@ class CreateTaskRequest:
             return cast(None | str | Unset, data)
 
         description = _parse_description(d.pop("description", UNSET))
-
-
-        def _parse_status(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        status = _parse_status(d.pop("status", UNSET))
-
-
-        def _parse_priority(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        priority = _parse_priority(d.pop("priority", UNSET))
 
 
         def _parse_start_date(data: object) -> datetime.date | None | Unset:
@@ -404,11 +409,21 @@ class CreateTaskRequest:
         remind_at = _parse_remind_at(d.pop("remindAt", UNSET))
 
 
+        def _parse_task_kind(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        task_kind = _parse_task_kind(d.pop("taskKind", UNSET))
+
+
         create_task_request = cls(
             title=title,
-            description=description,
             status=status,
             priority=priority,
+            description=description,
             start_date=start_date,
             due_date=due_date,
             assignee_id=assignee_id,
@@ -418,6 +433,7 @@ class CreateTaskRequest:
             parent_task_id=parent_task_id,
             custom_fields=custom_fields,
             remind_at=remind_at,
+            task_kind=task_kind,
         )
 
         return create_task_request

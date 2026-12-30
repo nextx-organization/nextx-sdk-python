@@ -29,10 +29,15 @@ class CallTranscriptDto:
     
 
     call_id: UUID | Unset = UNSET
+    """ Id cuộc gọi """
     transcript_status: None | str | Unset = UNSET
+    """ Trạng thái chuyển lời nói thành chữ """
     segments: list[TranscriptSegmentDto] | None | Unset = UNSET
+    """ Các đoạn """
     completed_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm hoàn tất """
     analysis_status: None | str | Unset = UNSET
+    """ Trạng thái phân tích """
 
 
 

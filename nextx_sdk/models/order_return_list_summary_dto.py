@@ -24,7 +24,9 @@ class OrderReturnListSummaryDto:
     
 
     total_refund: float | Unset = UNSET
+    """ Tổng tiền hoàn, VND """
     total_grand_total: float | Unset = UNSET
+    """ Tổng giá trị, VND """
 
 
 

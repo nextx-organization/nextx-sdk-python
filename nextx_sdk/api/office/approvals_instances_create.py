@@ -67,7 +67,7 @@ def sync_detailed(
     body: CreateInstanceRequest | Unset = UNSET,
 
 ) -> Response[Any]:
-    """ Nộp đơn (tạo instance)
+    """ Tạo đơn phê duyệt từ mẫu.
 
     Args:
         body (CreateInstanceRequest | Unset):
@@ -99,7 +99,7 @@ async def asyncio_detailed(
     body: CreateInstanceRequest | Unset = UNSET,
 
 ) -> Response[Any]:
-    """ Nộp đơn (tạo instance)
+    """ Tạo đơn phê duyệt từ mẫu.
 
     Args:
         body (CreateInstanceRequest | Unset):

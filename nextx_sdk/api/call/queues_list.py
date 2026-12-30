@@ -83,9 +83,7 @@ def sync_detailed(
     page_size: int | Unset = 20,
 
 ) -> Response[QueueListResult]:
-    """ Danh sách queues
-
-     Danh sách có phân trang, kèm agentCount và activeCallers (số người đang gọi, làm mới mỗi 5 giây).
+    """ Liệt kê hàng đợi cuộc gọi.
 
     Args:
         is_active (bool | Unset):
@@ -125,9 +123,7 @@ def sync(
     page_size: int | Unset = 20,
 
 ) -> QueueListResult | None:
-    """ Danh sách queues
-
-     Danh sách có phân trang, kèm agentCount và activeCallers (số người đang gọi, làm mới mỗi 5 giây).
+    """ Liệt kê hàng đợi cuộc gọi.
 
     Args:
         is_active (bool | Unset):
@@ -162,9 +158,7 @@ async def asyncio_detailed(
     page_size: int | Unset = 20,
 
 ) -> Response[QueueListResult]:
-    """ Danh sách queues
-
-     Danh sách có phân trang, kèm agentCount và activeCallers (số người đang gọi, làm mới mỗi 5 giây).
+    """ Liệt kê hàng đợi cuộc gọi.
 
     Args:
         is_active (bool | Unset):
@@ -204,9 +198,7 @@ async def asyncio(
     page_size: int | Unset = 20,
 
 ) -> QueueListResult | None:
-    """ Danh sách queues
-
-     Danh sách có phân trang, kèm agentCount và activeCallers (số người đang gọi, làm mới mỗi 5 giây).
+    """ Liệt kê hàng đợi cuộc gọi.
 
     Args:
         is_active (bool | Unset):

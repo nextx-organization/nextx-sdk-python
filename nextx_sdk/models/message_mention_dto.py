@@ -25,9 +25,13 @@ class MessageMentionDto:
     
 
     uid: None | str | Unset = UNSET
+    """ Id người được nhắc tên trên kênh chat """
     offset: int | Unset = UNSET
+    """ Vị trí bắt đầu của đoạn được nhắc tên """
     length: int | Unset = UNSET
+    """ Độ dài đoạn được nhắc tên, số ký tự """
     name: None | str | Unset = UNSET
+    """ Tên """
 
 
 

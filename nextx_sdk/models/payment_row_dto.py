@@ -24,19 +24,18 @@ T = TypeVar("T", bound="PaymentRowDto")
 class PaymentRowDto:
     
 
-    method: None | str | Unset = UNSET
+    method: None | str
+    """ Cách thanh toán """
     amount: float | Unset = UNSET
+    """ Số tiền, VND """
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
-        method: None | str | Unset
-        if isinstance(self.method, Unset):
-            method = UNSET
-        else:
-            method = self.method
+        method: None | str
+        method = self.method
 
         amount = self.amount
 
@@ -44,9 +43,8 @@ class PaymentRowDto:
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
+            "method": method,
         })
-        if method is not UNSET:
-            field_dict["method"] = method
         if amount is not UNSET:
             field_dict["amount"] = amount
 
@@ -57,14 +55,12 @@ class PaymentRowDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        def _parse_method(data: object) -> None | str | Unset:
+        def _parse_method(data: object) -> None | str:
             if data is None:
                 return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
+            return cast(None | str, data)
 
-        method = _parse_method(d.pop("method", UNSET))
+        method = _parse_method(d.pop("method"))
 
 
         amount = d.pop("amount", UNSET)

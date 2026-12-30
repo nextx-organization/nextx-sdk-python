@@ -25,10 +25,15 @@ class ProblemDetails:
     
 
     type_: None | str | Unset = UNSET
+    """ Loại """
     title: None | str | Unset = UNSET
+    """ Tiêu đề """
     status: int | None | Unset = UNSET
+    """ Trạng thái """
     detail: None | str | Unset = UNSET
+    """ Chi tiết """
     instance: None | str | Unset = UNSET
+    """ Phiếu duyệt """
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 

@@ -29,38 +29,71 @@ class CustomerListDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     customer_code: None | str | Unset = UNSET
+    """ Mã khách hàng """
     crm_contact_id: UUID | Unset = UNSET
+    """ Id khách hàng trong CRM """
     full_name: None | str | Unset = UNSET
+    """ Họ và tên """
     phone: None | str | Unset = UNSET
+    """ Số điện thoại """
     email: None | str | Unset = UNSET
+    """ Địa chỉ email """
     customer_type: None | str | Unset = UNSET
+    """ Loại khách """
     customer_group_id: None | Unset | UUID = UNSET
+    """ Id nhóm khách """
     customer_group_name: None | str | Unset = UNSET
+    """ Tên nhóm khách """
     status: None | str | Unset = UNSET
+    """ Trạng thái """
     total_debt: float | Unset = UNSET
+    """ Tổng nợ, VND """
     debt_limit: float | Unset = UNSET
+    """ Hạn mức nợ, VND """
     total_orders: int | Unset = UNSET
+    """ Tổng số đơn """
     total_revenue: float | Unset = UNSET
+    """ Tổng doanh thu, VND """
     total_purchase: float | Unset = UNSET
+    """ Tổng tiền mua, VND """
     last_order_at: datetime.datetime | None | Unset = UNSET
+    """ Đơn gần nhất lúc """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
     avatar_key: None | str | Unset = UNSET
+    """ Khoá tệp ảnh đại diện đã tải lên """
     avatar_url: None | str | Unset = UNSET
+    """ Đường dẫn ảnh đại diện """
     price_list_id_override: None | Unset | UUID = UNSET
+    """ Id bảng giá riêng của khách """
     total_points: int | Unset = UNSET
+    """ Tổng điểm """
     gym_member_code: None | str | Unset = UNSET
+    """ Mã hội viên phòng tập """
     assigned_to: None | Unset | UUID = UNSET
+    """ Id người phụ trách """
     assigned_to_name: None | str | Unset = UNSET
+    """ Tên người phụ trách """
     custom_fields: CustomerListDtoCustomFieldsType0 | None | Unset = UNSET
+    """ Giá trị các trường tuỳ chỉnh, dạng mã trường và giá trị """
     notes: None | str | Unset = UNSET
+    """ Ghi chú """
     debt_days: int | None | Unset = UNSET
+    """ Số ngày nợ """
     linked_supplier_id: None | Unset | UUID = UNSET
+    """ Id nhà cung cấp cùng đối tác """
     address: None | str | Unset = UNSET
+    """ Địa chỉ """
     advance_remaining: float | Unset = UNSET
+    """ Tiền trả trước còn lại, VND """
     net_debt: float | Unset = UNSET
+    """ Nợ sau khi trừ tiền trả trước, VND """
     branch_id: None | Unset | UUID = UNSET
+    """ Id chi nhánh """
     invoice_name: None | str | Unset = UNSET
+    """ Tên trên hoá đơn """
 
 
 

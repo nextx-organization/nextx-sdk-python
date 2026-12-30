@@ -27,25 +27,45 @@ class PaymentSubscriptionDto:
     
 
     subscription_id: UUID | Unset = UNSET
+    """ Id gói đã đăng ký """
     reference_type: None | str | Unset = UNSET
+    """ Loại chứng từ liên quan """
     reference_id: UUID | Unset = UNSET
+    """ Id chứng từ liên quan """
     payer_type: None | str | Unset = UNSET
+    """ Loại người trả tiền """
     payer_id: UUID | Unset = UNSET
+    """ Id người trả tiền """
     provider_code: None | str | Unset = UNSET
+    """ Mã nhà cung cấp dịch vụ """
     amount: int | Unset = UNSET
+    """ Số tiền, VND """
     currency: None | str | Unset = UNSET
+    """ Loại tiền """
     billing_period: None | str | Unset = UNSET
+    """ Chu kỳ thu tiền """
     renewal_model: None | str | Unset = UNSET
+    """ Cách gia hạn """
     status: None | str | Unset = UNSET
+    """ Trạng thái """
     current_period_start: datetime.datetime | Unset = UNSET
+    """ Kỳ hiện tại bắt đầu """
     current_period_end: datetime.datetime | Unset = UNSET
+    """ Kỳ hiện tại kết thúc """
     next_billing_date: datetime.datetime | Unset = UNSET
+    """ Ngày thu kế tiếp """
     reminder_days_before: int | Unset = UNSET
+    """ Nhắc trước bao nhiêu ngày """
     grace_period_days: int | Unset = UNSET
+    """ Số ngày gia hạn thêm """
     reminder_sent_at: datetime.datetime | None | Unset = UNSET
+    """ Đã nhắc lúc """
     suspended_at: datetime.datetime | None | Unset = UNSET
+    """ Tạm ngừng lúc """
     cancelled_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm huỷ """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
 
 
 

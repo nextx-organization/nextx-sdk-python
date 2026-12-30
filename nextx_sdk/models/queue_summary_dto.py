@@ -27,19 +27,33 @@ class QueueSummaryDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     name: None | str | Unset = UNSET
+    """ Tên """
     type_: None | str | Unset = UNSET
+    """ Loại """
     strategy: None | str | Unset = UNSET
+    """ Cách chia cuộc gọi """
     max_wait_sec: int | Unset = UNSET
+    """ Thời gian chờ tối đa, giây """
     ring_timeout_sec: int | Unset = UNSET
+    """ Số giây đổ chuông mỗi nhân viên """
     overflow_action: None | str | Unset = UNSET
+    """ Cách xử lý khi quá tải """
     service_level_threshold_sec: int | Unset = UNSET
+    """ Ngưỡng nghe máy đúng hạn, giây """
     service_level_target: float | Unset = UNSET
+    """ Mục tiêu phục vụ, % """
     is_active: bool | Unset = UNSET
+    """ Đang dùng """
     agent_count: int | Unset = UNSET
+    """ Số nhân viên """
     active_callers: int | Unset = UNSET
+    """ Số khách đang chờ """
     in_use: bool | Unset = UNSET
+    """ Đang được dùng """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
 
 
 

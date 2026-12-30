@@ -27,16 +27,29 @@ class ApprovalInstanceDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     definition_id: UUID | Unset = UNSET
+    """ Id quy trình """
     definition_code: None | str | Unset = UNSET
+    """ Mã quy trình duyệt """
     applicant_id: UUID | Unset = UNSET
+    """ Id người gửi phiếu """
     status: None | str | Unset = UNSET
+    """ Trạng thái """
     form_value: None | str | Unset = UNSET
+    """ Nội dung phiếu duyệt, dạng mã ô và giá trị """
     current_node_id: None | Unset | UUID = UNSET
+    """ Id bước hiện tại """
     enrollment_id: None | Unset | UUID = UNSET
+    """ Id lượt tham gia """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
     definition_name: None | str | Unset = UNSET
+    """ Tên quy trình """
     my_pending_task_id: None | Unset | UUID = UNSET
+    """ Id việc duyệt đang chờ bạn """
+    allow_self_approval: bool | Unset = UNSET
+    """ Cho người gửi tự duyệt """
 
 
 
@@ -107,6 +120,8 @@ class ApprovalInstanceDto:
         else:
             my_pending_task_id = self.my_pending_task_id
 
+        allow_self_approval = self.allow_self_approval
+
 
         field_dict: dict[str, Any] = {}
 
@@ -134,6 +149,8 @@ class ApprovalInstanceDto:
             field_dict["definitionName"] = definition_name
         if my_pending_task_id is not UNSET:
             field_dict["myPendingTaskId"] = my_pending_task_id
+        if allow_self_approval is not UNSET:
+            field_dict["allowSelfApproval"] = allow_self_approval
 
         return field_dict
 
@@ -282,6 +299,8 @@ class ApprovalInstanceDto:
         my_pending_task_id = _parse_my_pending_task_id(d.pop("myPendingTaskId", UNSET))
 
 
+        allow_self_approval = d.pop("allowSelfApproval", UNSET)
+
         approval_instance_dto = cls(
             id=id,
             definition_id=definition_id,
@@ -294,6 +313,7 @@ class ApprovalInstanceDto:
             created_at=created_at,
             definition_name=definition_name,
             my_pending_task_id=my_pending_task_id,
+            allow_self_approval=allow_self_approval,
         )
 
         return approval_instance_dto

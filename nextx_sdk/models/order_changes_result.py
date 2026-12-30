@@ -27,8 +27,11 @@ class OrderChangesResult:
     
 
     items: list[OrderChangeDto] | None | Unset = UNSET
+    """ Các dòng hàng """
     next_cursor: None | str | Unset = UNSET
+    """ Dấu trang để lấy phần kế tiếp """
     has_more: bool | Unset = UNSET
+    """ Còn dữ liệu phía sau """
 
 
 

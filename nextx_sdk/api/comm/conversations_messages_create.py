@@ -97,10 +97,8 @@ def sync_detailed(
     body: SendMessageRequest | Unset = UNSET,
 
 ) -> Response[MessageDto | ProblemDetails]:
-    """ Gửi tin nhắn
-
-     Agent gửi tin nhắn vào hội thoại. Hỗ trợ idempotency qua clientId. Không thể gửi vào hội thoại
-    Resolved hoặc BotHandling.
+    """ Gửi tin nhắn vào một hội thoại đã có. Không gửi được vào hội thoại đã Resolved hoặc đang do bot xử
+    lý.
 
     Args:
         id (UUID):
@@ -134,10 +132,8 @@ def sync(
     body: SendMessageRequest | Unset = UNSET,
 
 ) -> MessageDto | ProblemDetails | None:
-    """ Gửi tin nhắn
-
-     Agent gửi tin nhắn vào hội thoại. Hỗ trợ idempotency qua clientId. Không thể gửi vào hội thoại
-    Resolved hoặc BotHandling.
+    """ Gửi tin nhắn vào một hội thoại đã có. Không gửi được vào hội thoại đã Resolved hoặc đang do bot xử
+    lý.
 
     Args:
         id (UUID):
@@ -166,10 +162,8 @@ async def asyncio_detailed(
     body: SendMessageRequest | Unset = UNSET,
 
 ) -> Response[MessageDto | ProblemDetails]:
-    """ Gửi tin nhắn
-
-     Agent gửi tin nhắn vào hội thoại. Hỗ trợ idempotency qua clientId. Không thể gửi vào hội thoại
-    Resolved hoặc BotHandling.
+    """ Gửi tin nhắn vào một hội thoại đã có. Không gửi được vào hội thoại đã Resolved hoặc đang do bot xử
+    lý.
 
     Args:
         id (UUID):
@@ -203,10 +197,8 @@ async def asyncio(
     body: SendMessageRequest | Unset = UNSET,
 
 ) -> MessageDto | ProblemDetails | None:
-    """ Gửi tin nhắn
-
-     Agent gửi tin nhắn vào hội thoại. Hỗ trợ idempotency qua clientId. Không thể gửi vào hội thoại
-    Resolved hoặc BotHandling.
+    """ Gửi tin nhắn vào một hội thoại đã có. Không gửi được vào hội thoại đã Resolved hoặc đang do bot xử
+    lý.
 
     Args:
         id (UUID):

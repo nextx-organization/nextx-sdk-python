@@ -26,7 +26,9 @@ class CategoryRefDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     name: None | str | Unset = UNSET
+    """ Tên """
 
 
 

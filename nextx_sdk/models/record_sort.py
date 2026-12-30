@@ -24,19 +24,18 @@ T = TypeVar("T", bound="RecordSort")
 class RecordSort:
     
 
-    field_id: None | str | Unset = UNSET
+    field_id: None | str
+    """ Id cột """
     descending: bool | Unset = UNSET
+    """ `true` xếp giảm dần """
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
-        field_id: None | str | Unset
-        if isinstance(self.field_id, Unset):
-            field_id = UNSET
-        else:
-            field_id = self.field_id
+        field_id: None | str
+        field_id = self.field_id
 
         descending = self.descending
 
@@ -44,9 +43,8 @@ class RecordSort:
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
+            "fieldId": field_id,
         })
-        if field_id is not UNSET:
-            field_dict["fieldId"] = field_id
         if descending is not UNSET:
             field_dict["descending"] = descending
 
@@ -57,14 +55,12 @@ class RecordSort:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        def _parse_field_id(data: object) -> None | str | Unset:
+        def _parse_field_id(data: object) -> None | str:
             if data is None:
                 return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
+            return cast(None | str, data)
 
-        field_id = _parse_field_id(d.pop("fieldId", UNSET))
+        field_id = _parse_field_id(d.pop("fieldId"))
 
 
         descending = d.pop("descending", UNSET)

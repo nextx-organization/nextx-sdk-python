@@ -107,10 +107,7 @@ def sync_detailed(
     search: str | Unset = UNSET,
 
 ) -> Response[RouteDtoPagedResult]:
-    """ Danh sách tuyến
-
-     Lấy danh sách tuyến bán hàng theo workspace. Hỗ trợ filter theo branch, zone, kênh, ngày trong tuần,
-    nhân viên và tìm kiếm theo mã/tên tuyến.
+    """ Liệt kê tuyến bán hàng.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -165,10 +162,7 @@ def sync(
     search: str | Unset = UNSET,
 
 ) -> RouteDtoPagedResult | None:
-    """ Danh sách tuyến
-
-     Lấy danh sách tuyến bán hàng theo workspace. Hỗ trợ filter theo branch, zone, kênh, ngày trong tuần,
-    nhân viên và tìm kiếm theo mã/tên tuyến.
+    """ Liệt kê tuyến bán hàng.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -218,10 +212,7 @@ async def asyncio_detailed(
     search: str | Unset = UNSET,
 
 ) -> Response[RouteDtoPagedResult]:
-    """ Danh sách tuyến
-
-     Lấy danh sách tuyến bán hàng theo workspace. Hỗ trợ filter theo branch, zone, kênh, ngày trong tuần,
-    nhân viên và tìm kiếm theo mã/tên tuyến.
+    """ Liệt kê tuyến bán hàng.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -276,10 +267,7 @@ async def asyncio(
     search: str | Unset = UNSET,
 
 ) -> RouteDtoPagedResult | None:
-    """ Danh sách tuyến
-
-     Lấy danh sách tuyến bán hàng theo workspace. Hỗ trợ filter theo branch, zone, kênh, ngày trong tuần,
-    nhân viên và tìm kiếm theo mã/tên tuyến.
+    """ Liệt kê tuyến bán hàng.
 
     Args:
         page (int | Unset):  Default: 1.

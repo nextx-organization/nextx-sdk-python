@@ -25,6 +25,7 @@ class CancelOpenApiOrderRequest:
     
 
     reason: None | str | Unset = UNSET
+    """ Lý do """
 
 
 

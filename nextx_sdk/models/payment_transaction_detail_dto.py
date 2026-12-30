@@ -27,18 +27,31 @@ class PaymentTransactionDetailDto:
     
 
     transaction_id: UUID | Unset = UNSET
+    """ Id giao dịch """
     intent_id: UUID | Unset = UNSET
+    """ Id yêu cầu thanh toán """
     provider_code: None | str | Unset = UNSET
+    """ Mã nhà cung cấp dịch vụ """
     provider_transaction_id: None | str | Unset = UNSET
+    """ Mã giao dịch bên cổng thanh toán """
     reference_type: None | str | Unset = UNSET
+    """ Loại chứng từ liên quan """
     reference_id: UUID | Unset = UNSET
+    """ Id chứng từ liên quan """
     payer_type: None | str | Unset = UNSET
+    """ Loại người trả tiền """
     payer_id: UUID | Unset = UNSET
+    """ Id người trả tiền """
     amount: int | Unset = UNSET
+    """ Số tiền, VND """
     net_amount: int | Unset = UNSET
+    """ Thực nhận, VND """
     currency: None | str | Unset = UNSET
+    """ Loại tiền """
     paid_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm thanh toán """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
 
 
 

@@ -27,32 +27,61 @@ class TaskDetailDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     code: None | str | Unset = UNSET
+    """ Mã """
     title: None | str | Unset = UNSET
+    """ Tiêu đề """
     description: None | str | Unset = UNSET
+    """ Mô tả """
     status: None | str | Unset = UNSET
+    """ Trạng thái """
     priority: None | str | Unset = UNSET
+    """ Mức ưu tiên """
     start_date: datetime.date | None | Unset = UNSET
+    """ Ngày bắt đầu """
     due_date: datetime.date | None | Unset = UNSET
+    """ Ngày đến hạn """
     assignee_id: None | Unset | UUID = UNSET
+    """ Id người được giao """
     assignee_name: None | str | Unset = UNSET
+    """ Người phụ trách """
     contact_id: None | Unset | UUID = UNSET
+    """ Id khách hàng trong CRM """
     contact_name: None | str | Unset = UNSET
+    """ Tên khách """
     contact_code: None | str | Unset = UNSET
+    """ Mã khách """
     opportunity_id: None | Unset | UUID = UNSET
+    """ Id cơ hội bán hàng """
     opportunity_name: None | str | Unset = UNSET
+    """ Tên cơ hội """
     opportunity_code: None | str | Unset = UNSET
+    """ Mã cơ hội """
     ticket_id: None | Unset | UUID = UNSET
+    """ Id phiếu hỗ trợ """
     ticket_subject: None | str | Unset = UNSET
+    """ Tiêu đề phiếu hỗ trợ """
     parent_task_id: None | Unset | UUID = UNSET
+    """ Id việc cha """
     parent_task_title: None | str | Unset = UNSET
+    """ Tên việc cha """
     parent_task_code: None | str | Unset = UNSET
+    """ Mã việc cha """
     progress: int | Unset = UNSET
+    """ Tiến độ, % """
     custom_fields: None | str | Unset = UNSET
+    """ Giá trị các trường tuỳ chỉnh, dạng mã trường và giá trị """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
     updated_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm cập nhật gần nhất """
     remind_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm nhắc """
     reminder_sent_at: datetime.datetime | None | Unset = UNSET
+    """ Đã nhắc lúc """
+    task_kind: None | str | Unset = UNSET
+    """ Mã loại việc lấy từ cài đặt loại việc; chuỗi rỗng là bỏ loại """
 
 
 
@@ -229,6 +258,12 @@ class TaskDetailDto:
         else:
             reminder_sent_at = self.reminder_sent_at
 
+        task_kind: None | str | Unset
+        if isinstance(self.task_kind, Unset):
+            task_kind = UNSET
+        else:
+            task_kind = self.task_kind
+
 
         field_dict: dict[str, Any] = {}
 
@@ -288,6 +323,8 @@ class TaskDetailDto:
             field_dict["remindAt"] = remind_at
         if reminder_sent_at is not UNSET:
             field_dict["reminderSentAt"] = reminder_sent_at
+        if task_kind is not UNSET:
+            field_dict["taskKind"] = task_kind
 
         return field_dict
 
@@ -648,6 +685,16 @@ class TaskDetailDto:
         reminder_sent_at = _parse_reminder_sent_at(d.pop("reminderSentAt", UNSET))
 
 
+        def _parse_task_kind(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        task_kind = _parse_task_kind(d.pop("taskKind", UNSET))
+
+
         task_detail_dto = cls(
             id=id,
             code=code,
@@ -676,6 +723,7 @@ class TaskDetailDto:
             updated_at=updated_at,
             remind_at=remind_at,
             reminder_sent_at=reminder_sent_at,
+            task_kind=task_kind,
         )
 
         return task_detail_dto

@@ -27,22 +27,41 @@ class AgentSummaryDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     user_id: UUID | Unset = UNSET
+    """ Id tài khoản """
     display_name: None | str | Unset = UNSET
+    """ Tên hiển thị """
     avatar: None | str | Unset = UNSET
+    """ Ảnh đại diện """
     extension: None | str | Unset = UNSET
+    """ Số máy nhánh """
     sip_username: None | str | Unset = UNSET
+    """ Tên đăng nhập SIP """
     status: None | str | Unset = UNSET
+    """ Trạng thái """
     device_type: None | str | Unset = UNSET
+    """ Loại thiết bị """
     skill_group: None | str | Unset = UNSET
+    """ Nhóm kỹ năng """
     level: int | Unset = UNSET
+    """ Cấp """
     is_active: bool | Unset = UNSET
+    """ Đang dùng """
     queue_ids: list[UUID] | None | Unset = UNSET
+    """ Id các nhóm trực """
     queue_names: list[str] | None | Unset = UNSET
+    """ Tên các nhóm trực """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
     outbound_phone_number_id: None | Unset | UUID = UNSET
+    """ Id đầu số gọi ra """
     outbound_phone_number_did_number: None | str | Unset = UNSET
+    """ Đầu số dùng để gọi ra """
     agent_code: None | str | Unset = UNSET
+    """ Mã nhân viên tổng đài """
+    on_duty: bool | Unset = UNSET
+    """ Đang trong ca trực """
 
 
 
@@ -150,6 +169,8 @@ class AgentSummaryDto:
         else:
             agent_code = self.agent_code
 
+        on_duty = self.on_duty
+
 
         field_dict: dict[str, Any] = {}
 
@@ -189,6 +210,8 @@ class AgentSummaryDto:
             field_dict["outboundPhoneNumberDidNumber"] = outbound_phone_number_did_number
         if agent_code is not UNSET:
             field_dict["agentCode"] = agent_code
+        if on_duty is not UNSET:
+            field_dict["onDuty"] = on_duty
 
         return field_dict
 
@@ -384,6 +407,8 @@ class AgentSummaryDto:
         agent_code = _parse_agent_code(d.pop("agentCode", UNSET))
 
 
+        on_duty = d.pop("onDuty", UNSET)
+
         agent_summary_dto = cls(
             id=id,
             user_id=user_id,
@@ -402,6 +427,7 @@ class AgentSummaryDto:
             outbound_phone_number_id=outbound_phone_number_id,
             outbound_phone_number_did_number=outbound_phone_number_did_number,
             agent_code=agent_code,
+            on_duty=on_duty,
         )
 
         return agent_summary_dto

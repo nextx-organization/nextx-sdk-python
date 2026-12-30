@@ -16,6 +16,7 @@ import datetime
 if TYPE_CHECKING:
   from ..models.open_api_converted_order_dto import OpenApiConvertedOrderDto
   from ..models.open_api_order_shipment_dto import OpenApiOrderShipmentDto
+  from ..models.order_line_snapshot import OrderLineSnapshot
 
 
 
@@ -30,26 +31,54 @@ class OpenApiOrderStatusDto:
     
 
     order_id: UUID | Unset = UNSET
+    """ Id đơn hàng """
     order_code: None | str | Unset = UNSET
+    """ Mã đơn hàng """
     external_order_id: None | str | Unset = UNSET
+    """ Mã đơn bên hệ thống của bạn; gửi lại cùng mã thì không tạo đơn mới """
     status: None | str | Unset = UNSET
+    """ Trạng thái """
     total: float | Unset = UNSET
+    """ Tổng cộng """
     paid_amount: float | Unset = UNSET
+    """ Số tiền đã trả, VND """
     debt_amount: float | Unset = UNSET
+    """ Số tiền còn nợ, VND """
     payment_status: None | str | Unset = UNSET
+    """ Tình trạng thanh toán: `UNPAID` chưa trả, `PARTIAL` một phần, `PAID` đủ """
     delivery_status: None | str | Unset = UNSET
+    """ Trạng thái giao """
     delivered_at: datetime.datetime | None | Unset = UNSET
+    """ Giao xong lúc """
     shipment: OpenApiOrderShipmentDto | Unset = UNSET
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
     updated_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm cập nhật gần nhất """
     idempotent_replay: bool | Unset = UNSET
+    """ Đơn đã có từ lần gửi trước, không tạo mới """
     order_type: None | str | Unset = UNSET
+    """ Loại đơn, ví dụ `SALE` đơn bán, `PRE_ORDER` đơn đặt """
     deposit_amount: float | Unset = UNSET
+    """ Tiền đặt cọc, VND """
     expected_delivery_date: datetime.datetime | None | Unset = UNSET
+    """ Ngày giao dự kiến """
     converted_orders: list[OpenApiConvertedOrderDto] | None | Unset = UNSET
+    """ Các đơn đã tạo từ đơn đặt """
     subtotal: float | Unset = UNSET
+    """ Tạm tính, VND """
     discount_amount: float | Unset = UNSET
+    """ Tiền giảm giá, VND """
     shipping_fee: float | Unset = UNSET
+    """ Phí giao hàng, VND """
+    source: None | str | Unset = UNSET
+    """ Nguồn """
+    created_via: None | str | Unset = UNSET
+    """ Đơn được tạo bằng cách nào, ví dụ `OPEN_API`, `CHAT`; lặp lại tham số để chọn nhiều """
+    source_name: None | str | Unset = UNSET
+    """ Tên nguồn """
+    items: list[OrderLineSnapshot] | None | Unset = UNSET
+    """ Các dòng hàng """
 
 
 
@@ -58,6 +87,7 @@ class OpenApiOrderStatusDto:
     def to_dict(self) -> dict[str, Any]:
         from ..models.open_api_converted_order_dto import OpenApiConvertedOrderDto # noqa: PLC0415
         from ..models.open_api_order_shipment_dto import OpenApiOrderShipmentDto # noqa: PLC0415
+        from ..models.order_line_snapshot import OrderLineSnapshot # noqa: PLC0415
         order_id: str | Unset = UNSET
         if not isinstance(self.order_id, Unset):
             order_id = str(self.order_id)
@@ -159,6 +189,37 @@ class OpenApiOrderStatusDto:
 
         shipping_fee = self.shipping_fee
 
+        source: None | str | Unset
+        if isinstance(self.source, Unset):
+            source = UNSET
+        else:
+            source = self.source
+
+        created_via: None | str | Unset
+        if isinstance(self.created_via, Unset):
+            created_via = UNSET
+        else:
+            created_via = self.created_via
+
+        source_name: None | str | Unset
+        if isinstance(self.source_name, Unset):
+            source_name = UNSET
+        else:
+            source_name = self.source_name
+
+        items: list[dict[str, Any]] | None | Unset
+        if isinstance(self.items, Unset):
+            items = UNSET
+        elif isinstance(self.items, list):
+            items = []
+            for items_type_0_item_data in self.items:
+                items_type_0_item = items_type_0_item_data.to_dict()
+                items.append(items_type_0_item)
+
+
+        else:
+            items = self.items
+
 
         field_dict: dict[str, Any] = {}
 
@@ -206,6 +267,14 @@ class OpenApiOrderStatusDto:
             field_dict["discountAmount"] = discount_amount
         if shipping_fee is not UNSET:
             field_dict["shippingFee"] = shipping_fee
+        if source is not UNSET:
+            field_dict["source"] = source
+        if created_via is not UNSET:
+            field_dict["createdVia"] = created_via
+        if source_name is not UNSET:
+            field_dict["sourceName"] = source_name
+        if items is not UNSET:
+            field_dict["items"] = items
 
         return field_dict
 
@@ -215,6 +284,7 @@ class OpenApiOrderStatusDto:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.open_api_converted_order_dto import OpenApiConvertedOrderDto # noqa: PLC0415
         from ..models.open_api_order_shipment_dto import OpenApiOrderShipmentDto # noqa: PLC0415
+        from ..models.order_line_snapshot import OrderLineSnapshot # noqa: PLC0415
         d = dict(src_dict)
         _order_id = d.pop("orderId", UNSET)
         order_id: UUID | Unset
@@ -407,6 +477,61 @@ class OpenApiOrderStatusDto:
 
         shipping_fee = d.pop("shippingFee", UNSET)
 
+        def _parse_source(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        source = _parse_source(d.pop("source", UNSET))
+
+
+        def _parse_created_via(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        created_via = _parse_created_via(d.pop("createdVia", UNSET))
+
+
+        def _parse_source_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        source_name = _parse_source_name(d.pop("sourceName", UNSET))
+
+
+        def _parse_items(data: object) -> list[OrderLineSnapshot] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                items_type_0 = []
+                _items_type_0 = data
+                for items_type_0_item_data in (_items_type_0):
+                    items_type_0_item = OrderLineSnapshot.from_dict(items_type_0_item_data)
+
+
+
+                    items_type_0.append(items_type_0_item)
+
+                return items_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[OrderLineSnapshot] | None | Unset, data)
+
+        items = _parse_items(d.pop("items", UNSET))
+
+
         open_api_order_status_dto = cls(
             order_id=order_id,
             order_code=order_code,
@@ -429,6 +554,10 @@ class OpenApiOrderStatusDto:
             subtotal=subtotal,
             discount_amount=discount_amount,
             shipping_fee=shipping_fee,
+            source=source,
+            created_via=created_via,
+            source_name=source_name,
+            items=items,
         )
 
         return open_api_order_status_dto

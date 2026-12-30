@@ -128,15 +128,7 @@ def sync_detailed(
     category_id: UUID | Unset = UNSET,
 
 ) -> Response[StockMovementListResult]:
-    """ Sổ cái biến động tồn kho toàn cục
-
-     Hợp nhất nhập–xuất vật lý (stock_movements) + đặt giữ (stock_reservations) của mọi sản phẩm. Filter:
-    branchId, group (RECEIPT/ISSUE/RETURN/ADJUST/TRANSFER/DISPOSAL/RESERVE), productId, search,
-    dateFrom, dateTo. Mặc định FE lọc theo chi nhánh đang chọn. Server resolve sẵn tên SP / kho / người
-    tạo / mã chứng từ. sortBy: quantity/type/before/balance/document (mặc định thời gian desc); sortDir:
-    asc/desc. Tên SP / SKU / kho / người tạo / khách / nhóm hàng KHÔNG sort được: chúng được gắn SAU khi
-    phân trang. categoryId: lọc theo nhóm hàng hoá (gồm cả nhóm con); mỗi dòng trả kèm
-    categoryId/categoryName.
+    """ Biến động kho (sổ cái). Cần scope sales.inventory.view.
 
     Args:
         branch_id (UUID | Unset):
@@ -197,15 +189,7 @@ def sync(
     category_id: UUID | Unset = UNSET,
 
 ) -> StockMovementListResult | None:
-    """ Sổ cái biến động tồn kho toàn cục
-
-     Hợp nhất nhập–xuất vật lý (stock_movements) + đặt giữ (stock_reservations) của mọi sản phẩm. Filter:
-    branchId, group (RECEIPT/ISSUE/RETURN/ADJUST/TRANSFER/DISPOSAL/RESERVE), productId, search,
-    dateFrom, dateTo. Mặc định FE lọc theo chi nhánh đang chọn. Server resolve sẵn tên SP / kho / người
-    tạo / mã chứng từ. sortBy: quantity/type/before/balance/document (mặc định thời gian desc); sortDir:
-    asc/desc. Tên SP / SKU / kho / người tạo / khách / nhóm hàng KHÔNG sort được: chúng được gắn SAU khi
-    phân trang. categoryId: lọc theo nhóm hàng hoá (gồm cả nhóm con); mỗi dòng trả kèm
-    categoryId/categoryName.
+    """ Biến động kho (sổ cái). Cần scope sales.inventory.view.
 
     Args:
         branch_id (UUID | Unset):
@@ -261,15 +245,7 @@ async def asyncio_detailed(
     category_id: UUID | Unset = UNSET,
 
 ) -> Response[StockMovementListResult]:
-    """ Sổ cái biến động tồn kho toàn cục
-
-     Hợp nhất nhập–xuất vật lý (stock_movements) + đặt giữ (stock_reservations) của mọi sản phẩm. Filter:
-    branchId, group (RECEIPT/ISSUE/RETURN/ADJUST/TRANSFER/DISPOSAL/RESERVE), productId, search,
-    dateFrom, dateTo. Mặc định FE lọc theo chi nhánh đang chọn. Server resolve sẵn tên SP / kho / người
-    tạo / mã chứng từ. sortBy: quantity/type/before/balance/document (mặc định thời gian desc); sortDir:
-    asc/desc. Tên SP / SKU / kho / người tạo / khách / nhóm hàng KHÔNG sort được: chúng được gắn SAU khi
-    phân trang. categoryId: lọc theo nhóm hàng hoá (gồm cả nhóm con); mỗi dòng trả kèm
-    categoryId/categoryName.
+    """ Biến động kho (sổ cái). Cần scope sales.inventory.view.
 
     Args:
         branch_id (UUID | Unset):
@@ -330,15 +306,7 @@ async def asyncio(
     category_id: UUID | Unset = UNSET,
 
 ) -> StockMovementListResult | None:
-    """ Sổ cái biến động tồn kho toàn cục
-
-     Hợp nhất nhập–xuất vật lý (stock_movements) + đặt giữ (stock_reservations) của mọi sản phẩm. Filter:
-    branchId, group (RECEIPT/ISSUE/RETURN/ADJUST/TRANSFER/DISPOSAL/RESERVE), productId, search,
-    dateFrom, dateTo. Mặc định FE lọc theo chi nhánh đang chọn. Server resolve sẵn tên SP / kho / người
-    tạo / mã chứng từ. sortBy: quantity/type/before/balance/document (mặc định thời gian desc); sortDir:
-    asc/desc. Tên SP / SKU / kho / người tạo / khách / nhóm hàng KHÔNG sort được: chúng được gắn SAU khi
-    phân trang. categoryId: lọc theo nhóm hàng hoá (gồm cả nhóm con); mỗi dòng trả kèm
-    categoryId/categoryName.
+    """ Biến động kho (sổ cái). Cần scope sales.inventory.view.
 
     Args:
         branch_id (UUID | Unset):

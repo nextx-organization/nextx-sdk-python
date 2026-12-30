@@ -25,14 +25,23 @@ class SupplierListInfoDto:
     
 
     code: None | str | Unset = UNSET
+    """ Mã """
     phone: None | str | Unset = UNSET
+    """ Số điện thoại """
     email: None | str | Unset = UNSET
+    """ Địa chỉ email """
     tax_code: None | str | Unset = UNSET
+    """ Mã số thuế """
     contact_person: None | str | Unset = UNSET
+    """ Người liên hệ """
     contact_phone: None | str | Unset = UNSET
+    """ Số điện thoại của khách """
     address: None | str | Unset = UNSET
+    """ Địa chỉ """
     category: None | str | Unset = UNSET
+    """ Nhóm phân loại """
     total_debt: float | Unset = UNSET
+    """ Tổng nợ, VND """
 
 
 

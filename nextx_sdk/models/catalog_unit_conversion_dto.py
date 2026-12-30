@@ -25,11 +25,17 @@ class CatalogUnitConversionDto:
     
 
     unit_code: None | str | Unset = UNSET
+    """ Mã đơn vị tính """
     unit_name: None | str | Unset = UNSET
+    """ Tên đơn vị tính """
     is_base: bool | Unset = UNSET
+    """ Là đơn vị cơ bản """
     conversion_to_base: float | Unset = UNSET
-    selling_price: int | None | Unset = UNSET
+    """ Một đơn vị này bằng bao nhiêu đơn vị cơ bản """
+    selling_price: float | None | Unset = UNSET
+    """ Giá bán, VND """
     barcode: None | str | Unset = UNSET
+    """ Mã vạch """
 
 
 
@@ -52,7 +58,7 @@ class CatalogUnitConversionDto:
 
         conversion_to_base = self.conversion_to_base
 
-        selling_price: int | None | Unset
+        selling_price: float | None | Unset
         if isinstance(self.selling_price, Unset):
             selling_price = UNSET
         else:
@@ -113,12 +119,12 @@ class CatalogUnitConversionDto:
 
         conversion_to_base = d.pop("conversionToBase", UNSET)
 
-        def _parse_selling_price(data: object) -> int | None | Unset:
+        def _parse_selling_price(data: object) -> float | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(int | None | Unset, data)
+            return cast(float | None | Unset, data)
 
         selling_price = _parse_selling_price(d.pop("sellingPrice", UNSET))
 

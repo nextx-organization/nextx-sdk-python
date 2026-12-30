@@ -27,9 +27,13 @@ class CursorResultOfConversationSummaryDto:
     
 
     items: list[ConversationSummaryDto] | None | Unset = UNSET
+    """ Danh sách các dòng """
     next_cursor: None | str | Unset = UNSET
+    """ Dấu trang để lấy phần kế tiếp """
     has_more: bool | Unset = UNSET
+    """ Còn dữ liệu phía sau """
     total: int | None | Unset = UNSET
+    """ Tổng cộng """
 
 
 

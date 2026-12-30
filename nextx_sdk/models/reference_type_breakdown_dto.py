@@ -25,8 +25,11 @@ class ReferenceTypeBreakdownDto:
     
 
     reference_type: None | str | Unset = UNSET
+    """ Loại chứng từ liên quan """
     count: int | Unset = UNSET
+    """ Số lượng """
     total_amount: int | Unset = UNSET
+    """ Tổng tiền, VND """
 
 
 

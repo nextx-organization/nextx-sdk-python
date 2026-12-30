@@ -71,7 +71,8 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[PaymentTransactionDetailDto | ProblemDetails]:
-    """ 
+    """ Chi tiết 1 giao dịch thanh toán.
+
     Args:
         id (UUID):
 
@@ -101,7 +102,8 @@ def sync(
     client: AuthenticatedClient | Client,
 
 ) -> PaymentTransactionDetailDto | ProblemDetails | None:
-    """ 
+    """ Chi tiết 1 giao dịch thanh toán.
+
     Args:
         id (UUID):
 
@@ -126,7 +128,8 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[PaymentTransactionDetailDto | ProblemDetails]:
-    """ 
+    """ Chi tiết 1 giao dịch thanh toán.
+
     Args:
         id (UUID):
 
@@ -156,7 +159,8 @@ async def asyncio(
     client: AuthenticatedClient | Client,
 
 ) -> PaymentTransactionDetailDto | ProblemDetails | None:
-    """ 
+    """ Chi tiết 1 giao dịch thanh toán.
+
     Args:
         id (UUID):
 

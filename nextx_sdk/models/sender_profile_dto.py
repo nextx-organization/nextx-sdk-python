@@ -27,21 +27,36 @@ class SenderProfileDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     from_name: None | str | Unset = UNSET
+    """ Tên người gửi """
     from_email: None | str | Unset = UNSET
+    """ Email người gửi """
     reply_to: None | str | Unset = UNSET
+    """ Email nhận trả lời """
     is_default: bool | Unset = UNSET
+    """ Là mặc định """
     is_verified: bool | Unset = UNSET
+    """ Đã xác minh """
     verified_at: datetime.datetime | None | Unset = UNSET
+    """ Xác minh lúc """
     dkim_status: None | str | Unset = UNSET
+    """ Trạng thái DKIM """
     spf_status: None | str | Unset = UNSET
+    """ Trạng thái SPF """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
     brevo_sender_id: int | None | Unset = UNSET
     domain: None | str | Unset = UNSET
+    """ Tên miền """
     is_freemail_domain: bool | Unset = UNSET
+    """ Là email miễn phí như Gmail """
     dkim_record: None | str | Unset = UNSET
+    """ Giá trị bản ghi DKIM """
     dkim_record_host: None | str | Unset = UNSET
+    """ Tên bản ghi DKIM """
     spf_record: None | str | Unset = UNSET
+    """ Giá trị bản ghi SPF """
 
 
 

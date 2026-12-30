@@ -16,9 +16,11 @@ import datetime
 if TYPE_CHECKING:
   from ..models.contact_detail_dto_custom_fields_type_0 import ContactDetailDtoCustomFieldsType0
   from ..models.contact_first_touch_dto import ContactFirstTouchDto
+  from ..models.contact_missing_info_dto import ContactMissingInfoDto
+  from ..models.contact_product_interest import ContactProductInterest
+  from ..models.contacts_tag_dto import ContactsTagDto
   from ..models.customer_profile_dto import CustomerProfileDto
   from ..models.supplier_info_ref_dto import SupplierInfoRefDto
-  from ..models.tag_dto import TagDto
 
 
 
@@ -33,76 +35,155 @@ class ContactDetailDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     code: None | str | Unset = UNSET
+    """ Mã """
     contact_type: None | str | Unset = UNSET
+    """ Loại khách: `INDIVIDUAL` cá nhân, `BUSINESS` doanh nghiệp """
     full_name: None | str | Unset = UNSET
+    """ Họ và tên """
     email: None | str | Unset = UNSET
+    """ Địa chỉ email """
     phone: None | str | Unset = UNSET
+    """ Số điện thoại """
     job_title: None | str | Unset = UNSET
+    """ Chức danh """
     company_name: None | str | Unset = UNSET
+    """ Tên công ty """
     website: None | str | Unset = UNSET
+    """ Trang web """
     avatar_url: None | str | Unset = UNSET
+    """ Đường dẫn ảnh đại diện """
     gender: None | str | Unset = UNSET
+    """ Giới tính """
     dob: datetime.date | None | Unset = UNSET
+    """ Ngày sinh """
     address: None | str | Unset = UNSET
+    """ Địa chỉ """
     city: None | str | Unset = UNSET
+    """ Tỉnh hoặc thành phố """
     country: None | str | Unset = UNSET
+    """ Quốc gia """
     identity_number: None | str | Unset = UNSET
+    """ Số căn cước hoặc hộ chiếu """
     identity_issued_date: datetime.date | None | Unset = UNSET
+    """ Ngày cấp giấy tờ """
     identity_issued_place: None | str | Unset = UNSET
+    """ Nơi cấp giấy tờ """
     ward: None | str | Unset = UNSET
+    """ Phường, xã """
     phone2: None | str | Unset = UNSET
+    """ Số điện thoại thứ hai """
     phone3: None | str | Unset = UNSET
+    """ Số điện thoại thứ ba """
     linkedin_url: None | str | Unset = UNSET
+    """ Đường dẫn LinkedIn """
     tier: None | str | Unset = UNSET
+    """ Hạng """
     is_decision_maker: bool | Unset = UNSET
+    """ Là người quyết định mua """
     custom_fields: ContactDetailDtoCustomFieldsType0 | None | Unset = UNSET
+    """ Giá trị các trường tuỳ chỉnh, dạng mã trường và giá trị """
     source_ref: None | str | Unset = UNSET
-    tags: list[TagDto] | None | Unset = UNSET
+    """ Mã tham chiếu của nguồn """
+    tags: list[ContactsTagDto] | None | Unset = UNSET
+    """ Các nhãn """
     customer_profile: CustomerProfileDto | Unset = UNSET
     supplier_info: SupplierInfoRefDto | Unset = UNSET
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
     updated_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm cập nhật gần nhất """
     lifecycle_stage: None | str | Unset = UNSET
+    """ Chặng của khách, ví dụ `Lead`, `Mql`, `Sql`, `Customer` """
     industry_id: None | Unset | UUID = UNSET
+    """ Id ngành nghề """
     source_id: None | Unset | UUID = UNSET
+    """ Id nguồn """
     customer_group_id: None | Unset | UUID = UNSET
+    """ Id nhóm khách """
     contact_person_name: None | str | Unset = UNSET
+    """ Tên người liên hệ """
     contact_person_phone: None | str | Unset = UNSET
+    """ Số điện thoại người liên hệ """
     contact_person_relationship: None | str | Unset = UNSET
+    """ Quan hệ của người liên hệ với khách """
     province_code: None | str | Unset = UNSET
+    """ Mã tỉnh, thành """
     district_code: None | str | Unset = UNSET
+    """ Mã quận, huyện cũ """
     ward_code: None | str | Unset = UNSET
+    """ Mã phường, xã """
     notes: None | str | Unset = UNSET
+    """ Ghi chú """
     group_name: None | str | Unset = UNSET
+    """ Tên nhóm """
     group_icon: None | str | Unset = UNSET
+    """ Biểu tượng của nhóm """
     group_color: None | str | Unset = UNSET
+    """ Màu của nhóm """
     assignee_id: None | Unset | UUID = UNSET
+    """ Id người được giao """
     assignee_name: None | str | Unset = UNSET
+    """ Người phụ trách """
     assigned_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm giao """
     status_label: None | str | Unset = UNSET
+    """ Tên trạng thái """
     status_icon: None | str | Unset = UNSET
+    """ Biểu tượng của trạng thái """
     status_color: None | str | Unset = UNSET
+    """ Màu của trạng thái """
     contact_status_id: None | Unset | UUID = UNSET
+    """ Id trạng thái khách """
     branch_id: None | Unset | UUID = UNSET
+    """ Id chi nhánh """
     branch_name: None | str | Unset = UNSET
+    """ Tên chi nhánh """
     tax_code: None | str | Unset = UNSET
+    """ Mã số thuế """
     bank_account_number: None | str | Unset = UNSET
+    """ Số tài khoản ngân hàng """
     bank_name: None | str | Unset = UNSET
+    """ Tên ngân hàng """
     bank_branch: None | str | Unset = UNSET
+    """ Chi nhánh ngân hàng """
     lead_score: int | Unset = UNSET
+    """ Điểm tiềm năng """
     lead_tier: None | str | Unset = UNSET
+    """ Hạng lead """
     referral_code_id: None | Unset | UUID = UNSET
+    """ Id mã giới thiệu """
     referral_code_kind: None | str | Unset = UNSET
+    """ Loại mã giới thiệu """
     referral_code: None | str | Unset = UNSET
+    """ Mã giới thiệu """
     first_touch: ContactFirstTouchDto | Unset = UNSET
     campaign_id: None | Unset | UUID = UNSET
+    """ Id chiến dịch """
     campaign_name: None | str | Unset = UNSET
+    """ Tên chiến dịch """
     campaign_touchpoint_id: None | Unset | UUID = UNSET
+    """ Id điểm chạm chiến dịch """
     campaign_touchpoint_name: None | str | Unset = UNSET
+    """ Tên điểm chạm chiến dịch """
     campaign_touched_at: datetime.datetime | None | Unset = UNSET
+    """ Khách chạm chiến dịch lúc """
     province_source: None | str | Unset = UNSET
+    """ Tỉnh, thành được lấy từ đâu """
     region: None | str | Unset = UNSET
+    """ Khu vực """
+    contact_status_changed_at: datetime.datetime | None | Unset = UNSET
+    """ Đổi trạng thái lúc """
+    lost_reason: None | str | Unset = UNSET
+    """ Lý do mất khách """
+    reach_status_id: None | Unset | UUID = UNSET
+    """ Id trạng thái tiếp cận """
+    short_name: None | str | Unset = UNSET
+    """ Tên viết tắt """
+    product_interests: list[ContactProductInterest] | None | Unset = UNSET
+    """ Các sản phẩm khách quan tâm """
+    missing_info: ContactMissingInfoDto | Unset = UNSET
 
 
 
@@ -111,9 +192,11 @@ class ContactDetailDto:
     def to_dict(self) -> dict[str, Any]:
         from ..models.contact_detail_dto_custom_fields_type_0 import ContactDetailDtoCustomFieldsType0 # noqa: PLC0415
         from ..models.contact_first_touch_dto import ContactFirstTouchDto # noqa: PLC0415
+        from ..models.contact_missing_info_dto import ContactMissingInfoDto # noqa: PLC0415
+        from ..models.contact_product_interest import ContactProductInterest # noqa: PLC0415
+        from ..models.contacts_tag_dto import ContactsTagDto # noqa: PLC0415
         from ..models.customer_profile_dto import CustomerProfileDto # noqa: PLC0415
         from ..models.supplier_info_ref_dto import SupplierInfoRefDto # noqa: PLC0415
-        from ..models.tag_dto import TagDto # noqa: PLC0415
         id: str | Unset = UNSET
         if not isinstance(self.id, Unset):
             id = str(self.id)
@@ -555,6 +638,51 @@ class ContactDetailDto:
         else:
             region = self.region
 
+        contact_status_changed_at: None | str | Unset
+        if isinstance(self.contact_status_changed_at, Unset):
+            contact_status_changed_at = UNSET
+        elif isinstance(self.contact_status_changed_at, datetime.datetime):
+            contact_status_changed_at = self.contact_status_changed_at.isoformat()
+        else:
+            contact_status_changed_at = self.contact_status_changed_at
+
+        lost_reason: None | str | Unset
+        if isinstance(self.lost_reason, Unset):
+            lost_reason = UNSET
+        else:
+            lost_reason = self.lost_reason
+
+        reach_status_id: None | str | Unset
+        if isinstance(self.reach_status_id, Unset):
+            reach_status_id = UNSET
+        elif isinstance(self.reach_status_id, UUID):
+            reach_status_id = str(self.reach_status_id)
+        else:
+            reach_status_id = self.reach_status_id
+
+        short_name: None | str | Unset
+        if isinstance(self.short_name, Unset):
+            short_name = UNSET
+        else:
+            short_name = self.short_name
+
+        product_interests: list[dict[str, Any]] | None | Unset
+        if isinstance(self.product_interests, Unset):
+            product_interests = UNSET
+        elif isinstance(self.product_interests, list):
+            product_interests = []
+            for product_interests_type_0_item_data in self.product_interests:
+                product_interests_type_0_item = product_interests_type_0_item_data.to_dict()
+                product_interests.append(product_interests_type_0_item)
+
+
+        else:
+            product_interests = self.product_interests
+
+        missing_info: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.missing_info, Unset):
+            missing_info = self.missing_info.to_dict()
+
 
         field_dict: dict[str, Any] = {}
 
@@ -702,6 +830,18 @@ class ContactDetailDto:
             field_dict["provinceSource"] = province_source
         if region is not UNSET:
             field_dict["region"] = region
+        if contact_status_changed_at is not UNSET:
+            field_dict["contactStatusChangedAt"] = contact_status_changed_at
+        if lost_reason is not UNSET:
+            field_dict["lostReason"] = lost_reason
+        if reach_status_id is not UNSET:
+            field_dict["reachStatusId"] = reach_status_id
+        if short_name is not UNSET:
+            field_dict["shortName"] = short_name
+        if product_interests is not UNSET:
+            field_dict["productInterests"] = product_interests
+        if missing_info is not UNSET:
+            field_dict["missingInfo"] = missing_info
 
         return field_dict
 
@@ -711,9 +851,11 @@ class ContactDetailDto:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.contact_detail_dto_custom_fields_type_0 import ContactDetailDtoCustomFieldsType0 # noqa: PLC0415
         from ..models.contact_first_touch_dto import ContactFirstTouchDto # noqa: PLC0415
+        from ..models.contact_missing_info_dto import ContactMissingInfoDto # noqa: PLC0415
+        from ..models.contact_product_interest import ContactProductInterest # noqa: PLC0415
+        from ..models.contacts_tag_dto import ContactsTagDto # noqa: PLC0415
         from ..models.customer_profile_dto import CustomerProfileDto # noqa: PLC0415
         from ..models.supplier_info_ref_dto import SupplierInfoRefDto # noqa: PLC0415
-        from ..models.tag_dto import TagDto # noqa: PLC0415
         d = dict(src_dict)
         _id = d.pop("id", UNSET)
         id: UUID | Unset
@@ -997,7 +1139,7 @@ class ContactDetailDto:
         source_ref = _parse_source_ref(d.pop("sourceRef", UNSET))
 
 
-        def _parse_tags(data: object) -> list[TagDto] | None | Unset:
+        def _parse_tags(data: object) -> list[ContactsTagDto] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -1008,7 +1150,7 @@ class ContactDetailDto:
                 tags_type_0 = []
                 _tags_type_0 = data
                 for tags_type_0_item_data in (_tags_type_0):
-                    tags_type_0_item = TagDto.from_dict(tags_type_0_item_data)
+                    tags_type_0_item = ContactsTagDto.from_dict(tags_type_0_item_data)
 
 
 
@@ -1017,7 +1159,7 @@ class ContactDetailDto:
                 return tags_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(list[TagDto] | None | Unset, data)
+            return cast(list[ContactsTagDto] | None | Unset, data)
 
         tags = _parse_tags(d.pop("tags", UNSET))
 
@@ -1564,6 +1706,101 @@ class ContactDetailDto:
         region = _parse_region(d.pop("region", UNSET))
 
 
+        def _parse_contact_status_changed_at(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                contact_status_changed_at_type_0 = datetime.datetime.fromisoformat(data)
+
+
+
+                return contact_status_changed_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        contact_status_changed_at = _parse_contact_status_changed_at(d.pop("contactStatusChangedAt", UNSET))
+
+
+        def _parse_lost_reason(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        lost_reason = _parse_lost_reason(d.pop("lostReason", UNSET))
+
+
+        def _parse_reach_status_id(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                reach_status_id_type_0 = UUID(data)
+
+
+
+                return reach_status_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        reach_status_id = _parse_reach_status_id(d.pop("reachStatusId", UNSET))
+
+
+        def _parse_short_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        short_name = _parse_short_name(d.pop("shortName", UNSET))
+
+
+        def _parse_product_interests(data: object) -> list[ContactProductInterest] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                product_interests_type_0 = []
+                _product_interests_type_0 = data
+                for product_interests_type_0_item_data in (_product_interests_type_0):
+                    product_interests_type_0_item = ContactProductInterest.from_dict(product_interests_type_0_item_data)
+
+
+
+                    product_interests_type_0.append(product_interests_type_0_item)
+
+                return product_interests_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[ContactProductInterest] | None | Unset, data)
+
+        product_interests = _parse_product_interests(d.pop("productInterests", UNSET))
+
+
+        _missing_info = d.pop("missingInfo", UNSET)
+        missing_info: ContactMissingInfoDto | Unset
+        if isinstance(_missing_info,  Unset):
+            missing_info = UNSET
+        else:
+            missing_info = ContactMissingInfoDto.from_dict(_missing_info)
+
+
+
+
         contact_detail_dto = cls(
             id=id,
             code=code,
@@ -1636,6 +1873,12 @@ class ContactDetailDto:
             campaign_touched_at=campaign_touched_at,
             province_source=province_source,
             region=region,
+            contact_status_changed_at=contact_status_changed_at,
+            lost_reason=lost_reason,
+            reach_status_id=reach_status_id,
+            short_name=short_name,
+            product_interests=product_interests,
+            missing_info=missing_info,
         )
 
         return contact_detail_dto

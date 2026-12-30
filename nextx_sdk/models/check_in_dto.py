@@ -15,6 +15,7 @@ import datetime
 
 if TYPE_CHECKING:
   from ..models.check_in_active_rental_dto import CheckInActiveRentalDto
+  from ..models.check_in_companion_dto import CheckInCompanionDto
 
 
 
@@ -29,67 +30,131 @@ class CheckInDto:
     
 
     id: UUID
+    """ Id bản ghi """
     gym_profile_id: UUID
+    """ Id hồ sơ hội viên """
     member_code: None | str
+    """ Mã hội viên """
     member_name: None | str
+    """ Tên hội viên """
     checkin_type: None | str
+    """ Loại lượt vào, ví dụ `PT` """
     checkin_time: datetime.datetime
+    """ Giờ vào """
     is_valid: bool
+    """ Lượt hợp lệ """
     is_manual_override: bool
+    """ Nhân viên cho vào bằng tay """
     created_at: datetime.datetime
+    """ Thời điểm tạo """
     has_photo: bool
+    """ Có ảnh """
     count_for_commission: bool
+    """ Tính công cho huấn luyện viên; `false` vẫn trừ buổi của hội viên """
+    is_pt_session: bool
+    """ Là buổi với huấn luyện viên """
     branch_id: None | Unset | UUID = UNSET
+    """ Id chi nhánh """
     credential_type: None | str | Unset = UNSET
+    """ Cách nhận diện: `FACE`, `FINGERPRINT`, `CARD`, `QR_CODE`, `MIFARE` """
     checkout_time: datetime.datetime | None | Unset = UNSET
+    """ Giờ ra """
     invalid_reason: None | str | Unset = UNSET
+    """ Lý do không hợp lệ """
     device_name: None | str | Unset = UNSET
+    """ Tên thiết bị """
     zone_id: None | Unset | UUID = UNSET
+    """ Id khu vực """
     access_decision: None | str | Unset = UNSET
+    """ Kết quả cho vào """
     deny_reason: None | str | Unset = UNSET
+    """ Lý do không cho vào """
     ticket_id: None | Unset | UUID = UNSET
+    """ Id phiếu hỗ trợ """
     ticket_code: None | str | Unset = UNSET
+    """ Mã vé """
     guest_name: None | str | Unset = UNSET
+    """ Tên khách """
     guest_phone: None | str | Unset = UNSET
+    """ Số điện thoại khách """
     subscription_id: None | Unset | UUID = UNSET
+    """ Id gói đã đăng ký """
     contract_code: None | str | Unset = UNSET
+    """ Mã hợp đồng """
     package_name: None | str | Unset = UNSET
+    """ Tên gói """
     avatar_key: None | str | Unset = UNSET
+    """ Khoá tệp ảnh đại diện đã tải lên """
     branch_name: None | str | Unset = UNSET
+    """ Tên chi nhánh """
     avatar_url: None | str | Unset = UNSET
+    """ Đường dẫn ảnh đại diện """
     subscription_status: None | str | Unset = UNSET
+    """ Trạng thái gói """
     subscription_expire_date: datetime.date | None | Unset = UNSET
+    """ Ngày hết hạn gói """
     subscription_total_sessions: int | None | Unset = UNSET
+    """ Tổng số buổi của gói """
     subscription_used_sessions: int | None | Unset = UNSET
+    """ Số buổi đã dùng của gói """
     package_mode: None | str | Unset = UNSET
+    """ Hình thức gói, ví dụ `FLEXIBLE` linh hoạt """
     sessions_remaining_snapshot: int | None | Unset = UNSET
+    """ Số buổi còn lại lúc vào """
     pt_id: None | Unset | UUID = UNSET
+    """ Id huấn luyện viên """
     pt_name: None | str | Unset = UNSET
+    """ Tên huấn luyện viên """
     sessions_deducted: int | None | Unset = UNSET
+    """ Số buổi đã trừ """
     service_code: None | str | Unset = UNSET
+    """ Mã dịch vụ """
     checkin_source: None | str | Unset = UNSET
+    """ Vào bằng cách nào """
     notes: None | str | Unset = UNSET
+    """ Ghi chú """
     package_type: None | str | Unset = UNSET
+    """ Loại gói: `STANDARD` tập thường, `PT` huấn luyện viên, `CLASS` lớp """
     group_member_allocation: int | None | Unset = UNSET
     group_member_remaining: int | None | Unset = UNSET
     photo_url: None | str | Unset = UNSET
+    """ Đường dẫn ảnh """
     registered_face_url: None | str | Unset = UNSET
+    """ Ảnh khuôn mặt đã đăng ký """
     phone: None | str | Unset = UNSET
+    """ Số điện thoại """
     debt_remaining: float | None | Unset = UNSET
+    """ Nợ còn lại, VND """
     checkin_count_today: int | None | Unset = UNSET
+    """ Số lượt vào hôm nay """
     member_note: None | str | Unset = UNSET
+    """ Ghi chú hội viên """
     contract_note: None | str | Unset = UNSET
+    """ Ghi chú hợp đồng """
     package_note: None | str | Unset = UNSET
+    """ Ghi chú gói """
     pt_code: None | str | Unset = UNSET
+    """ Mã huấn luyện viên """
     pt_avatar_url: None | str | Unset = UNSET
+    """ Ảnh huấn luyện viên """
     gym_hours: None | str | Unset = UNSET
+    """ Số giờ trong phòng tập """
     sale_staff_name: None | str | Unset = UNSET
+    """ Tên nhân viên bán """
     days_remaining: int | None | Unset = UNSET
+    """ Số ngày còn lại """
     subscription_start_date: datetime.date | None | Unset = UNSET
+    """ Ngày bắt đầu gói """
     commission_removed_reason: None | str | Unset = UNSET
+    """ Lý do bỏ tính công """
     commission_changed_at: datetime.datetime | None | Unset = UNSET
+    """ Đổi tính công lúc """
     commission_changed_by_name: None | str | Unset = UNSET
+    """ Người đổi tính công """
     active_rentals: list[CheckInActiveRentalDto] | None | Unset = UNSET
+    """ Đồ đang mượn """
+    companions: list[CheckInCompanionDto] | None | Unset = UNSET
+    """ Người đi cùng """
 
 
 
@@ -97,6 +162,7 @@ class CheckInDto:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.check_in_active_rental_dto import CheckInActiveRentalDto # noqa: PLC0415
+        from ..models.check_in_companion_dto import CheckInCompanionDto # noqa: PLC0415
         id = str(self.id)
 
         gym_profile_id = str(self.gym_profile_id)
@@ -121,6 +187,8 @@ class CheckInDto:
         has_photo = self.has_photo
 
         count_for_commission = self.count_for_commission
+
+        is_pt_session = self.is_pt_session
 
         branch_id: None | str | Unset
         if isinstance(self.branch_id, Unset):
@@ -453,6 +521,19 @@ class CheckInDto:
         else:
             active_rentals = self.active_rentals
 
+        companions: list[dict[str, Any]] | None | Unset
+        if isinstance(self.companions, Unset):
+            companions = UNSET
+        elif isinstance(self.companions, list):
+            companions = []
+            for companions_type_0_item_data in self.companions:
+                companions_type_0_item = companions_type_0_item_data.to_dict()
+                companions.append(companions_type_0_item)
+
+
+        else:
+            companions = self.companions
+
 
         field_dict: dict[str, Any] = {}
 
@@ -468,6 +549,7 @@ class CheckInDto:
             "createdAt": created_at,
             "hasPhoto": has_photo,
             "countForCommission": count_for_commission,
+            "isPtSession": is_pt_session,
         })
         if branch_id is not UNSET:
             field_dict["branchId"] = branch_id
@@ -571,6 +653,8 @@ class CheckInDto:
             field_dict["commissionChangedByName"] = commission_changed_by_name
         if active_rentals is not UNSET:
             field_dict["activeRentals"] = active_rentals
+        if companions is not UNSET:
+            field_dict["companions"] = companions
 
         return field_dict
 
@@ -579,6 +663,7 @@ class CheckInDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.check_in_active_rental_dto import CheckInActiveRentalDto # noqa: PLC0415
+        from ..models.check_in_companion_dto import CheckInCompanionDto # noqa: PLC0415
         d = dict(src_dict)
         id = UUID(d.pop("id"))
 
@@ -631,6 +716,8 @@ class CheckInDto:
         has_photo = d.pop("hasPhoto")
 
         count_for_commission = d.pop("countForCommission")
+
+        is_pt_session = d.pop("isPtSession")
 
         def _parse_branch_id(data: object) -> None | Unset | UUID:
             if data is None:
@@ -1247,6 +1334,31 @@ class CheckInDto:
         active_rentals = _parse_active_rentals(d.pop("activeRentals", UNSET))
 
 
+        def _parse_companions(data: object) -> list[CheckInCompanionDto] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                companions_type_0 = []
+                _companions_type_0 = data
+                for companions_type_0_item_data in (_companions_type_0):
+                    companions_type_0_item = CheckInCompanionDto.from_dict(companions_type_0_item_data)
+
+
+
+                    companions_type_0.append(companions_type_0_item)
+
+                return companions_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[CheckInCompanionDto] | None | Unset, data)
+
+        companions = _parse_companions(d.pop("companions", UNSET))
+
+
         check_in_dto = cls(
             id=id,
             gym_profile_id=gym_profile_id,
@@ -1259,6 +1371,7 @@ class CheckInDto:
             created_at=created_at,
             has_photo=has_photo,
             count_for_commission=count_for_commission,
+            is_pt_session=is_pt_session,
             branch_id=branch_id,
             credential_type=credential_type,
             checkout_time=checkout_time,
@@ -1310,6 +1423,7 @@ class CheckInDto:
             commission_changed_at=commission_changed_at,
             commission_changed_by_name=commission_changed_by_name,
             active_rentals=active_rentals,
+            companions=companions,
         )
 
         return check_in_dto

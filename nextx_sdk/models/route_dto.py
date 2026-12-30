@@ -27,23 +27,41 @@ class RouteDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     route_code: None | str | Unset = UNSET
+    """ Mã tuyến """
     name: None | str | Unset = UNSET
+    """ Tên """
     channel_code: None | str | Unset = UNSET
+    """ Mã kênh bán """
     status: None | str | Unset = UNSET
+    """ Trạng thái """
     zone_id: None | Unset | UUID = UNSET
+    """ Id khu vực """
     branch_id: UUID | Unset = UNSET
+    """ Id chi nhánh """
     day_of_week: list[int] | None | Unset = UNSET
+    """ Thứ trong tuần """
     visit_frequency: None | str | Unset = UNSET
+    """ Tần suất ghé điểm bán """
     vehicle_type: None | str | Unset = UNSET
+    """ Loại xe """
     color_hex: None | str | Unset = UNSET
+    """ Mã màu """
     description: None | str | Unset = UNSET
+    """ Mô tả """
     stop_count: int | Unset = UNSET
+    """ Số điểm dừng """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
     assigned_count: int | Unset = UNSET
+    """ Số đã giao """
     start_date: datetime.date | None | Unset = UNSET
+    """ Ngày bắt đầu """
     today_visit_count: int | Unset = UNSET
+    """ Số lượt ghé hôm nay """
     today_completed_count: int | Unset = UNSET
+    """ Số đã xong hôm nay """
 
 
 

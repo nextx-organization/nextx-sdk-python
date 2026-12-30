@@ -71,9 +71,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[InvoiceDetailDto | ProblemDetails]:
-    """ Lấy chi tiết hóa đơn
-
-     Trả về thông tin hóa đơn kèm danh sách dòng hàng.
+    """ Chi tiết 1 hoá đơn điện tử (kèm dòng hàng).
 
     Args:
         id (UUID):
@@ -104,9 +102,7 @@ def sync(
     client: AuthenticatedClient | Client,
 
 ) -> InvoiceDetailDto | ProblemDetails | None:
-    """ Lấy chi tiết hóa đơn
-
-     Trả về thông tin hóa đơn kèm danh sách dòng hàng.
+    """ Chi tiết 1 hoá đơn điện tử (kèm dòng hàng).
 
     Args:
         id (UUID):
@@ -132,9 +128,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[InvoiceDetailDto | ProblemDetails]:
-    """ Lấy chi tiết hóa đơn
-
-     Trả về thông tin hóa đơn kèm danh sách dòng hàng.
+    """ Chi tiết 1 hoá đơn điện tử (kèm dòng hàng).
 
     Args:
         id (UUID):
@@ -165,9 +159,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
 
 ) -> InvoiceDetailDto | ProblemDetails | None:
-    """ Lấy chi tiết hóa đơn
-
-     Trả về thông tin hóa đơn kèm danh sách dòng hàng.
+    """ Chi tiết 1 hoá đơn điện tử (kèm dòng hàng).
 
     Args:
         id (UUID):

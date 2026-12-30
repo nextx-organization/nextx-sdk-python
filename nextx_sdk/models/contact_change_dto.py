@@ -27,20 +27,35 @@ class ContactChangeDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     code: None | str | Unset = UNSET
+    """ Mã """
     contact_type: None | str | Unset = UNSET
+    """ Loại khách: `INDIVIDUAL` cá nhân, `BUSINESS` doanh nghiệp """
     lifecycle_stage: None | str | Unset = UNSET
+    """ Chặng của khách, ví dụ `Lead`, `Mql`, `Sql`, `Customer` """
     city: None | str | Unset = UNSET
+    """ Tỉnh hoặc thành phố """
     province_code: None | str | Unset = UNSET
+    """ Mã tỉnh, thành """
     assignee_id: None | Unset | UUID = UNSET
+    """ Id người được giao """
     branch_id: None | Unset | UUID = UNSET
+    """ Id chi nhánh """
     source_id: None | Unset | UUID = UNSET
+    """ Id nguồn """
     lead_score: int | Unset = UNSET
+    """ Điểm tiềm năng """
     lead_tier: None | str | Unset = UNSET
+    """ Hạng lead """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
     updated_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm cập nhật gần nhất """
     is_deleted: bool | Unset = UNSET
+    """ Đã xoá """
     deleted_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm xoá """
 
 
 

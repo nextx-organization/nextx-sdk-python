@@ -37,6 +37,8 @@ def _get_kwargs(
     stock_from: float | Unset = UNSET,
     stock_to: float | Unset = UNSET,
     sort_dir: str | Unset = UNSET,
+    sell_on_app: bool | Unset = UNSET,
+    for_sale: bool | Unset = False,
 
 ) -> dict[str, Any]:
     
@@ -100,6 +102,10 @@ def _get_kwargs(
 
     params["sortDir"] = sort_dir
 
+    params["sellOnApp"] = sell_on_app
+
+    params["forSale"] = for_sale
+
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -160,11 +166,11 @@ def sync_detailed(
     stock_from: float | Unset = UNSET,
     stock_to: float | Unset = UNSET,
     sort_dir: str | Unset = UNSET,
+    sell_on_app: bool | Unset = UNSET,
+    for_sale: bool | Unset = False,
 
 ) -> Response[ProductListResult]:
-    """ Danh sách sản phẩm
-
-     Hỗ trợ filter theo status, category, type. Tìm kiếm theo tên (partial) hoặc SKU (exact).
+    """ Liệt kê / tìm sản phẩm (pageSize mặc định 50).
 
     Args:
         status (str | Unset):
@@ -186,6 +192,8 @@ def sync_detailed(
         stock_from (float | Unset):
         stock_to (float | Unset):
         sort_dir (str | Unset):
+        sell_on_app (bool | Unset):
+        for_sale (bool | Unset):  Default: False.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -216,6 +224,8 @@ price_to=price_to,
 stock_from=stock_from,
 stock_to=stock_to,
 sort_dir=sort_dir,
+sell_on_app=sell_on_app,
+for_sale=for_sale,
 
     )
 
@@ -247,11 +257,11 @@ def sync(
     stock_from: float | Unset = UNSET,
     stock_to: float | Unset = UNSET,
     sort_dir: str | Unset = UNSET,
+    sell_on_app: bool | Unset = UNSET,
+    for_sale: bool | Unset = False,
 
 ) -> ProductListResult | None:
-    """ Danh sách sản phẩm
-
-     Hỗ trợ filter theo status, category, type. Tìm kiếm theo tên (partial) hoặc SKU (exact).
+    """ Liệt kê / tìm sản phẩm (pageSize mặc định 50).
 
     Args:
         status (str | Unset):
@@ -273,6 +283,8 @@ def sync(
         stock_from (float | Unset):
         stock_to (float | Unset):
         sort_dir (str | Unset):
+        sell_on_app (bool | Unset):
+        for_sale (bool | Unset):  Default: False.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -304,6 +316,8 @@ price_to=price_to,
 stock_from=stock_from,
 stock_to=stock_to,
 sort_dir=sort_dir,
+sell_on_app=sell_on_app,
+for_sale=for_sale,
 
     ).parsed
 
@@ -329,11 +343,11 @@ async def asyncio_detailed(
     stock_from: float | Unset = UNSET,
     stock_to: float | Unset = UNSET,
     sort_dir: str | Unset = UNSET,
+    sell_on_app: bool | Unset = UNSET,
+    for_sale: bool | Unset = False,
 
 ) -> Response[ProductListResult]:
-    """ Danh sách sản phẩm
-
-     Hỗ trợ filter theo status, category, type. Tìm kiếm theo tên (partial) hoặc SKU (exact).
+    """ Liệt kê / tìm sản phẩm (pageSize mặc định 50).
 
     Args:
         status (str | Unset):
@@ -355,6 +369,8 @@ async def asyncio_detailed(
         stock_from (float | Unset):
         stock_to (float | Unset):
         sort_dir (str | Unset):
+        sell_on_app (bool | Unset):
+        for_sale (bool | Unset):  Default: False.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -385,6 +401,8 @@ price_to=price_to,
 stock_from=stock_from,
 stock_to=stock_to,
 sort_dir=sort_dir,
+sell_on_app=sell_on_app,
+for_sale=for_sale,
 
     )
 
@@ -416,11 +434,11 @@ async def asyncio(
     stock_from: float | Unset = UNSET,
     stock_to: float | Unset = UNSET,
     sort_dir: str | Unset = UNSET,
+    sell_on_app: bool | Unset = UNSET,
+    for_sale: bool | Unset = False,
 
 ) -> ProductListResult | None:
-    """ Danh sách sản phẩm
-
-     Hỗ trợ filter theo status, category, type. Tìm kiếm theo tên (partial) hoặc SKU (exact).
+    """ Liệt kê / tìm sản phẩm (pageSize mặc định 50).
 
     Args:
         status (str | Unset):
@@ -442,6 +460,8 @@ async def asyncio(
         stock_from (float | Unset):
         stock_to (float | Unset):
         sort_dir (str | Unset):
+        sell_on_app (bool | Unset):
+        for_sale (bool | Unset):  Default: False.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -473,5 +493,7 @@ price_to=price_to,
 stock_from=stock_from,
 stock_to=stock_to,
 sort_dir=sort_dir,
+sell_on_app=sell_on_app,
+for_sale=for_sale,
 
     )).parsed

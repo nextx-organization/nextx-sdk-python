@@ -51,6 +51,10 @@ def _get_kwargs(
     interacted_from: datetime.date | Unset = UNSET,
     interacted_to: datetime.date | Unset = UNSET,
     import_batch_id: UUID | Unset = UNSET,
+    stage_overdue: bool | Unset = UNSET,
+    status_changed_from: datetime.datetime | Unset = UNSET,
+    reach_status_id: UUID | Unset = UNSET,
+    returning_only: bool | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -176,6 +180,20 @@ def _get_kwargs(
         json_import_batch_id = str(import_batch_id)
     params["importBatchId"] = json_import_batch_id
 
+    params["stageOverdue"] = stage_overdue
+
+    json_status_changed_from: str | Unset = UNSET
+    if not isinstance(status_changed_from, Unset):
+        json_status_changed_from = status_changed_from.isoformat()
+    params["statusChangedFrom"] = json_status_changed_from
+
+    json_reach_status_id: str | Unset = UNSET
+    if not isinstance(reach_status_id, Unset):
+        json_reach_status_id = str(reach_status_id)
+    params["reachStatusId"] = json_reach_status_id
+
+    params["returningOnly"] = returning_only
+
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -255,13 +273,13 @@ def sync_detailed(
     interacted_from: datetime.date | Unset = UNSET,
     interacted_to: datetime.date | Unset = UNSET,
     import_batch_id: UUID | Unset = UNSET,
+    stage_overdue: bool | Unset = UNSET,
+    status_changed_from: datetime.datetime | Unset = UNSET,
+    reach_status_id: UUID | Unset = UNSET,
+    returning_only: bool | Unset = UNSET,
 
 ) -> Response[PagedResultOfContactSummaryDto | ProblemDetails]:
-    """ Lấy danh sách contacts
-
-     Hỗ trợ full-text search, filter theo tier, tag, ngày tạo, nguồn, phụ trách, ngành, loại khách hàng,
-    trùng lặp. Drill-down dashboard: customerCreatedFrom/customerCreatedTo (có CustomerProfile tạo trong
-    khoảng), inactiveDays=N (không có activity nào trong N ngày gần nhất). Kết quả phân trang.
+    """ Tìm/liệt kê liên hệ.
 
     Args:
         page_number (int | Unset):  Default: 1.
@@ -295,6 +313,10 @@ def sync_detailed(
         interacted_from (datetime.date | Unset):
         interacted_to (datetime.date | Unset):
         import_batch_id (UUID | Unset):
+        stage_overdue (bool | Unset):
+        status_changed_from (datetime.datetime | Unset):
+        reach_status_id (UUID | Unset):
+        returning_only (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -337,6 +359,10 @@ updated_since=updated_since,
 interacted_from=interacted_from,
 interacted_to=interacted_to,
 import_batch_id=import_batch_id,
+stage_overdue=stage_overdue,
+status_changed_from=status_changed_from,
+reach_status_id=reach_status_id,
+returning_only=returning_only,
 
     )
 
@@ -380,13 +406,13 @@ def sync(
     interacted_from: datetime.date | Unset = UNSET,
     interacted_to: datetime.date | Unset = UNSET,
     import_batch_id: UUID | Unset = UNSET,
+    stage_overdue: bool | Unset = UNSET,
+    status_changed_from: datetime.datetime | Unset = UNSET,
+    reach_status_id: UUID | Unset = UNSET,
+    returning_only: bool | Unset = UNSET,
 
 ) -> PagedResultOfContactSummaryDto | ProblemDetails | None:
-    """ Lấy danh sách contacts
-
-     Hỗ trợ full-text search, filter theo tier, tag, ngày tạo, nguồn, phụ trách, ngành, loại khách hàng,
-    trùng lặp. Drill-down dashboard: customerCreatedFrom/customerCreatedTo (có CustomerProfile tạo trong
-    khoảng), inactiveDays=N (không có activity nào trong N ngày gần nhất). Kết quả phân trang.
+    """ Tìm/liệt kê liên hệ.
 
     Args:
         page_number (int | Unset):  Default: 1.
@@ -420,6 +446,10 @@ def sync(
         interacted_from (datetime.date | Unset):
         interacted_to (datetime.date | Unset):
         import_batch_id (UUID | Unset):
+        stage_overdue (bool | Unset):
+        status_changed_from (datetime.datetime | Unset):
+        reach_status_id (UUID | Unset):
+        returning_only (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -463,6 +493,10 @@ updated_since=updated_since,
 interacted_from=interacted_from,
 interacted_to=interacted_to,
 import_batch_id=import_batch_id,
+stage_overdue=stage_overdue,
+status_changed_from=status_changed_from,
+reach_status_id=reach_status_id,
+returning_only=returning_only,
 
     ).parsed
 
@@ -500,13 +534,13 @@ async def asyncio_detailed(
     interacted_from: datetime.date | Unset = UNSET,
     interacted_to: datetime.date | Unset = UNSET,
     import_batch_id: UUID | Unset = UNSET,
+    stage_overdue: bool | Unset = UNSET,
+    status_changed_from: datetime.datetime | Unset = UNSET,
+    reach_status_id: UUID | Unset = UNSET,
+    returning_only: bool | Unset = UNSET,
 
 ) -> Response[PagedResultOfContactSummaryDto | ProblemDetails]:
-    """ Lấy danh sách contacts
-
-     Hỗ trợ full-text search, filter theo tier, tag, ngày tạo, nguồn, phụ trách, ngành, loại khách hàng,
-    trùng lặp. Drill-down dashboard: customerCreatedFrom/customerCreatedTo (có CustomerProfile tạo trong
-    khoảng), inactiveDays=N (không có activity nào trong N ngày gần nhất). Kết quả phân trang.
+    """ Tìm/liệt kê liên hệ.
 
     Args:
         page_number (int | Unset):  Default: 1.
@@ -540,6 +574,10 @@ async def asyncio_detailed(
         interacted_from (datetime.date | Unset):
         interacted_to (datetime.date | Unset):
         import_batch_id (UUID | Unset):
+        stage_overdue (bool | Unset):
+        status_changed_from (datetime.datetime | Unset):
+        reach_status_id (UUID | Unset):
+        returning_only (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -582,6 +620,10 @@ updated_since=updated_since,
 interacted_from=interacted_from,
 interacted_to=interacted_to,
 import_batch_id=import_batch_id,
+stage_overdue=stage_overdue,
+status_changed_from=status_changed_from,
+reach_status_id=reach_status_id,
+returning_only=returning_only,
 
     )
 
@@ -625,13 +667,13 @@ async def asyncio(
     interacted_from: datetime.date | Unset = UNSET,
     interacted_to: datetime.date | Unset = UNSET,
     import_batch_id: UUID | Unset = UNSET,
+    stage_overdue: bool | Unset = UNSET,
+    status_changed_from: datetime.datetime | Unset = UNSET,
+    reach_status_id: UUID | Unset = UNSET,
+    returning_only: bool | Unset = UNSET,
 
 ) -> PagedResultOfContactSummaryDto | ProblemDetails | None:
-    """ Lấy danh sách contacts
-
-     Hỗ trợ full-text search, filter theo tier, tag, ngày tạo, nguồn, phụ trách, ngành, loại khách hàng,
-    trùng lặp. Drill-down dashboard: customerCreatedFrom/customerCreatedTo (có CustomerProfile tạo trong
-    khoảng), inactiveDays=N (không có activity nào trong N ngày gần nhất). Kết quả phân trang.
+    """ Tìm/liệt kê liên hệ.
 
     Args:
         page_number (int | Unset):  Default: 1.
@@ -665,6 +707,10 @@ async def asyncio(
         interacted_from (datetime.date | Unset):
         interacted_to (datetime.date | Unset):
         import_batch_id (UUID | Unset):
+        stage_overdue (bool | Unset):
+        status_changed_from (datetime.datetime | Unset):
+        reach_status_id (UUID | Unset):
+        returning_only (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -708,5 +754,9 @@ updated_since=updated_since,
 interacted_from=interacted_from,
 interacted_to=interacted_to,
 import_batch_id=import_batch_id,
+stage_overdue=stage_overdue,
+status_changed_from=status_changed_from,
+reach_status_id=reach_status_id,
+returning_only=returning_only,
 
     )).parsed

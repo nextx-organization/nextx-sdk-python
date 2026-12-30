@@ -108,11 +108,8 @@ def sync_detailed(
     body: PartnerOriginateRequest | Unset = UNSET,
 
 ) -> Response[PartnerCallDto | ProblemDetails]:
-    """ Bấm gọi thay tổng đài viên (click-to-call)
-
-     Đổ chuông tổng đài viên trước, họ nhấc máy mới quay sang khách. Gửi đúng một trong agentId /
-    agentEmail / extension. Số khách nhận mọi cách viết, trả về E.164. Gửi kèm header Idempotency-Key để
-    bấm lặp không tạo 2 cuộc.
+    """ Bấm gọi từ phần mềm của bạn: máy tổng đài viên đổ chuông trước, nhấc máy rồi mới gọi khách. Gửi đúng
+    một trong agentId, agentEmail hoặc extension.
 
     Args:
         body (PartnerOriginateRequest | Unset):
@@ -143,11 +140,8 @@ def sync(
     body: PartnerOriginateRequest | Unset = UNSET,
 
 ) -> PartnerCallDto | ProblemDetails | None:
-    """ Bấm gọi thay tổng đài viên (click-to-call)
-
-     Đổ chuông tổng đài viên trước, họ nhấc máy mới quay sang khách. Gửi đúng một trong agentId /
-    agentEmail / extension. Số khách nhận mọi cách viết, trả về E.164. Gửi kèm header Idempotency-Key để
-    bấm lặp không tạo 2 cuộc.
+    """ Bấm gọi từ phần mềm của bạn: máy tổng đài viên đổ chuông trước, nhấc máy rồi mới gọi khách. Gửi đúng
+    một trong agentId, agentEmail hoặc extension.
 
     Args:
         body (PartnerOriginateRequest | Unset):
@@ -173,11 +167,8 @@ async def asyncio_detailed(
     body: PartnerOriginateRequest | Unset = UNSET,
 
 ) -> Response[PartnerCallDto | ProblemDetails]:
-    """ Bấm gọi thay tổng đài viên (click-to-call)
-
-     Đổ chuông tổng đài viên trước, họ nhấc máy mới quay sang khách. Gửi đúng một trong agentId /
-    agentEmail / extension. Số khách nhận mọi cách viết, trả về E.164. Gửi kèm header Idempotency-Key để
-    bấm lặp không tạo 2 cuộc.
+    """ Bấm gọi từ phần mềm của bạn: máy tổng đài viên đổ chuông trước, nhấc máy rồi mới gọi khách. Gửi đúng
+    một trong agentId, agentEmail hoặc extension.
 
     Args:
         body (PartnerOriginateRequest | Unset):
@@ -208,11 +199,8 @@ async def asyncio(
     body: PartnerOriginateRequest | Unset = UNSET,
 
 ) -> PartnerCallDto | ProblemDetails | None:
-    """ Bấm gọi thay tổng đài viên (click-to-call)
-
-     Đổ chuông tổng đài viên trước, họ nhấc máy mới quay sang khách. Gửi đúng một trong agentId /
-    agentEmail / extension. Số khách nhận mọi cách viết, trả về E.164. Gửi kèm header Idempotency-Key để
-    bấm lặp không tạo 2 cuộc.
+    """ Bấm gọi từ phần mềm của bạn: máy tổng đài viên đổ chuông trước, nhấc máy rồi mới gọi khách. Gửi đúng
+    một trong agentId, agentEmail hoặc extension.
 
     Args:
         body (PartnerOriginateRequest | Unset):

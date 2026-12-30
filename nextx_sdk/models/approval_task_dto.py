@@ -27,18 +27,31 @@ class ApprovalTaskDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     instance_id: UUID | Unset = UNSET
+    """ Id phiếu duyệt """
     node_id: UUID | Unset = UNSET
+    """ Id bước """
     approver_id: UUID | Unset = UNSET
+    """ Id người duyệt """
     status: None | str | Unset = UNSET
+    """ Trạng thái """
     task_kind: None | str | Unset = UNSET
+    """ Mã loại việc lấy từ cài đặt loại việc; chuỗi rỗng là bỏ loại """
     comment: None | str | Unset = UNSET
+    """ Nhận xét """
     acted_at: datetime.datetime | None | Unset = UNSET
+    """ Xử lý lúc """
     origin_task_id: None | Unset | UUID = UNSET
+    """ Id việc duyệt gốc """
     position: int | Unset = UNSET
+    """ Chức vụ """
     due_at: datetime.datetime | None | Unset = UNSET
+    """ Hạn hoàn thành """
     escalated_at: datetime.datetime | None | Unset = UNSET
+    """ Chuyển cấp lúc """
     delegated_for_user_id: None | Unset | UUID = UNSET
+    """ Id người uỷ quyền """
 
 
 

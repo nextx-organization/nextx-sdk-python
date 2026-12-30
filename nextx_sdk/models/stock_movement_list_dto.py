@@ -27,32 +27,59 @@ class StockMovementListDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     occurred_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm xảy ra """
     source: None | str | Unset = UNSET
+    """ Nguồn """
     product_id: UUID | Unset = UNSET
+    """ Id sản phẩm """
     product_name: None | str | Unset = UNSET
+    """ Tên sản phẩm """
     sku: None | str | Unset = UNSET
+    """ Mã hàng """
     movement_type: None | str | Unset = UNSET
+    """ Loại nhập, xuất """
     group: None | str | Unset = UNSET
+    """ Nhóm """
     direction: None | str | Unset = UNSET
+    """ Chiều """
     quantity: float | Unset = UNSET
+    """ Số lượng """
     before_quantity: float | None | Unset = UNSET
+    """ Tồn trước """
     after_quantity: float | None | Unset = UNSET
+    """ Tồn sau """
     branch_id: UUID | Unset = UNSET
+    """ Id chi nhánh """
     branch_name: None | str | Unset = UNSET
+    """ Tên chi nhánh """
     reference_type: None | str | Unset = UNSET
+    """ Loại chứng từ liên quan """
     reference_id: None | Unset | UUID = UNSET
+    """ Id chứng từ liên quan """
     reference_code: None | str | Unset = UNSET
+    """ Mã chứng từ liên quan """
     customer_code: None | str | Unset = UNSET
+    """ Mã khách hàng """
     customer_name: None | str | Unset = UNSET
+    """ Tên khách hàng """
     created_by_id: None | Unset | UUID = UNSET
+    """ Id người tạo """
     created_by_name: None | str | Unset = UNSET
+    """ Người tạo """
     is_reversal: bool | Unset = UNSET
+    """ Là bút toán đảo """
     unit_price: float | None | Unset = UNSET
+    """ Đơn giá, VND """
     unit_cost: float | None | Unset = UNSET
+    """ Giá nhập mỗi đơn vị, VND """
     notes: None | str | Unset = UNSET
+    """ Ghi chú """
     category_id: None | Unset | UUID = UNSET
+    """ Id danh mục """
     category_name: None | str | Unset = UNSET
+    """ Tên danh mục """
 
 
 

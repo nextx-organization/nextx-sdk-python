@@ -27,25 +27,45 @@ class OrderChangeDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     code: None | str | Unset = UNSET
+    """ Mã """
     order_type: None | str | Unset = UNSET
+    """ Loại đơn, ví dụ `SALE` đơn bán, `PRE_ORDER` đơn đặt """
     status: None | str | Unset = UNSET
+    """ Trạng thái """
     crm_contact_id: None | Unset | UUID = UNSET
+    """ Id khách hàng trong CRM """
     branch_id: UUID | Unset = UNSET
+    """ Id chi nhánh """
     subtotal: float | Unset = UNSET
+    """ Tạm tính, VND """
     discount_amount: float | Unset = UNSET
+    """ Tiền giảm giá, VND """
     tax_amount: float | Unset = UNSET
+    """ Tiền thuế, VND """
     shipping_fee: float | Unset = UNSET
+    """ Phí giao hàng, VND """
     total: float | Unset = UNSET
+    """ Tổng cộng """
     paid_amount: float | Unset = UNSET
+    """ Số tiền đã trả, VND """
     channel_code: None | str | Unset = UNSET
+    """ Mã kênh bán """
     order_date: datetime.datetime | None | Unset = UNSET
+    """ Ngày đặt hàng """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
     confirmed_at: datetime.datetime | None | Unset = UNSET
+    """ Xác nhận lúc """
     cancelled_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm huỷ """
     updated_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm cập nhật gần nhất """
     is_deleted: bool | Unset = UNSET
+    """ Đã xoá """
     deleted_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm xoá """
 
 
 

@@ -83,9 +83,7 @@ def sync_detailed(
     size: int | Unset = 20,
 
 ) -> Response[PagedResultOfEmailTemplateListDto]:
-    """ Lấy danh sách email templates
-
-     Trả về danh sách phân trang các email template trong workspace. Có thể lọc theo category và từ khóa.
+    """ Liệt kê mẫu email.
 
     Args:
         category (str | Unset):
@@ -125,9 +123,7 @@ def sync(
     size: int | Unset = 20,
 
 ) -> PagedResultOfEmailTemplateListDto | None:
-    """ Lấy danh sách email templates
-
-     Trả về danh sách phân trang các email template trong workspace. Có thể lọc theo category và từ khóa.
+    """ Liệt kê mẫu email.
 
     Args:
         category (str | Unset):
@@ -162,9 +158,7 @@ async def asyncio_detailed(
     size: int | Unset = 20,
 
 ) -> Response[PagedResultOfEmailTemplateListDto]:
-    """ Lấy danh sách email templates
-
-     Trả về danh sách phân trang các email template trong workspace. Có thể lọc theo category và từ khóa.
+    """ Liệt kê mẫu email.
 
     Args:
         category (str | Unset):
@@ -204,9 +198,7 @@ async def asyncio(
     size: int | Unset = 20,
 
 ) -> PagedResultOfEmailTemplateListDto | None:
-    """ Lấy danh sách email templates
-
-     Trả về danh sách phân trang các email template trong workspace. Có thể lọc theo category và từ khóa.
+    """ Liệt kê mẫu email.
 
     Args:
         category (str | Unset):

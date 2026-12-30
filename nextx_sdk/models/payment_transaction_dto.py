@@ -27,22 +27,38 @@ class PaymentTransactionDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     intent_id: UUID | Unset = UNSET
+    """ Id yêu cầu thanh toán """
     provider_code: None | str | Unset = UNSET
+    """ Mã nhà cung cấp dịch vụ """
     reference_type: None | str | Unset = UNSET
+    """ Loại chứng từ liên quan """
     reference_id: None | Unset | UUID = UNSET
+    """ Id chứng từ liên quan """
     amount: int | Unset = UNSET
+    """ Số tiền, VND """
     net_amount: int | Unset = UNSET
+    """ Thực nhận, VND """
     currency: None | str | Unset = UNSET
+    """ Loại tiền """
     provider_transaction_id: None | str | Unset = UNSET
+    """ Mã giao dịch bên cổng thanh toán """
     paid_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm thanh toán """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
     provider_approval_code: None | str | Unset = UNSET
+    """ Mã chuẩn chi """
     payment_instrument: None | str | Unset = UNSET
+    """ Phương tiện thanh toán """
     payment_instrument_detail: None | str | Unset = UNSET
     refunded_amount: int | Unset = UNSET
+    """ Số tiền đã hoàn, VND """
     refund_count: int | Unset = UNSET
+    """ Số lần hoàn tiền """
     latest_refund_status: None | str | Unset = UNSET
+    """ Trạng thái hoàn tiền gần nhất """
 
 
 

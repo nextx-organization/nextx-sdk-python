@@ -54,6 +54,15 @@ def _get_kwargs(
     unassigned: bool | Unset = UNSET,
     approved: bool | Unset = UNSET,
     updated_since: datetime.datetime | Unset = UNSET,
+    source_codes: list[str] | Unset = UNSET,
+    created_via: list[str] | Unset = UNSET,
+    shipment_state: str | Unset = UNSET,
+    include_items: bool | Unset = False,
+    paid_from: datetime.datetime | Unset = UNSET,
+    paid_to: datetime.datetime | Unset = UNSET,
+    receipt_review: str | Unset = UNSET,
+    customer_assigned_from: datetime.datetime | Unset = UNSET,
+    customer_assigned_to: datetime.datetime | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -174,6 +183,46 @@ def _get_kwargs(
         json_updated_since = updated_since.isoformat()
     params["updatedSince"] = json_updated_since
 
+    json_source_codes: list[str] | Unset = UNSET
+    if not isinstance(source_codes, Unset):
+        json_source_codes = source_codes
+
+
+    params["sourceCodes"] = json_source_codes
+
+    json_created_via: list[str] | Unset = UNSET
+    if not isinstance(created_via, Unset):
+        json_created_via = created_via
+
+
+    params["createdVia"] = json_created_via
+
+    params["shipmentState"] = shipment_state
+
+    params["includeItems"] = include_items
+
+    json_paid_from: str | Unset = UNSET
+    if not isinstance(paid_from, Unset):
+        json_paid_from = paid_from.isoformat()
+    params["paidFrom"] = json_paid_from
+
+    json_paid_to: str | Unset = UNSET
+    if not isinstance(paid_to, Unset):
+        json_paid_to = paid_to.isoformat()
+    params["paidTo"] = json_paid_to
+
+    params["receiptReview"] = receipt_review
+
+    json_customer_assigned_from: str | Unset = UNSET
+    if not isinstance(customer_assigned_from, Unset):
+        json_customer_assigned_from = customer_assigned_from.isoformat()
+    params["customerAssignedFrom"] = json_customer_assigned_from
+
+    json_customer_assigned_to: str | Unset = UNSET
+    if not isinstance(customer_assigned_to, Unset):
+        json_customer_assigned_to = customer_assigned_to.isoformat()
+    params["customerAssignedTo"] = json_customer_assigned_to
+
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -256,19 +305,19 @@ def sync_detailed(
     unassigned: bool | Unset = UNSET,
     approved: bool | Unset = UNSET,
     updated_since: datetime.datetime | Unset = UNSET,
+    source_codes: list[str] | Unset = UNSET,
+    created_via: list[str] | Unset = UNSET,
+    shipment_state: str | Unset = UNSET,
+    include_items: bool | Unset = False,
+    paid_from: datetime.datetime | Unset = UNSET,
+    paid_to: datetime.datetime | Unset = UNSET,
+    receipt_review: str | Unset = UNSET,
+    customer_assigned_from: datetime.datetime | Unset = UNSET,
+    customer_assigned_to: datetime.datetime | Unset = UNSET,
 
 ) -> Response[OrderListResult | ProblemDetails]:
-    """ Danh sách đơn hàng
-
-     Filter: type, status, branch, date, khách hàng, phương thức thanh toán, người tạo, khoảng tiền, có
-    công nợ, khung giờ của ngày đặt đơn (order_date ?? created_at) theo giờ VN (hourFrom/hourTo, 0-23,
-    hourFrom <= hourTo), sản phẩm trong đơn (productId), đơn đã thu đủ tiền nhưng chưa hoàn thành
-    (paidNotCompleted), điểm bán (outletId), NV giao hàng đã gán (deliveryEmployeeId). Tìm kiếm theo mã
-    đơn / ghi chú. Sort: code, total, paid, debt, created_at, confirmed_at, completed_at, order_date.
-    Kèm summary (Σ tổng tiền / đã thu / còn nợ theo bộ lọc). paymentBreakdown của mỗi đơn = tiền đã thu
-    theo từng PTTT, gom từ phiếu thu (fallback payment_breakdown_json → payment_method).
-    includePaymentMethods=true trả thêm paymentMethodsPresent = tập mã PTTT của TOÀN BỘ tập đã lọc để
-    dựng cột động — ĐẮT (2 truy vấn quét cả tập), gửi khi đổi bộ lọc chứ đừng gửi mỗi lần lật trang.
+    """ Liệt kê đơn hàng / đơn đặt hàng theo bộ lọc, kèm summary. API key giới hạn chi nhánh chỉ thấy đơn
+    của chi nhánh được cấp.
 
     Args:
         order_type (str | Unset):
@@ -305,6 +354,15 @@ def sync_detailed(
         unassigned (bool | Unset):
         approved (bool | Unset):
         updated_since (datetime.datetime | Unset):
+        source_codes (list[str] | Unset):
+        created_via (list[str] | Unset):
+        shipment_state (str | Unset):
+        include_items (bool | Unset):  Default: False.
+        paid_from (datetime.datetime | Unset):
+        paid_to (datetime.datetime | Unset):
+        receipt_review (str | Unset):
+        customer_assigned_from (datetime.datetime | Unset):
+        customer_assigned_to (datetime.datetime | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -350,6 +408,15 @@ bank_account_id=bank_account_id,
 unassigned=unassigned,
 approved=approved,
 updated_since=updated_since,
+source_codes=source_codes,
+created_via=created_via,
+shipment_state=shipment_state,
+include_items=include_items,
+paid_from=paid_from,
+paid_to=paid_to,
+receipt_review=receipt_review,
+customer_assigned_from=customer_assigned_from,
+customer_assigned_to=customer_assigned_to,
 
     )
 
@@ -396,19 +463,19 @@ def sync(
     unassigned: bool | Unset = UNSET,
     approved: bool | Unset = UNSET,
     updated_since: datetime.datetime | Unset = UNSET,
+    source_codes: list[str] | Unset = UNSET,
+    created_via: list[str] | Unset = UNSET,
+    shipment_state: str | Unset = UNSET,
+    include_items: bool | Unset = False,
+    paid_from: datetime.datetime | Unset = UNSET,
+    paid_to: datetime.datetime | Unset = UNSET,
+    receipt_review: str | Unset = UNSET,
+    customer_assigned_from: datetime.datetime | Unset = UNSET,
+    customer_assigned_to: datetime.datetime | Unset = UNSET,
 
 ) -> OrderListResult | ProblemDetails | None:
-    """ Danh sách đơn hàng
-
-     Filter: type, status, branch, date, khách hàng, phương thức thanh toán, người tạo, khoảng tiền, có
-    công nợ, khung giờ của ngày đặt đơn (order_date ?? created_at) theo giờ VN (hourFrom/hourTo, 0-23,
-    hourFrom <= hourTo), sản phẩm trong đơn (productId), đơn đã thu đủ tiền nhưng chưa hoàn thành
-    (paidNotCompleted), điểm bán (outletId), NV giao hàng đã gán (deliveryEmployeeId). Tìm kiếm theo mã
-    đơn / ghi chú. Sort: code, total, paid, debt, created_at, confirmed_at, completed_at, order_date.
-    Kèm summary (Σ tổng tiền / đã thu / còn nợ theo bộ lọc). paymentBreakdown của mỗi đơn = tiền đã thu
-    theo từng PTTT, gom từ phiếu thu (fallback payment_breakdown_json → payment_method).
-    includePaymentMethods=true trả thêm paymentMethodsPresent = tập mã PTTT của TOÀN BỘ tập đã lọc để
-    dựng cột động — ĐẮT (2 truy vấn quét cả tập), gửi khi đổi bộ lọc chứ đừng gửi mỗi lần lật trang.
+    """ Liệt kê đơn hàng / đơn đặt hàng theo bộ lọc, kèm summary. API key giới hạn chi nhánh chỉ thấy đơn
+    của chi nhánh được cấp.
 
     Args:
         order_type (str | Unset):
@@ -445,6 +512,15 @@ def sync(
         unassigned (bool | Unset):
         approved (bool | Unset):
         updated_since (datetime.datetime | Unset):
+        source_codes (list[str] | Unset):
+        created_via (list[str] | Unset):
+        shipment_state (str | Unset):
+        include_items (bool | Unset):  Default: False.
+        paid_from (datetime.datetime | Unset):
+        paid_to (datetime.datetime | Unset):
+        receipt_review (str | Unset):
+        customer_assigned_from (datetime.datetime | Unset):
+        customer_assigned_to (datetime.datetime | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -491,6 +567,15 @@ bank_account_id=bank_account_id,
 unassigned=unassigned,
 approved=approved,
 updated_since=updated_since,
+source_codes=source_codes,
+created_via=created_via,
+shipment_state=shipment_state,
+include_items=include_items,
+paid_from=paid_from,
+paid_to=paid_to,
+receipt_review=receipt_review,
+customer_assigned_from=customer_assigned_from,
+customer_assigned_to=customer_assigned_to,
 
     ).parsed
 
@@ -531,19 +616,19 @@ async def asyncio_detailed(
     unassigned: bool | Unset = UNSET,
     approved: bool | Unset = UNSET,
     updated_since: datetime.datetime | Unset = UNSET,
+    source_codes: list[str] | Unset = UNSET,
+    created_via: list[str] | Unset = UNSET,
+    shipment_state: str | Unset = UNSET,
+    include_items: bool | Unset = False,
+    paid_from: datetime.datetime | Unset = UNSET,
+    paid_to: datetime.datetime | Unset = UNSET,
+    receipt_review: str | Unset = UNSET,
+    customer_assigned_from: datetime.datetime | Unset = UNSET,
+    customer_assigned_to: datetime.datetime | Unset = UNSET,
 
 ) -> Response[OrderListResult | ProblemDetails]:
-    """ Danh sách đơn hàng
-
-     Filter: type, status, branch, date, khách hàng, phương thức thanh toán, người tạo, khoảng tiền, có
-    công nợ, khung giờ của ngày đặt đơn (order_date ?? created_at) theo giờ VN (hourFrom/hourTo, 0-23,
-    hourFrom <= hourTo), sản phẩm trong đơn (productId), đơn đã thu đủ tiền nhưng chưa hoàn thành
-    (paidNotCompleted), điểm bán (outletId), NV giao hàng đã gán (deliveryEmployeeId). Tìm kiếm theo mã
-    đơn / ghi chú. Sort: code, total, paid, debt, created_at, confirmed_at, completed_at, order_date.
-    Kèm summary (Σ tổng tiền / đã thu / còn nợ theo bộ lọc). paymentBreakdown của mỗi đơn = tiền đã thu
-    theo từng PTTT, gom từ phiếu thu (fallback payment_breakdown_json → payment_method).
-    includePaymentMethods=true trả thêm paymentMethodsPresent = tập mã PTTT của TOÀN BỘ tập đã lọc để
-    dựng cột động — ĐẮT (2 truy vấn quét cả tập), gửi khi đổi bộ lọc chứ đừng gửi mỗi lần lật trang.
+    """ Liệt kê đơn hàng / đơn đặt hàng theo bộ lọc, kèm summary. API key giới hạn chi nhánh chỉ thấy đơn
+    của chi nhánh được cấp.
 
     Args:
         order_type (str | Unset):
@@ -580,6 +665,15 @@ async def asyncio_detailed(
         unassigned (bool | Unset):
         approved (bool | Unset):
         updated_since (datetime.datetime | Unset):
+        source_codes (list[str] | Unset):
+        created_via (list[str] | Unset):
+        shipment_state (str | Unset):
+        include_items (bool | Unset):  Default: False.
+        paid_from (datetime.datetime | Unset):
+        paid_to (datetime.datetime | Unset):
+        receipt_review (str | Unset):
+        customer_assigned_from (datetime.datetime | Unset):
+        customer_assigned_to (datetime.datetime | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -625,6 +719,15 @@ bank_account_id=bank_account_id,
 unassigned=unassigned,
 approved=approved,
 updated_since=updated_since,
+source_codes=source_codes,
+created_via=created_via,
+shipment_state=shipment_state,
+include_items=include_items,
+paid_from=paid_from,
+paid_to=paid_to,
+receipt_review=receipt_review,
+customer_assigned_from=customer_assigned_from,
+customer_assigned_to=customer_assigned_to,
 
     )
 
@@ -671,19 +774,19 @@ async def asyncio(
     unassigned: bool | Unset = UNSET,
     approved: bool | Unset = UNSET,
     updated_since: datetime.datetime | Unset = UNSET,
+    source_codes: list[str] | Unset = UNSET,
+    created_via: list[str] | Unset = UNSET,
+    shipment_state: str | Unset = UNSET,
+    include_items: bool | Unset = False,
+    paid_from: datetime.datetime | Unset = UNSET,
+    paid_to: datetime.datetime | Unset = UNSET,
+    receipt_review: str | Unset = UNSET,
+    customer_assigned_from: datetime.datetime | Unset = UNSET,
+    customer_assigned_to: datetime.datetime | Unset = UNSET,
 
 ) -> OrderListResult | ProblemDetails | None:
-    """ Danh sách đơn hàng
-
-     Filter: type, status, branch, date, khách hàng, phương thức thanh toán, người tạo, khoảng tiền, có
-    công nợ, khung giờ của ngày đặt đơn (order_date ?? created_at) theo giờ VN (hourFrom/hourTo, 0-23,
-    hourFrom <= hourTo), sản phẩm trong đơn (productId), đơn đã thu đủ tiền nhưng chưa hoàn thành
-    (paidNotCompleted), điểm bán (outletId), NV giao hàng đã gán (deliveryEmployeeId). Tìm kiếm theo mã
-    đơn / ghi chú. Sort: code, total, paid, debt, created_at, confirmed_at, completed_at, order_date.
-    Kèm summary (Σ tổng tiền / đã thu / còn nợ theo bộ lọc). paymentBreakdown của mỗi đơn = tiền đã thu
-    theo từng PTTT, gom từ phiếu thu (fallback payment_breakdown_json → payment_method).
-    includePaymentMethods=true trả thêm paymentMethodsPresent = tập mã PTTT của TOÀN BỘ tập đã lọc để
-    dựng cột động — ĐẮT (2 truy vấn quét cả tập), gửi khi đổi bộ lọc chứ đừng gửi mỗi lần lật trang.
+    """ Liệt kê đơn hàng / đơn đặt hàng theo bộ lọc, kèm summary. API key giới hạn chi nhánh chỉ thấy đơn
+    của chi nhánh được cấp.
 
     Args:
         order_type (str | Unset):
@@ -720,6 +823,15 @@ async def asyncio(
         unassigned (bool | Unset):
         approved (bool | Unset):
         updated_since (datetime.datetime | Unset):
+        source_codes (list[str] | Unset):
+        created_via (list[str] | Unset):
+        shipment_state (str | Unset):
+        include_items (bool | Unset):  Default: False.
+        paid_from (datetime.datetime | Unset):
+        paid_to (datetime.datetime | Unset):
+        receipt_review (str | Unset):
+        customer_assigned_from (datetime.datetime | Unset):
+        customer_assigned_to (datetime.datetime | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -766,5 +878,14 @@ bank_account_id=bank_account_id,
 unassigned=unassigned,
 approved=approved,
 updated_since=updated_since,
+source_codes=source_codes,
+created_via=created_via,
+shipment_state=shipment_state,
+include_items=include_items,
+paid_from=paid_from,
+paid_to=paid_to,
+receipt_review=receipt_review,
+customer_assigned_from=customer_assigned_from,
+customer_assigned_to=customer_assigned_to,
 
     )).parsed

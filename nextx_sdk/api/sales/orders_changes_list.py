@@ -91,10 +91,8 @@ def sync_detailed(
     limit: int | Unset = 500,
 
 ) -> Response[OrderChangesResult | ProblemDetails]:
-    """ Thay đổi đơn hàng để tải tăng dần
-
-     Phân trang bằng cursor, không đếm và không tính tổng. Có đơn đã xoá (isDeleted). Lần đầu truyền
-    updatedSince, các lần sau truyền nextCursor. limit tối đa 1000.
+    """ Thay đổi đơn hàng để tải tăng dần (items, nextCursor, hasMore), có cả đơn đã xoá. Áp giới hạn chi
+    nhánh của API key. limit mặc định 500, kẹp 1–1000.
 
     Args:
         cursor (str | Unset):
@@ -131,10 +129,8 @@ def sync(
     limit: int | Unset = 500,
 
 ) -> OrderChangesResult | ProblemDetails | None:
-    """ Thay đổi đơn hàng để tải tăng dần
-
-     Phân trang bằng cursor, không đếm và không tính tổng. Có đơn đã xoá (isDeleted). Lần đầu truyền
-    updatedSince, các lần sau truyền nextCursor. limit tối đa 1000.
+    """ Thay đổi đơn hàng để tải tăng dần (items, nextCursor, hasMore), có cả đơn đã xoá. Áp giới hạn chi
+    nhánh của API key. limit mặc định 500, kẹp 1–1000.
 
     Args:
         cursor (str | Unset):
@@ -166,10 +162,8 @@ async def asyncio_detailed(
     limit: int | Unset = 500,
 
 ) -> Response[OrderChangesResult | ProblemDetails]:
-    """ Thay đổi đơn hàng để tải tăng dần
-
-     Phân trang bằng cursor, không đếm và không tính tổng. Có đơn đã xoá (isDeleted). Lần đầu truyền
-    updatedSince, các lần sau truyền nextCursor. limit tối đa 1000.
+    """ Thay đổi đơn hàng để tải tăng dần (items, nextCursor, hasMore), có cả đơn đã xoá. Áp giới hạn chi
+    nhánh của API key. limit mặc định 500, kẹp 1–1000.
 
     Args:
         cursor (str | Unset):
@@ -206,10 +200,8 @@ async def asyncio(
     limit: int | Unset = 500,
 
 ) -> OrderChangesResult | ProblemDetails | None:
-    """ Thay đổi đơn hàng để tải tăng dần
-
-     Phân trang bằng cursor, không đếm và không tính tổng. Có đơn đã xoá (isDeleted). Lần đầu truyền
-    updatedSince, các lần sau truyền nextCursor. limit tối đa 1000.
+    """ Thay đổi đơn hàng để tải tăng dần (items, nextCursor, hasMore), có cả đơn đã xoá. Áp giới hạn chi
+    nhánh của API key. limit mặc định 500, kẹp 1–1000.
 
     Args:
         cursor (str | Unset):

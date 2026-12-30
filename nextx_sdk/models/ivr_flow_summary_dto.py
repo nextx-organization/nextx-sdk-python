@@ -27,13 +27,21 @@ class IvrFlowSummaryDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     name: None | str | Unset = UNSET
+    """ Tên """
     status: None | str | Unset = UNSET
+    """ Trạng thái """
     version: int | Unset = UNSET
+    """ Phiên bản """
     node_count: int | Unset = UNSET
+    """ Số bước trong kịch bản """
     is_linked_to_did: bool | Unset = UNSET
+    """ Đã gắn với đầu số """
     published_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm đưa vào dùng """
     updated_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm cập nhật gần nhất """
 
 
 

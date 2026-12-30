@@ -68,7 +68,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[list[EmployeeDeviceCredentialDto]]:
-    """ Danh sách credential đã đăng ký của nhân viên
+    """ Liệt kê vân tay/khuôn mặt/thẻ của 1 nhân viên.
 
     Args:
         employee_id (UUID):
@@ -99,7 +99,7 @@ def sync(
     client: AuthenticatedClient | Client,
 
 ) -> list[EmployeeDeviceCredentialDto] | None:
-    """ Danh sách credential đã đăng ký của nhân viên
+    """ Liệt kê vân tay/khuôn mặt/thẻ của 1 nhân viên.
 
     Args:
         employee_id (UUID):
@@ -125,7 +125,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[list[EmployeeDeviceCredentialDto]]:
-    """ Danh sách credential đã đăng ký của nhân viên
+    """ Liệt kê vân tay/khuôn mặt/thẻ của 1 nhân viên.
 
     Args:
         employee_id (UUID):
@@ -156,7 +156,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
 
 ) -> list[EmployeeDeviceCredentialDto] | None:
-    """ Danh sách credential đã đăng ký của nhân viên
+    """ Liệt kê vân tay/khuôn mặt/thẻ của 1 nhân viên.
 
     Args:
         employee_id (UUID):

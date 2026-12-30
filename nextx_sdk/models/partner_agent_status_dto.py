@@ -29,8 +29,11 @@ class PartnerAgentStatusDto:
 
     agent: PartnerAgentDto | Unset = UNSET
     status: None | str | Unset = UNSET
+    """ Trạng thái """
     since: datetime.datetime | None | Unset = UNSET
+    """ Từ thời điểm """
     registered: bool | Unset = UNSET
+    """ Đã kết nối tổng đài """
 
 
 

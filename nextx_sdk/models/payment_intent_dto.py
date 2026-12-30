@@ -27,21 +27,37 @@ class PaymentIntentDto:
     
 
     intent_id: UUID | Unset = UNSET
+    """ Id yêu cầu thanh toán """
     status: None | str | Unset = UNSET
+    """ Trạng thái """
     provider_code: None | str | Unset = UNSET
+    """ Mã nhà cung cấp dịch vụ """
     payment_url: None | str | Unset = UNSET
+    """ Đường dẫn thanh toán """
     qr_code_data: None | str | Unset = UNSET
+    """ Nội dung mã QR """
     amount: int | Unset = UNSET
+    """ Số tiền, VND """
     currency: None | str | Unset = UNSET
+    """ Loại tiền """
     reference_type: None | str | Unset = UNSET
+    """ Loại chứng từ liên quan """
     reference_id: UUID | Unset = UNSET
+    """ Id chứng từ liên quan """
     payer_type: None | str | Unset = UNSET
+    """ Loại người trả tiền """
     payer_id: UUID | Unset = UNSET
+    """ Id người trả tiền """
     description: None | str | Unset = UNSET
+    """ Mô tả """
     expires_at: datetime.datetime | Unset = UNSET
+    """ Hết hạn lúc """
     completed_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm hoàn tất """
     transaction_id: None | Unset | UUID = UNSET
+    """ Id giao dịch """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
 
 
 

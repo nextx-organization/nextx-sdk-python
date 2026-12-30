@@ -8,6 +8,8 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.record_filter_conjunction import check_record_filter_conjunction
+from ..models.record_filter_conjunction import RecordFilterConjunction
 from ..types import UNSET, Unset
 from typing import cast
 
@@ -26,9 +28,12 @@ T = TypeVar("T", bound="RecordFilter")
 class RecordFilter:
     
 
-    conjunction: None | str | Unset = UNSET
-    conditions: list[FilterCondition] | None | Unset = UNSET
+    conjunction: RecordFilterConjunction
+    """ Cách nối các điều kiện: `and` hoặc `or` """
+    conditions: list[FilterCondition] | None
+    """ Các điều kiện lọc """
     groups: list[RecordFilter] | None | Unset = UNSET
+    """ Các nhóm điều kiện """
     has_criteria: bool | Unset = UNSET
 
 
@@ -37,16 +42,10 @@ class RecordFilter:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.filter_condition import FilterCondition # noqa: PLC0415
-        conjunction: None | str | Unset
-        if isinstance(self.conjunction, Unset):
-            conjunction = UNSET
-        else:
-            conjunction = self.conjunction
+        conjunction: str = self.conjunction
 
-        conditions: list[dict[str, Any]] | None | Unset
-        if isinstance(self.conditions, Unset):
-            conditions = UNSET
-        elif isinstance(self.conditions, list):
+        conditions: list[dict[str, Any]] | None
+        if isinstance(self.conditions, list):
             conditions = []
             for conditions_type_0_item_data in self.conditions:
                 conditions_type_0_item = conditions_type_0_item_data.to_dict()
@@ -75,11 +74,9 @@ class RecordFilter:
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
+            "conjunction": conjunction,
+            "conditions": conditions,
         })
-        if conjunction is not UNSET:
-            field_dict["conjunction"] = conjunction
-        if conditions is not UNSET:
-            field_dict["conditions"] = conditions
         if groups is not UNSET:
             field_dict["groups"] = groups
         if has_criteria is not UNSET:
@@ -93,20 +90,13 @@ class RecordFilter:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.filter_condition import FilterCondition # noqa: PLC0415
         d = dict(src_dict)
-        def _parse_conjunction(data: object) -> None | str | Unset:
+        conjunction = check_record_filter_conjunction(d.pop("conjunction"))
+
+
+
+
+        def _parse_conditions(data: object) -> list[FilterCondition] | None:
             if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        conjunction = _parse_conjunction(d.pop("conjunction", UNSET))
-
-
-        def _parse_conditions(data: object) -> list[FilterCondition] | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
                 return data
             try:
                 if not isinstance(data, list):
@@ -123,9 +113,9 @@ class RecordFilter:
                 return conditions_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(list[FilterCondition] | None | Unset, data)
+            return cast(list[FilterCondition] | None, data)
 
-        conditions = _parse_conditions(d.pop("conditions", UNSET))
+        conditions = _parse_conditions(d.pop("conditions"))
 
 
         def _parse_groups(data: object) -> list[RecordFilter] | None | Unset:

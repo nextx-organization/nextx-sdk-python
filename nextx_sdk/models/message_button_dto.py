@@ -25,7 +25,9 @@ class MessageButtonDto:
     
 
     title: None | str | Unset = UNSET
+    """ Tiêu đề """
     url: None | str | Unset = UNSET
+    """ Đường dẫn """
 
 
 

@@ -29,23 +29,43 @@ class TaskSummaryDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     code: None | str | Unset = UNSET
+    """ Mã """
     title: None | str | Unset = UNSET
+    """ Tiêu đề """
     status: None | str | Unset = UNSET
+    """ Trạng thái """
     priority: None | str | Unset = UNSET
+    """ Mức ưu tiên """
     due_date: datetime.date | None | Unset = UNSET
+    """ Ngày đến hạn """
     assignee_id: None | Unset | UUID = UNSET
+    """ Id người được giao """
     assignee_name: None | str | Unset = UNSET
+    """ Người phụ trách """
     contact_id: None | Unset | UUID = UNSET
+    """ Id khách hàng trong CRM """
     contact_name: None | str | Unset = UNSET
+    """ Tên khách """
     opportunity_id: None | Unset | UUID = UNSET
+    """ Id cơ hội bán hàng """
     opportunity_name: None | str | Unset = UNSET
+    """ Tên cơ hội """
     ticket_id: None | Unset | UUID = UNSET
+    """ Id phiếu hỗ trợ """
     ticket_subject: None | str | Unset = UNSET
+    """ Tiêu đề phiếu hỗ trợ """
     progress: int | Unset = UNSET
+    """ Tiến độ, % """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
     custom_fields: None | TaskSummaryDtoCustomFieldsType0 | Unset = UNSET
+    """ Giá trị các trường tuỳ chỉnh, dạng mã trường và giá trị """
     remind_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm nhắc """
+    task_kind: None | str | Unset = UNSET
+    """ Mã loại việc lấy từ cài đặt loại việc; chuỗi rỗng là bỏ loại """
 
 
 
@@ -167,6 +187,12 @@ class TaskSummaryDto:
         else:
             remind_at = self.remind_at
 
+        task_kind: None | str | Unset
+        if isinstance(self.task_kind, Unset):
+            task_kind = UNSET
+        else:
+            task_kind = self.task_kind
+
 
         field_dict: dict[str, Any] = {}
 
@@ -208,6 +234,8 @@ class TaskSummaryDto:
             field_dict["customFields"] = custom_fields
         if remind_at is not UNSET:
             field_dict["remindAt"] = remind_at
+        if task_kind is not UNSET:
+            field_dict["taskKind"] = task_kind
 
         return field_dict
 
@@ -459,6 +487,16 @@ class TaskSummaryDto:
         remind_at = _parse_remind_at(d.pop("remindAt", UNSET))
 
 
+        def _parse_task_kind(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        task_kind = _parse_task_kind(d.pop("taskKind", UNSET))
+
+
         task_summary_dto = cls(
             id=id,
             code=code,
@@ -478,6 +516,7 @@ class TaskSummaryDto:
             created_at=created_at,
             custom_fields=custom_fields,
             remind_at=remind_at,
+            task_kind=task_kind,
         )
 
         return task_summary_dto

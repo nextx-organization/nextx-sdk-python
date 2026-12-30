@@ -24,26 +24,23 @@ T = TypeVar("T", bound="OpenApiOrderCustomerRequest")
 class OpenApiOrderCustomerRequest:
     
 
-    full_name: None | str | Unset = UNSET
-    phone: None | str | Unset = UNSET
+    full_name: None | str
+    """ Họ và tên """
+    phone: None | str
+    """ Số điện thoại """
     email: None | str | Unset = UNSET
+    """ Địa chỉ email """
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
-        full_name: None | str | Unset
-        if isinstance(self.full_name, Unset):
-            full_name = UNSET
-        else:
-            full_name = self.full_name
+        full_name: None | str
+        full_name = self.full_name
 
-        phone: None | str | Unset
-        if isinstance(self.phone, Unset):
-            phone = UNSET
-        else:
-            phone = self.phone
+        phone: None | str
+        phone = self.phone
 
         email: None | str | Unset
         if isinstance(self.email, Unset):
@@ -55,11 +52,9 @@ class OpenApiOrderCustomerRequest:
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
+            "fullName": full_name,
+            "phone": phone,
         })
-        if full_name is not UNSET:
-            field_dict["fullName"] = full_name
-        if phone is not UNSET:
-            field_dict["phone"] = phone
         if email is not UNSET:
             field_dict["email"] = email
 
@@ -70,24 +65,20 @@ class OpenApiOrderCustomerRequest:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        def _parse_full_name(data: object) -> None | str | Unset:
+        def _parse_full_name(data: object) -> None | str:
             if data is None:
                 return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
+            return cast(None | str, data)
 
-        full_name = _parse_full_name(d.pop("fullName", UNSET))
+        full_name = _parse_full_name(d.pop("fullName"))
 
 
-        def _parse_phone(data: object) -> None | str | Unset:
+        def _parse_phone(data: object) -> None | str:
             if data is None:
                 return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
+            return cast(None | str, data)
 
-        phone = _parse_phone(d.pop("phone", UNSET))
+        phone = _parse_phone(d.pop("phone"))
 
 
         def _parse_email(data: object) -> None | str | Unset:

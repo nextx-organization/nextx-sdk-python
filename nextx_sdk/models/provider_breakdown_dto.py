@@ -25,10 +25,15 @@ class ProviderBreakdownDto:
     
 
     provider_code: None | str | Unset = UNSET
+    """ Mã nhà cung cấp dịch vụ """
     transaction_count: int | Unset = UNSET
+    """ Số giao dịch """
     total_amount: int | Unset = UNSET
+    """ Tổng tiền, VND """
     success_rate: float | Unset = UNSET
+    """ Tỷ lệ thành công, % """
     avg_fee_rate: float | Unset = UNSET
+    """ Tỷ lệ phí trung bình, % """
 
 
 

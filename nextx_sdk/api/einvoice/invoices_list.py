@@ -116,10 +116,7 @@ def sync_detailed(
     branch_id: UUID | Unset = UNSET,
 
 ) -> Response[InvoiceDtoPagedResult]:
-    """ Lấy danh sách hóa đơn có phân trang
-
-     Lọc theo trạng thái, ngày tháng, nguồn (sales_order/gym_contract/manual) và tìm kiếm theo số HĐ /
-    tên người mua. Kết quả phân trang.
+    """ Liệt kê hoá đơn điện tử.
 
     Args:
         page_number (int | Unset):  Default: 1.
@@ -171,10 +168,7 @@ def sync(
     branch_id: UUID | Unset = UNSET,
 
 ) -> InvoiceDtoPagedResult | None:
-    """ Lấy danh sách hóa đơn có phân trang
-
-     Lọc theo trạng thái, ngày tháng, nguồn (sales_order/gym_contract/manual) và tìm kiếm theo số HĐ /
-    tên người mua. Kết quả phân trang.
+    """ Liệt kê hoá đơn điện tử.
 
     Args:
         page_number (int | Unset):  Default: 1.
@@ -221,10 +215,7 @@ async def asyncio_detailed(
     branch_id: UUID | Unset = UNSET,
 
 ) -> Response[InvoiceDtoPagedResult]:
-    """ Lấy danh sách hóa đơn có phân trang
-
-     Lọc theo trạng thái, ngày tháng, nguồn (sales_order/gym_contract/manual) và tìm kiếm theo số HĐ /
-    tên người mua. Kết quả phân trang.
+    """ Liệt kê hoá đơn điện tử.
 
     Args:
         page_number (int | Unset):  Default: 1.
@@ -276,10 +267,7 @@ async def asyncio(
     branch_id: UUID | Unset = UNSET,
 
 ) -> InvoiceDtoPagedResult | None:
-    """ Lấy danh sách hóa đơn có phân trang
-
-     Lọc theo trạng thái, ngày tháng, nguồn (sales_order/gym_contract/manual) và tìm kiếm theo số HĐ /
-    tên người mua. Kết quả phân trang.
+    """ Liệt kê hoá đơn điện tử.
 
     Args:
         page_number (int | Unset):  Default: 1.

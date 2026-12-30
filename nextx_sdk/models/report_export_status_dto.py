@@ -27,15 +27,25 @@ class ReportExportStatusDto:
     
 
     job_id: UUID | Unset = UNSET
+    """ Id tác vụ chạy nền """
     status: None | str | Unset = UNSET
+    """ Trạng thái """
     download_url: None | str | Unset = UNSET
+    """ Đường dẫn tải về """
     expires_at: datetime.datetime | None | Unset = UNSET
+    """ Hết hạn lúc """
     error_message: None | str | Unset = UNSET
+    """ Nội dung lỗi """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
     report_type: None | str | Unset = UNSET
+    """ Loại báo cáo """
     format_: None | str | Unset = UNSET
+    """ Định dạng tệp """
     supported_formats: list[str] | None | Unset = UNSET
+    """ Các định dạng tải được """
     download_blocked_reason: None | str | Unset = UNSET
+    """ Lý do không tải được """
 
 
 

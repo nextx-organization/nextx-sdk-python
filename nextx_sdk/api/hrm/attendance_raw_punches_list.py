@@ -129,9 +129,7 @@ def sync_detailed(
     all_branches: bool | Unset = False,
 
 ) -> Response[PagedResultOfAttendanceRawPunchDto]:
-    """ Liệt kê raw punch events
-
-     Filter theo employee/status/date range. Status: PENDING / PROCESSED / UNMATCHED / FAILED.
+    """ Liệt kê lượt chấm công thô.
 
     Args:
         employee_id (UUID | Unset):
@@ -195,9 +193,7 @@ def sync(
     all_branches: bool | Unset = False,
 
 ) -> PagedResultOfAttendanceRawPunchDto | None:
-    """ Liệt kê raw punch events
-
-     Filter theo employee/status/date range. Status: PENDING / PROCESSED / UNMATCHED / FAILED.
+    """ Liệt kê lượt chấm công thô.
 
     Args:
         employee_id (UUID | Unset):
@@ -256,9 +252,7 @@ async def asyncio_detailed(
     all_branches: bool | Unset = False,
 
 ) -> Response[PagedResultOfAttendanceRawPunchDto]:
-    """ Liệt kê raw punch events
-
-     Filter theo employee/status/date range. Status: PENDING / PROCESSED / UNMATCHED / FAILED.
+    """ Liệt kê lượt chấm công thô.
 
     Args:
         employee_id (UUID | Unset):
@@ -322,9 +316,7 @@ async def asyncio(
     all_branches: bool | Unset = False,
 
 ) -> PagedResultOfAttendanceRawPunchDto | None:
-    """ Liệt kê raw punch events
-
-     Filter theo employee/status/date range. Status: PENDING / PROCESSED / UNMATCHED / FAILED.
+    """ Liệt kê lượt chấm công thô.
 
     Args:
         employee_id (UUID | Unset):

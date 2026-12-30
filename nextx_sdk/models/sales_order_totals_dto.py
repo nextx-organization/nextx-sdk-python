@@ -24,11 +24,17 @@ class SalesOrderTotalsDto:
     
 
     subtotal: float | Unset = UNSET
+    """ Tạm tính, VND """
     discount_amount: float | Unset = UNSET
+    """ Tiền giảm giá, VND """
     tax_amount: float | Unset = UNSET
+    """ Tiền thuế, VND """
     total: float | Unset = UNSET
+    """ Tổng cộng """
     paid_amount: float | Unset = UNSET
+    """ Số tiền đã trả, VND """
     debt_amount: float | Unset = UNSET
+    """ Số tiền còn nợ, VND """
 
 
 

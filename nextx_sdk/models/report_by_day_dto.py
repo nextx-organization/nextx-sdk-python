@@ -25,10 +25,15 @@ class ReportByDayDto:
     
 
     date: None | str | Unset = UNSET
+    """ Ngày """
     sent: int | Unset = UNSET
+    """ Số đã gửi """
     opens: int | Unset = UNSET
+    """ Lượt mở """
     clicks: int | Unset = UNSET
+    """ Lượt bấm """
     conversions: int | Unset = UNSET
+    """ Số chuyển đổi """
 
 
 

@@ -25,8 +25,11 @@ class SourceBreakdownDto:
     
 
     source: None | str | Unset = UNSET
+    """ Nguồn """
     count: int | Unset = UNSET
+    """ Số lượng """
     amount: float | Unset = UNSET
+    """ Số tiền, VND """
 
 
 

@@ -198,9 +198,8 @@ def sync_detailed(
     f: str | Unset = UNSET,
 
 ) -> Response[CallListResult]:
-    """ Lịch sử cuộc gọi
-
-     PagedResult với filters. Agent role: chỉ thấy calls có agent_id = userId.
+    """ Liệt kê lịch sử cuộc gọi. Lưu ý: call.calls.view là quyền nhạy cảm nên ứng dụng OAuth không xin được
+    quyền này.
 
     Args:
         direction (CallsListDirection | Unset):
@@ -300,9 +299,8 @@ def sync(
     f: str | Unset = UNSET,
 
 ) -> CallListResult | None:
-    """ Lịch sử cuộc gọi
-
-     PagedResult với filters. Agent role: chỉ thấy calls có agent_id = userId.
+    """ Liệt kê lịch sử cuộc gọi. Lưu ý: call.calls.view là quyền nhạy cảm nên ứng dụng OAuth không xin được
+    quyền này.
 
     Args:
         direction (CallsListDirection | Unset):
@@ -397,9 +395,8 @@ async def asyncio_detailed(
     f: str | Unset = UNSET,
 
 ) -> Response[CallListResult]:
-    """ Lịch sử cuộc gọi
-
-     PagedResult với filters. Agent role: chỉ thấy calls có agent_id = userId.
+    """ Liệt kê lịch sử cuộc gọi. Lưu ý: call.calls.view là quyền nhạy cảm nên ứng dụng OAuth không xin được
+    quyền này.
 
     Args:
         direction (CallsListDirection | Unset):
@@ -499,9 +496,8 @@ async def asyncio(
     f: str | Unset = UNSET,
 
 ) -> CallListResult | None:
-    """ Lịch sử cuộc gọi
-
-     PagedResult với filters. Agent role: chỉ thấy calls có agent_id = userId.
+    """ Liệt kê lịch sử cuộc gọi. Lưu ý: call.calls.view là quyền nhạy cảm nên ứng dụng OAuth không xin được
+    quyền này.
 
     Args:
         direction (CallsListDirection | Unset):

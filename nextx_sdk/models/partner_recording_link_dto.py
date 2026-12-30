@@ -27,9 +27,13 @@ class PartnerRecordingLinkDto:
     
 
     call_id: UUID | Unset = UNSET
+    """ Id cuộc gọi """
     url: None | str | Unset = UNSET
+    """ Đường dẫn """
     expires_at: datetime.datetime | Unset = UNSET
+    """ Hết hạn lúc """
     content_type: None | str | Unset = UNSET
+    """ Kiểu nội dung """
 
 
 

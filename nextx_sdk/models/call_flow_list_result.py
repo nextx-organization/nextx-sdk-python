@@ -27,10 +27,15 @@ class CallFlowListResult:
     
 
     items: list[CallFlowSummaryDto] | None | Unset = UNSET
+    """ Danh sách các dòng """
     page_number: int | Unset = UNSET
+    """ Trang cần lấy, bắt đầu từ 1 """
     page_size: int | Unset = UNSET
+    """ Số bản ghi mỗi trang """
     total_count: int | Unset = UNSET
+    """ Tổng số bản ghi khớp bộ lọc """
     total_pages: int | Unset = UNSET
+    """ Tổng số trang """
 
 
 

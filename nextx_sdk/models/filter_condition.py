@@ -8,6 +8,8 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.filter_condition_operator import check_filter_condition_operator
+from ..models.filter_condition_operator import FilterConditionOperator
 from ..types import UNSET, Unset
 from typing import cast
 
@@ -24,26 +26,22 @@ T = TypeVar("T", bound="FilterCondition")
 class FilterCondition:
     
 
-    field_id: None | str | Unset = UNSET
-    operator: None | str | Unset = UNSET
+    field_id: None | str
+    """ Id cột """
+    operator: FilterConditionOperator
+    """ Phép so sánh """
     value: Any | Unset = UNSET
+    """ Giá trị """
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
-        field_id: None | str | Unset
-        if isinstance(self.field_id, Unset):
-            field_id = UNSET
-        else:
-            field_id = self.field_id
+        field_id: None | str
+        field_id = self.field_id
 
-        operator: None | str | Unset
-        if isinstance(self.operator, Unset):
-            operator = UNSET
-        else:
-            operator = self.operator
+        operator: str = self.operator
 
         value = self.value
 
@@ -51,11 +49,9 @@ class FilterCondition:
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
+            "fieldId": field_id,
+            "operator": operator,
         })
-        if field_id is not UNSET:
-            field_dict["fieldId"] = field_id
-        if operator is not UNSET:
-            field_dict["operator"] = operator
         if value is not UNSET:
             field_dict["value"] = value
 
@@ -66,24 +62,17 @@ class FilterCondition:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        def _parse_field_id(data: object) -> None | str | Unset:
+        def _parse_field_id(data: object) -> None | str:
             if data is None:
                 return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
+            return cast(None | str, data)
 
-        field_id = _parse_field_id(d.pop("fieldId", UNSET))
+        field_id = _parse_field_id(d.pop("fieldId"))
 
 
-        def _parse_operator(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
+        operator = check_filter_condition_operator(d.pop("operator"))
 
-        operator = _parse_operator(d.pop("operator", UNSET))
+
 
 
         value = d.pop("value", UNSET)

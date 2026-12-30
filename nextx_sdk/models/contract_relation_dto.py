@@ -25,8 +25,11 @@ class ContractRelationDto:
     
 
     kind: None | str
+    """ Loại """
     contract_id: UUID
+    """ Id hợp đồng """
     contract_code: None | str
+    """ Mã hợp đồng """
 
 
 

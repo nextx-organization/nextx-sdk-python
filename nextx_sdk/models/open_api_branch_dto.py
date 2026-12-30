@@ -26,9 +26,13 @@ class OpenApiBranchDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     code: None | str | Unset = UNSET
+    """ Mã """
     name: None | str | Unset = UNSET
+    """ Tên """
     is_default: bool | Unset = UNSET
+    """ Là mặc định """
 
 
 

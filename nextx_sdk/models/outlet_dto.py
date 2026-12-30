@@ -33,35 +33,65 @@ class OutletDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     outlet_code: None | str | Unset = UNSET
+    """ Mã điểm bán """
     outlet_name: None | str | Unset = UNSET
+    """ Tên điểm bán """
     channel_code: None | str | Unset = UNSET
+    """ Mã kênh bán """
     outlet_status: OutletDtoOutletStatus | Unset = UNSET
+    """ Trạng thái điểm bán """
     gps_lat: float | None | Unset = UNSET
+    """ Vĩ độ """
     gps_lng: float | None | Unset = UNSET
+    """ Kinh độ """
     address: None | str | Unset = UNSET
+    """ Địa chỉ """
     zone_id: None | Unset | UUID = UNSET
+    """ Id khu vực """
     branch_id: None | Unset | UUID = UNSET
+    """ Id chi nhánh """
     visit_frequency: OutletDtoVisitFrequency | Unset = UNSET
+    """ Tần suất ghé điểm bán """
     owner_name: None | str | Unset = UNSET
+    """ Tên chủ điểm bán """
     owner_phone: None | str | Unset = UNSET
+    """ Số điện thoại chủ """
     owner_email: None | str | Unset = UNSET
+    """ Email chủ điểm bán """
     last_checkin_at: datetime.datetime | None | Unset = UNSET
+    """ Lần vào hoặc ghé gần nhất """
     assigned_rep_id: None | Unset | UUID = UNSET
+    """ Id nhân viên phụ trách """
     assigned_rep_code: None | str | Unset = UNSET
+    """ Mã nhân viên phụ trách """
     assigned_rep_name: None | str | Unset = UNSET
+    """ Tên nhân viên phụ trách """
     tier: None | str | Unset = UNSET
+    """ Hạng """
     rank: None | str | Unset = UNSET
+    """ Xếp loại điểm bán: `Standard` hoặc `VIP` """
     route_code: None | str | Unset = UNSET
+    """ Mã tuyến """
     assigned_reps: list[OutletAssignedRepDto] | None | Unset = UNSET
+    """ Các nhân viên phụ trách """
     care_status_id: None | Unset | UUID = UNSET
+    """ Id trạng thái chăm sóc điểm bán """
     care_status_name: None | str | Unset = UNSET
+    """ Tên trạng thái chăm sóc """
     care_status_color: None | str | Unset = UNSET
+    """ Màu trạng thái chăm sóc """
     order_count: int | None | Unset = UNSET
+    """ Số đơn hàng """
     order_revenue: float | None | Unset = UNSET
+    """ Doanh thu từ đơn, VND """
     last_order_at: datetime.datetime | None | Unset = UNSET
+    """ Đơn gần nhất lúc """
     tax_code: None | str | Unset = UNSET
+    """ Mã số thuế """
     duplicate_group: int | None | Unset = UNSET
+    """ Nhóm nghi trùng """
 
 
 

@@ -70,7 +70,7 @@ def sync_detailed(
     body: CommentRequest | Unset = UNSET,
 
 ) -> Response[Any]:
-    """ Từ chối task
+    """ Từ chối 1 task phê duyệt.
 
     Args:
         task_id (UUID):
@@ -105,7 +105,7 @@ async def asyncio_detailed(
     body: CommentRequest | Unset = UNSET,
 
 ) -> Response[Any]:
-    """ Từ chối task
+    """ Từ chối 1 task phê duyệt.
 
     Args:
         task_id (UUID):

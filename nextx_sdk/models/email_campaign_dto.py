@@ -31,28 +31,49 @@ class EmailCampaignDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     name: None | str | Unset = UNSET
+    """ Tên """
     subject: None | str | Unset = UNSET
+    """ Tiêu đề """
     preview_text: None | str | Unset = UNSET
+    """ Dòng xem trước của email """
     sender_profile: SenderProfileSummaryDto | Unset = UNSET
     template_id: None | Unset | UUID = UNSET
+    """ Id mẫu """
     audience_filter: AudienceFilterDto | Unset = UNSET
     ab_test_enabled: bool | Unset = UNSET
+    """ Bật thử A/B tiêu đề """
     ab_subject_variant: None | str | Unset = UNSET
+    """ Tiêu đề email của phương án B """
     ab_split_pct: int | None | Unset = UNSET
+    """ Tỷ lệ người nhận của bản thử A/B, tính theo % """
     status: None | str | Unset = UNSET
+    """ Trạng thái """
     recipient_count: int | None | Unset = UNSET
+    """ Số người nhận """
     scheduled_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm hẹn """
     sent_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm gửi """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
     updated_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm cập nhật gần nhất """
     merge_tags: EmailCampaignDtoMergeTagsType0 | None | Unset = UNSET
+    """ Giá trị thay vào chỗ trống trong mẫu """
     optimize_send_time: bool | Unset = UNSET
+    """ Tự chọn giờ gửi phù hợp """
     sent: int | Unset = UNSET
+    """ Số đã gửi """
     delivered: int | Unset = UNSET
+    """ Số đã tới nơi """
     opens_unique: int | Unset = UNSET
+    """ Số người đã mở """
     clicks_unique: int | Unset = UNSET
+    """ Số người đã bấm """
     exclude_recent_days: int | None | Unset = UNSET
+    """ Bỏ người đã nhận trong số ngày gần đây """
 
 
 

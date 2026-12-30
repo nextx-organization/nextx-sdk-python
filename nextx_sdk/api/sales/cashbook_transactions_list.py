@@ -109,10 +109,7 @@ def sync_detailed(
     bank_account_ids: list[UUID] | Unset = UNSET,
 
 ) -> Response[Any]:
-    """ Danh sách bút toán quỹ (append-only)
-
-     Nguồn của báo cáo dòng tiền. Lọc theo quỹ, loại giao dịch (CREDIT/DEBIT), khoảng ngày, tài khoản
-    ngân hàng.
+    """ Bút toán sổ quỹ. Cần scope sales.cashbook.view.
 
     Args:
         account_id (UUID | Unset):
@@ -162,10 +159,7 @@ async def asyncio_detailed(
     bank_account_ids: list[UUID] | Unset = UNSET,
 
 ) -> Response[Any]:
-    """ Danh sách bút toán quỹ (append-only)
-
-     Nguồn của báo cáo dòng tiền. Lọc theo quỹ, loại giao dịch (CREDIT/DEBIT), khoảng ngày, tài khoản
-    ngân hàng.
+    """ Bút toán sổ quỹ. Cần scope sales.cashbook.view.
 
     Args:
         account_id (UUID | Unset):

@@ -14,6 +14,8 @@ from uuid import UUID
 
 if TYPE_CHECKING:
   from ..models.order_item_component_dto import OrderItemComponentDto
+  from ..models.order_item_configuration_input import OrderItemConfigurationInput
+  from ..models.order_item_delivery_plan import OrderItemDeliveryPlan
   from ..models.order_item_discount_dto import OrderItemDiscountDto
   from ..models.order_item_return_lot_dto import OrderItemReturnLotDto
   from ..models.order_item_tax_dto import OrderItemTaxDto
@@ -32,45 +34,87 @@ class OrderItemDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     product_id: UUID | Unset = UNSET
+    """ Id sản phẩm """
     product_name: None | str | Unset = UNSET
+    """ Tên sản phẩm """
     sku: None | str | Unset = UNSET
+    """ Mã hàng """
     variant_id: None | Unset | UUID = UNSET
+    """ Id biến thể sản phẩm """
     variant_name: None | str | Unset = UNSET
+    """ Tên biến thể """
     unit_code: None | str | Unset = UNSET
+    """ Mã đơn vị tính """
     unit_name: None | str | Unset = UNSET
+    """ Tên đơn vị tính """
     quantity: float | Unset = UNSET
+    """ Số lượng """
     unit_price: float | Unset = UNSET
+    """ Đơn giá, VND """
     subtotal: float | Unset = UNSET
+    """ Tạm tính, VND """
     total: float | Unset = UNSET
+    """ Tổng cộng """
     notes: None | str | Unset = UNSET
+    """ Ghi chú """
     discount: OrderItemDiscountDto | Unset = UNSET
     tax: OrderItemTaxDto | Unset = UNSET
     tracking: OrderItemTrackingDto | Unset = UNSET
     variant_code: None | str | Unset = UNSET
+    """ Mã biến thể """
     fulfilled_quantity: float | Unset = UNSET
+    """ Số đã giao """
     unfulfilled_quantity: float | Unset = UNSET
+    """ Số chưa giao """
     converted_qty: float | Unset = UNSET
+    """ Số đã chuyển thành đơn bán """
     remaining_convert_qty: float | Unset = UNSET
+    """ Số còn chuyển được thành đơn bán """
     product_type: None | str | Unset = UNSET
+    """ Loại sản phẩm: `SIMPLE` đơn, `VARIANT` có biến thể """
     returned_quantity: float | Unset = UNSET
+    """ Số đã trả """
     item_note: None | str | Unset = UNSET
+    """ Ghi chú của dòng """
     is_gift: bool | Unset = UNSET
+    """ Là hàng tặng """
+    gift_promotion_name: None | str | Unset = UNSET
+    """ Khuyến mãi tặng món này """
     product_group: None | str | Unset = UNSET
+    """ Nhóm sản phẩm """
     weight: float | None | Unset = UNSET
+    """ Khối lượng """
     weight_unit: None | str | Unset = UNSET
+    """ Đơn vị khối lượng """
     product_item_code: None | str | Unset = UNSET
+    """ Mã hàng """
     sku_code: None | str | Unset = UNSET
+    """ Mã hàng """
     open_return_quantity: float | Unset = UNSET
+    """ Số đang nằm trong phiếu trả chưa xong """
     open_return_codes: list[str] | None | Unset = UNSET
+    """ Mã các phiếu trả đang mở """
     kit_components: list[OrderItemComponentDto] | None | Unset = UNSET
+    """ Các thành phần của combo """
     sku_id: None | Unset | UUID = UNSET
+    """ Id mã hàng """
     lots: list[OrderItemReturnLotDto] | None | Unset = UNSET
+    """ Các lô """
     price_includes_vat: bool | Unset = UNSET
+    """ Giá đã gồm thuế GTGT """
     promo_discount_amount: float | Unset = UNSET
+    """ Tiền giảm do khuyến mãi, VND """
     total_before_order_discount: float | None | Unset = UNSET
+    """ Thành tiền trước khi giảm cả đơn, VND """
     tax_before_order_discount: float | None | Unset = UNSET
+    """ Thuế trước khi giảm cả đơn, VND """
     conversion_to_base: float | Unset = UNSET
+    """ Một đơn vị này bằng bao nhiêu đơn vị cơ bản """
+    delivery_plan: OrderItemDeliveryPlan | Unset = UNSET
+    configuration: OrderItemConfigurationInput | Unset = UNSET
+    managed_ref: None | str | Unset = UNSET
 
 
 
@@ -78,6 +122,8 @@ class OrderItemDto:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.order_item_component_dto import OrderItemComponentDto # noqa: PLC0415
+        from ..models.order_item_configuration_input import OrderItemConfigurationInput # noqa: PLC0415
+        from ..models.order_item_delivery_plan import OrderItemDeliveryPlan # noqa: PLC0415
         from ..models.order_item_discount_dto import OrderItemDiscountDto # noqa: PLC0415
         from ..models.order_item_return_lot_dto import OrderItemReturnLotDto # noqa: PLC0415
         from ..models.order_item_tax_dto import OrderItemTaxDto # noqa: PLC0415
@@ -184,6 +230,12 @@ class OrderItemDto:
 
         is_gift = self.is_gift
 
+        gift_promotion_name: None | str | Unset
+        if isinstance(self.gift_promotion_name, Unset):
+            gift_promotion_name = UNSET
+        else:
+            gift_promotion_name = self.gift_promotion_name
+
         product_group: None | str | Unset
         if isinstance(self.product_group, Unset):
             product_group = UNSET
@@ -278,6 +330,20 @@ class OrderItemDto:
 
         conversion_to_base = self.conversion_to_base
 
+        delivery_plan: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.delivery_plan, Unset):
+            delivery_plan = self.delivery_plan.to_dict()
+
+        configuration: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.configuration, Unset):
+            configuration = self.configuration.to_dict()
+
+        managed_ref: None | str | Unset
+        if isinstance(self.managed_ref, Unset):
+            managed_ref = UNSET
+        else:
+            managed_ref = self.managed_ref
+
 
         field_dict: dict[str, Any] = {}
 
@@ -333,6 +399,8 @@ class OrderItemDto:
             field_dict["itemNote"] = item_note
         if is_gift is not UNSET:
             field_dict["isGift"] = is_gift
+        if gift_promotion_name is not UNSET:
+            field_dict["giftPromotionName"] = gift_promotion_name
         if product_group is not UNSET:
             field_dict["productGroup"] = product_group
         if weight is not UNSET:
@@ -363,6 +431,12 @@ class OrderItemDto:
             field_dict["taxBeforeOrderDiscount"] = tax_before_order_discount
         if conversion_to_base is not UNSET:
             field_dict["conversionToBase"] = conversion_to_base
+        if delivery_plan is not UNSET:
+            field_dict["deliveryPlan"] = delivery_plan
+        if configuration is not UNSET:
+            field_dict["configuration"] = configuration
+        if managed_ref is not UNSET:
+            field_dict["managedRef"] = managed_ref
 
         return field_dict
 
@@ -371,6 +445,8 @@ class OrderItemDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.order_item_component_dto import OrderItemComponentDto # noqa: PLC0415
+        from ..models.order_item_configuration_input import OrderItemConfigurationInput # noqa: PLC0415
+        from ..models.order_item_delivery_plan import OrderItemDeliveryPlan # noqa: PLC0415
         from ..models.order_item_discount_dto import OrderItemDiscountDto # noqa: PLC0415
         from ..models.order_item_return_lot_dto import OrderItemReturnLotDto # noqa: PLC0415
         from ..models.order_item_tax_dto import OrderItemTaxDto # noqa: PLC0415
@@ -556,6 +632,16 @@ class OrderItemDto:
 
         is_gift = d.pop("isGift", UNSET)
 
+        def _parse_gift_promotion_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        gift_promotion_name = _parse_gift_promotion_name(d.pop("giftPromotionName", UNSET))
+
+
         def _parse_product_group(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -722,6 +808,36 @@ class OrderItemDto:
 
         conversion_to_base = d.pop("conversionToBase", UNSET)
 
+        _delivery_plan = d.pop("deliveryPlan", UNSET)
+        delivery_plan: OrderItemDeliveryPlan | Unset
+        if isinstance(_delivery_plan,  Unset):
+            delivery_plan = UNSET
+        else:
+            delivery_plan = OrderItemDeliveryPlan.from_dict(_delivery_plan)
+
+
+
+
+        _configuration = d.pop("configuration", UNSET)
+        configuration: OrderItemConfigurationInput | Unset
+        if isinstance(_configuration,  Unset):
+            configuration = UNSET
+        else:
+            configuration = OrderItemConfigurationInput.from_dict(_configuration)
+
+
+
+
+        def _parse_managed_ref(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        managed_ref = _parse_managed_ref(d.pop("managedRef", UNSET))
+
+
         order_item_dto = cls(
             id=id,
             product_id=product_id,
@@ -748,6 +864,7 @@ class OrderItemDto:
             returned_quantity=returned_quantity,
             item_note=item_note,
             is_gift=is_gift,
+            gift_promotion_name=gift_promotion_name,
             product_group=product_group,
             weight=weight,
             weight_unit=weight_unit,
@@ -763,6 +880,9 @@ class OrderItemDto:
             total_before_order_discount=total_before_order_discount,
             tax_before_order_discount=tax_before_order_discount,
             conversion_to_base=conversion_to_base,
+            delivery_plan=delivery_plan,
+            configuration=configuration,
+            managed_ref=managed_ref,
         )
 
         return order_item_dto

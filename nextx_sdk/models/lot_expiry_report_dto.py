@@ -27,24 +27,43 @@ class LotExpiryReportDto:
     
 
     lot_id: UUID | Unset = UNSET
+    """ Id lô hàng """
     product_name: None | str | Unset = UNSET
+    """ Tên sản phẩm """
     product_code: None | str | Unset = UNSET
+    """ Mã sản phẩm """
     lot_number: None | str | Unset = UNSET
+    """ Số lô """
     expiry_date: datetime.date | None | Unset = UNSET
+    """ Ngày hết hạn """
     days_to_expiry: int | None | Unset = UNSET
+    """ Số ngày đến khi hết hạn """
     available_quantity: float | Unset = UNSET
+    """ Số có thể bán """
     status: None | str | Unset = UNSET
+    """ Trạng thái """
     branch_name: None | str | Unset = UNSET
+    """ Tên chi nhánh """
     total_value: int | Unset = UNSET
+    """ Tổng giá trị, VND """
     category_id: None | Unset | UUID = UNSET
+    """ Id danh mục """
     category_name: None | str | Unset = UNSET
+    """ Tên danh mục """
     sku_code: None | str | Unset = UNSET
+    """ Mã hàng """
     selling_price: float | None | Unset = UNSET
+    """ Giá bán, VND """
     purchase_price: float | None | Unset = UNSET
+    """ Giá nhập, VND """
     variant_id: None | Unset | UUID = UNSET
+    """ Id biến thể sản phẩm """
     variant_name: None | str | Unset = UNSET
+    """ Tên biến thể """
     branch_id: None | Unset | UUID = UNSET
+    """ Id chi nhánh """
     image_url: None | str | Unset = UNSET
+    """ Đường dẫn ảnh """
 
 
 

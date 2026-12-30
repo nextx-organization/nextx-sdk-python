@@ -102,9 +102,7 @@ def sync_detailed(
     zone_id: UUID | Unset = UNSET,
 
 ) -> Response[DailyPlanDtoPagedResult]:
-    """ Danh sách kế hoạch ngày
-
-     Lấy danh sách kế hoạch ngày. Manager/Supervisor xem được tất cả, NV chỉ xem được bản thân.
+    """ Liệt kê kế hoạch viếng thăm hằng ngày.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -150,9 +148,7 @@ def sync(
     zone_id: UUID | Unset = UNSET,
 
 ) -> DailyPlanDtoPagedResult | None:
-    """ Danh sách kế hoạch ngày
-
-     Lấy danh sách kế hoạch ngày. Manager/Supervisor xem được tất cả, NV chỉ xem được bản thân.
+    """ Liệt kê kế hoạch viếng thăm hằng ngày.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -193,9 +189,7 @@ async def asyncio_detailed(
     zone_id: UUID | Unset = UNSET,
 
 ) -> Response[DailyPlanDtoPagedResult]:
-    """ Danh sách kế hoạch ngày
-
-     Lấy danh sách kế hoạch ngày. Manager/Supervisor xem được tất cả, NV chỉ xem được bản thân.
+    """ Liệt kê kế hoạch viếng thăm hằng ngày.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -241,9 +235,7 @@ async def asyncio(
     zone_id: UUID | Unset = UNSET,
 
 ) -> DailyPlanDtoPagedResult | None:
-    """ Danh sách kế hoạch ngày
-
-     Lấy danh sách kế hoạch ngày. Manager/Supervisor xem được tất cả, NV chỉ xem được bản thân.
+    """ Liệt kê kế hoạch viếng thăm hằng ngày.
 
     Args:
         page (int | Unset):  Default: 1.

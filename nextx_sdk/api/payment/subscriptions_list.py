@@ -87,7 +87,8 @@ def sync_detailed(
     page_size: int | Unset = 20,
 
 ) -> Response[PagedSubscriptionsResult]:
-    """ 
+    """ Liệt kê gói đăng ký định kỳ.
+
     Args:
         status (str | Unset):
         reference_type (str | Unset):
@@ -129,7 +130,8 @@ def sync(
     page_size: int | Unset = 20,
 
 ) -> PagedSubscriptionsResult | None:
-    """ 
+    """ Liệt kê gói đăng ký định kỳ.
+
     Args:
         status (str | Unset):
         reference_type (str | Unset):
@@ -166,7 +168,8 @@ async def asyncio_detailed(
     page_size: int | Unset = 20,
 
 ) -> Response[PagedSubscriptionsResult]:
-    """ 
+    """ Liệt kê gói đăng ký định kỳ.
+
     Args:
         status (str | Unset):
         reference_type (str | Unset):
@@ -208,7 +211,8 @@ async def asyncio(
     page_size: int | Unset = 20,
 
 ) -> PagedSubscriptionsResult | None:
-    """ 
+    """ Liệt kê gói đăng ký định kỳ.
+
     Args:
         status (str | Unset):
         reference_type (str | Unset):

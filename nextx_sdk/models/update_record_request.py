@@ -8,8 +8,10 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
-from ..types import UNSET, Unset
+from typing import cast
 
+if TYPE_CHECKING:
+  from ..models.update_record_request_values_type_0 import UpdateRecordRequestValuesType0
 
 
 
@@ -23,32 +25,27 @@ T = TypeVar("T", bound="UpdateRecordRequest")
 class UpdateRecordRequest:
     
 
-    data: Any | Unset = UNSET
-    replace: bool | Unset = UNSET
-    expected_values: Any | Unset = UNSET
+    values: None | UpdateRecordRequestValuesType0
+    """ Các giá trị """
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
-        data = self.data
-
-        replace = self.replace
-
-        expected_values = self.expected_values
+        from ..models.update_record_request_values_type_0 import UpdateRecordRequestValuesType0 # noqa: PLC0415
+        values: dict[str, Any] | None
+        if isinstance(self.values, UpdateRecordRequestValuesType0):
+            values = self.values.to_dict()
+        else:
+            values = self.values
 
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
+            "values": values,
         })
-        if data is not UNSET:
-            field_dict["data"] = data
-        if replace is not UNSET:
-            field_dict["replace"] = replace
-        if expected_values is not UNSET:
-            field_dict["expectedValues"] = expected_values
 
         return field_dict
 
@@ -56,17 +53,28 @@ class UpdateRecordRequest:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.update_record_request_values_type_0 import UpdateRecordRequestValuesType0 # noqa: PLC0415
         d = dict(src_dict)
-        data = d.pop("data", UNSET)
+        def _parse_values(data: object) -> None | UpdateRecordRequestValuesType0:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                values_type_0 = UpdateRecordRequestValuesType0.from_dict(data)
 
-        replace = d.pop("replace", UNSET)
 
-        expected_values = d.pop("expectedValues", UNSET)
+
+                return values_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | UpdateRecordRequestValuesType0, data)
+
+        values = _parse_values(d.pop("values"))
+
 
         update_record_request = cls(
-            data=data,
-            replace=replace,
-            expected_values=expected_values,
+            values=values,
         )
 
         return update_record_request

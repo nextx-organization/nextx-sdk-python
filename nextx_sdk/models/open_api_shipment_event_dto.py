@@ -26,9 +26,13 @@ class OpenApiShipmentEventDto:
     
 
     code: None | str | Unset = UNSET
+    """ Mã """
     description: None | str | Unset = UNSET
+    """ Mô tả """
     location: None | str | Unset = UNSET
+    """ Địa điểm """
     time: datetime.datetime | Unset = UNSET
+    """ Thời điểm """
 
 
 

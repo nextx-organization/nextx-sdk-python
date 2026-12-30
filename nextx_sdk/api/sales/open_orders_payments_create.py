@@ -103,10 +103,8 @@ def sync_detailed(
     body: RecordOpenApiOrderPaymentRequest | Unset = UNSET,
 
 ) -> Response[OpenApiOrderStatusDto | ProblemDetails]:
-    """ Ghi nhận thanh toán cho đơn theo mã đơn ngoài
-
-     Ghi khoản khách đã trả (sinh phiếu thu, cập nhật đã trả/còn nợ, bắn webhook order.payment_updated).
-    Idempotent theo reference: gửi lại cùng mã không ghi thêm. Vượt công nợ ⇒ 409 PAYMENT_EXCEEDS_DEBT.
+    """ Ghi nhận khách đã trả thêm cho đơn đã đẩy (đơn bán hoặc đơn đặt): sinh phiếu thu, cập nhật đã
+    trả/còn nợ, bắn webhook order.payment_updated. Gửi lại cùng reference không ghi thêm.
 
     Args:
         external_order_id (str):
@@ -140,10 +138,8 @@ def sync(
     body: RecordOpenApiOrderPaymentRequest | Unset = UNSET,
 
 ) -> OpenApiOrderStatusDto | ProblemDetails | None:
-    """ Ghi nhận thanh toán cho đơn theo mã đơn ngoài
-
-     Ghi khoản khách đã trả (sinh phiếu thu, cập nhật đã trả/còn nợ, bắn webhook order.payment_updated).
-    Idempotent theo reference: gửi lại cùng mã không ghi thêm. Vượt công nợ ⇒ 409 PAYMENT_EXCEEDS_DEBT.
+    """ Ghi nhận khách đã trả thêm cho đơn đã đẩy (đơn bán hoặc đơn đặt): sinh phiếu thu, cập nhật đã
+    trả/còn nợ, bắn webhook order.payment_updated. Gửi lại cùng reference không ghi thêm.
 
     Args:
         external_order_id (str):
@@ -172,10 +168,8 @@ async def asyncio_detailed(
     body: RecordOpenApiOrderPaymentRequest | Unset = UNSET,
 
 ) -> Response[OpenApiOrderStatusDto | ProblemDetails]:
-    """ Ghi nhận thanh toán cho đơn theo mã đơn ngoài
-
-     Ghi khoản khách đã trả (sinh phiếu thu, cập nhật đã trả/còn nợ, bắn webhook order.payment_updated).
-    Idempotent theo reference: gửi lại cùng mã không ghi thêm. Vượt công nợ ⇒ 409 PAYMENT_EXCEEDS_DEBT.
+    """ Ghi nhận khách đã trả thêm cho đơn đã đẩy (đơn bán hoặc đơn đặt): sinh phiếu thu, cập nhật đã
+    trả/còn nợ, bắn webhook order.payment_updated. Gửi lại cùng reference không ghi thêm.
 
     Args:
         external_order_id (str):
@@ -209,10 +203,8 @@ async def asyncio(
     body: RecordOpenApiOrderPaymentRequest | Unset = UNSET,
 
 ) -> OpenApiOrderStatusDto | ProblemDetails | None:
-    """ Ghi nhận thanh toán cho đơn theo mã đơn ngoài
-
-     Ghi khoản khách đã trả (sinh phiếu thu, cập nhật đã trả/còn nợ, bắn webhook order.payment_updated).
-    Idempotent theo reference: gửi lại cùng mã không ghi thêm. Vượt công nợ ⇒ 409 PAYMENT_EXCEEDS_DEBT.
+    """ Ghi nhận khách đã trả thêm cho đơn đã đẩy (đơn bán hoặc đơn đặt): sinh phiếu thu, cập nhật đã
+    trả/còn nợ, bắn webhook order.payment_updated. Gửi lại cùng reference không ghi thêm.
 
     Args:
         external_order_id (str):

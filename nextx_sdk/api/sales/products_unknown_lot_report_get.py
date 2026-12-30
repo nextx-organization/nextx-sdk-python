@@ -105,11 +105,7 @@ def sync_detailed(
     category_id: UUID | Unset = UNSET,
 
 ) -> Response[PagedResultOfUnknownLotReportDto]:
-    """ Báo cáo hàng chưa xác định lô
-
-     Mỗi (sản phẩm × chi nhánh) một dòng: còn treo bao nhiêu ở lô giữ chỗ "CHƯA-XÁC-ĐỊNH", và đã bán ra
-    bao nhiêu mà không truy được về lô nhà sản xuất. Cột còn-treo phải TEO dần theo thời gian.
-    categoryId: lọc theo nhóm hàng hoá (gồm cả nhóm con).
+    """ Báo cáo hàng chưa xác định lô.
 
     Args:
         branch_id (UUID | Unset):
@@ -155,11 +151,7 @@ def sync(
     category_id: UUID | Unset = UNSET,
 
 ) -> PagedResultOfUnknownLotReportDto | None:
-    """ Báo cáo hàng chưa xác định lô
-
-     Mỗi (sản phẩm × chi nhánh) một dòng: còn treo bao nhiêu ở lô giữ chỗ "CHƯA-XÁC-ĐỊNH", và đã bán ra
-    bao nhiêu mà không truy được về lô nhà sản xuất. Cột còn-treo phải TEO dần theo thời gian.
-    categoryId: lọc theo nhóm hàng hoá (gồm cả nhóm con).
+    """ Báo cáo hàng chưa xác định lô.
 
     Args:
         branch_id (UUID | Unset):
@@ -200,11 +192,7 @@ async def asyncio_detailed(
     category_id: UUID | Unset = UNSET,
 
 ) -> Response[PagedResultOfUnknownLotReportDto]:
-    """ Báo cáo hàng chưa xác định lô
-
-     Mỗi (sản phẩm × chi nhánh) một dòng: còn treo bao nhiêu ở lô giữ chỗ "CHƯA-XÁC-ĐỊNH", và đã bán ra
-    bao nhiêu mà không truy được về lô nhà sản xuất. Cột còn-treo phải TEO dần theo thời gian.
-    categoryId: lọc theo nhóm hàng hoá (gồm cả nhóm con).
+    """ Báo cáo hàng chưa xác định lô.
 
     Args:
         branch_id (UUID | Unset):
@@ -250,11 +238,7 @@ async def asyncio(
     category_id: UUID | Unset = UNSET,
 
 ) -> PagedResultOfUnknownLotReportDto | None:
-    """ Báo cáo hàng chưa xác định lô
-
-     Mỗi (sản phẩm × chi nhánh) một dòng: còn treo bao nhiêu ở lô giữ chỗ "CHƯA-XÁC-ĐỊNH", và đã bán ra
-    bao nhiêu mà không truy được về lô nhà sản xuất. Cột còn-treo phải TEO dần theo thời gian.
-    categoryId: lọc theo nhóm hàng hoá (gồm cả nhóm con).
+    """ Báo cáo hàng chưa xác định lô.
 
     Args:
         branch_id (UUID | Unset):

@@ -24,8 +24,11 @@ class StockMovementListSummaryDto:
     
 
     total_in: float | Unset = UNSET
+    """ Tổng nhập """
     total_out: float | Unset = UNSET
+    """ Tổng xuất """
     total_value: float | Unset = UNSET
+    """ Tổng giá trị, VND """
 
 
 

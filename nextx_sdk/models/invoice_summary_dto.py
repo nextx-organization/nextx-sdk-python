@@ -28,16 +28,27 @@ class InvoiceSummaryDto:
     
 
     total_all: int | Unset = UNSET
+    """ Tổng số """
     total_issued: int | Unset = UNSET
+    """ Số đã phát hành """
     total_pending: int | Unset = UNSET
+    """ Số đang chờ """
     total_draft: int | Unset = UNSET
+    """ Số nháp """
     total_error: int | Unset = UNSET
+    """ Số lỗi """
     total_cancelled: int | Unset = UNSET
+    """ Số đã huỷ """
     total_amount: float | Unset = UNSET
+    """ Tổng tiền, VND """
     total_tax_amount: float | Unset = UNSET
+    """ Tổng tiền thuế, VND """
     by_source: list[SourceBreakdownDto] | None | Unset = UNSET
+    """ Số liệu theo nguồn """
     period_from: datetime.date | None | Unset = UNSET
+    """ Kỳ từ ngày """
     period_to: datetime.date | None | Unset = UNSET
+    """ Kỳ đến ngày """
 
 
 

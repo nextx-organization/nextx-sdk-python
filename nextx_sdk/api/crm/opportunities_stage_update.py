@@ -90,9 +90,7 @@ def sync_detailed(
     body: MoveOpportunityStageRequest | Unset = UNSET,
 
 ) -> Response[OpportunityDetailDto | ProblemDetails]:
-    """ Chuyển pipeline stage
-
-     Di chuyển opportunity sang stage khác. Không cho phép nếu WON/LOST (RC-03).
+    """ Đổi giai đoạn (stage) của deal. Không cho phép khi deal đã Thắng hoặc Thua.
 
     Args:
         id (UUID):
@@ -126,9 +124,7 @@ def sync(
     body: MoveOpportunityStageRequest | Unset = UNSET,
 
 ) -> OpportunityDetailDto | ProblemDetails | None:
-    """ Chuyển pipeline stage
-
-     Di chuyển opportunity sang stage khác. Không cho phép nếu WON/LOST (RC-03).
+    """ Đổi giai đoạn (stage) của deal. Không cho phép khi deal đã Thắng hoặc Thua.
 
     Args:
         id (UUID):
@@ -157,9 +153,7 @@ async def asyncio_detailed(
     body: MoveOpportunityStageRequest | Unset = UNSET,
 
 ) -> Response[OpportunityDetailDto | ProblemDetails]:
-    """ Chuyển pipeline stage
-
-     Di chuyển opportunity sang stage khác. Không cho phép nếu WON/LOST (RC-03).
+    """ Đổi giai đoạn (stage) của deal. Không cho phép khi deal đã Thắng hoặc Thua.
 
     Args:
         id (UUID):
@@ -193,9 +187,7 @@ async def asyncio(
     body: MoveOpportunityStageRequest | Unset = UNSET,
 
 ) -> OpportunityDetailDto | ProblemDetails | None:
-    """ Chuyển pipeline stage
-
-     Di chuyển opportunity sang stage khác. Không cho phép nếu WON/LOST (RC-03).
+    """ Đổi giai đoạn (stage) của deal. Không cho phép khi deal đã Thắng hoặc Thua.
 
     Args:
         id (UUID):

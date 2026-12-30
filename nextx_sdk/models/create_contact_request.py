@@ -14,6 +14,7 @@ from uuid import UUID
 import datetime
 
 if TYPE_CHECKING:
+  from ..models.contact_product_interest import ContactProductInterest
   from ..models.create_contact_request_custom_fields_type_0 import CreateContactRequestCustomFieldsType0
 
 
@@ -28,67 +29,107 @@ T = TypeVar("T", bound="CreateContactRequest")
 class CreateContactRequest:
     
 
-    contact_type: None | str | Unset = UNSET
-    full_name: None | str | Unset = UNSET
+    contact_type: None | str
+    """ Loại khách: `INDIVIDUAL` cá nhân, `BUSINESS` doanh nghiệp """
+    full_name: None | str
+    """ Họ và tên """
     email: None | str | Unset = UNSET
+    """ Địa chỉ email """
     phone: None | str | Unset = UNSET
+    """ Số điện thoại """
     job_title: None | str | Unset = UNSET
+    """ Chức danh """
     company_name: None | str | Unset = UNSET
+    """ Tên công ty """
     website: None | str | Unset = UNSET
+    """ Trang web """
     gender: None | str | Unset = UNSET
+    """ Giới tính """
     dob: datetime.date | None | Unset = UNSET
+    """ Ngày sinh """
     address: None | str | Unset = UNSET
+    """ Địa chỉ """
     city: None | str | Unset = UNSET
+    """ Tỉnh hoặc thành phố """
     country: None | str | Unset = UNSET
+    """ Quốc gia """
     identity_number: None | str | Unset = UNSET
+    """ Số căn cước hoặc hộ chiếu """
     identity_issued_date: datetime.date | None | Unset = UNSET
+    """ Ngày cấp giấy tờ """
     identity_issued_place: None | str | Unset = UNSET
+    """ Nơi cấp giấy tờ """
     ward: None | str | Unset = UNSET
+    """ Phường, xã """
     phone2: None | str | Unset = UNSET
+    """ Số điện thoại thứ hai """
     phone3: None | str | Unset = UNSET
+    """ Số điện thoại thứ ba """
     linkedin_url: None | str | Unset = UNSET
+    """ Đường dẫn LinkedIn """
     is_decision_maker: bool | Unset = UNSET
+    """ Là người quyết định mua """
     custom_fields: CreateContactRequestCustomFieldsType0 | None | Unset = UNSET
+    """ Giá trị các trường tuỳ chỉnh, dạng mã trường và giá trị """
     code: None | str | Unset = UNSET
+    """ Mã """
     source_id: None | Unset | UUID = UNSET
+    """ Id nguồn """
     source_channel_type: None | str | Unset = UNSET
+    """ Loại kênh nguồn """
     branch_id: None | Unset | UUID = UNSET
+    """ Id chi nhánh """
     keep_unassigned: bool | Unset = UNSET
+    """ `true` để chưa giao cho ai """
     lifecycle_stage: None | str | Unset = UNSET
+    """ Chặng của khách, ví dụ `Lead`, `Mql`, `Sql`, `Customer` """
     assignee_id: None | Unset | UUID = UNSET
+    """ Id người được giao """
     tax_code: None | str | Unset = UNSET
+    """ Mã số thuế """
     bank_account_number: None | str | Unset = UNSET
+    """ Số tài khoản ngân hàng """
     bank_name: None | str | Unset = UNSET
+    """ Tên ngân hàng """
     bank_branch: None | str | Unset = UNSET
+    """ Chi nhánh ngân hàng """
     referral_code_id: None | Unset | UUID = UNSET
+    """ Id mã giới thiệu """
     industry_id: None | Unset | UUID = UNSET
+    """ Id ngành nghề """
     customer_group_id: None | Unset | UUID = UNSET
+    """ Id nhóm khách """
     tag_ids: list[UUID] | None | Unset = UNSET
+    """ Id các nhãn """
     province_code: None | str | Unset = UNSET
+    """ Mã tỉnh, thành """
     district_code: None | str | Unset = UNSET
+    """ Mã quận, huyện cũ """
     ward_code: None | str | Unset = UNSET
+    """ Mã phường, xã """
     notes: None | str | Unset = UNSET
+    """ Ghi chú """
     contact_person_name: None | str | Unset = UNSET
+    """ Tên người liên hệ """
     contact_person_phone: None | str | Unset = UNSET
+    """ Số điện thoại người liên hệ """
     contact_person_relationship: None | str | Unset = UNSET
+    """ Quan hệ của người liên hệ với khách """
+    product_interests: list[ContactProductInterest] | None | Unset = UNSET
+    """ Các sản phẩm khách quan tâm """
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.contact_product_interest import ContactProductInterest # noqa: PLC0415
         from ..models.create_contact_request_custom_fields_type_0 import CreateContactRequestCustomFieldsType0 # noqa: PLC0415
-        contact_type: None | str | Unset
-        if isinstance(self.contact_type, Unset):
-            contact_type = UNSET
-        else:
-            contact_type = self.contact_type
+        contact_type: None | str
+        contact_type = self.contact_type
 
-        full_name: None | str | Unset
-        if isinstance(self.full_name, Unset):
-            full_name = UNSET
-        else:
-            full_name = self.full_name
+        full_name: None | str
+        full_name = self.full_name
 
         email: None | str | Unset
         if isinstance(self.email, Unset):
@@ -353,15 +394,26 @@ class CreateContactRequest:
         else:
             contact_person_relationship = self.contact_person_relationship
 
+        product_interests: list[dict[str, Any]] | None | Unset
+        if isinstance(self.product_interests, Unset):
+            product_interests = UNSET
+        elif isinstance(self.product_interests, list):
+            product_interests = []
+            for product_interests_type_0_item_data in self.product_interests:
+                product_interests_type_0_item = product_interests_type_0_item_data.to_dict()
+                product_interests.append(product_interests_type_0_item)
+
+
+        else:
+            product_interests = self.product_interests
+
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
+            "contactType": contact_type,
+            "fullName": full_name,
         })
-        if contact_type is not UNSET:
-            field_dict["contactType"] = contact_type
-        if full_name is not UNSET:
-            field_dict["fullName"] = full_name
         if email is not UNSET:
             field_dict["email"] = email
         if phone is not UNSET:
@@ -444,6 +496,8 @@ class CreateContactRequest:
             field_dict["contactPersonPhone"] = contact_person_phone
         if contact_person_relationship is not UNSET:
             field_dict["contactPersonRelationship"] = contact_person_relationship
+        if product_interests is not UNSET:
+            field_dict["productInterests"] = product_interests
 
         return field_dict
 
@@ -451,26 +505,23 @@ class CreateContactRequest:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.contact_product_interest import ContactProductInterest # noqa: PLC0415
         from ..models.create_contact_request_custom_fields_type_0 import CreateContactRequestCustomFieldsType0 # noqa: PLC0415
         d = dict(src_dict)
-        def _parse_contact_type(data: object) -> None | str | Unset:
+        def _parse_contact_type(data: object) -> None | str:
             if data is None:
                 return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
+            return cast(None | str, data)
 
-        contact_type = _parse_contact_type(d.pop("contactType", UNSET))
+        contact_type = _parse_contact_type(d.pop("contactType"))
 
 
-        def _parse_full_name(data: object) -> None | str | Unset:
+        def _parse_full_name(data: object) -> None | str:
             if data is None:
                 return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
+            return cast(None | str, data)
 
-        full_name = _parse_full_name(d.pop("fullName", UNSET))
+        full_name = _parse_full_name(d.pop("fullName"))
 
 
         def _parse_email(data: object) -> None | str | Unset:
@@ -972,6 +1023,31 @@ class CreateContactRequest:
         contact_person_relationship = _parse_contact_person_relationship(d.pop("contactPersonRelationship", UNSET))
 
 
+        def _parse_product_interests(data: object) -> list[ContactProductInterest] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                product_interests_type_0 = []
+                _product_interests_type_0 = data
+                for product_interests_type_0_item_data in (_product_interests_type_0):
+                    product_interests_type_0_item = ContactProductInterest.from_dict(product_interests_type_0_item_data)
+
+
+
+                    product_interests_type_0.append(product_interests_type_0_item)
+
+                return product_interests_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[ContactProductInterest] | None | Unset, data)
+
+        product_interests = _parse_product_interests(d.pop("productInterests", UNSET))
+
+
         create_contact_request = cls(
             contact_type=contact_type,
             full_name=full_name,
@@ -1016,6 +1092,7 @@ class CreateContactRequest:
             contact_person_name=contact_person_name,
             contact_person_phone=contact_person_phone,
             contact_person_relationship=contact_person_relationship,
+            product_interests=product_interests,
         )
 
         return create_contact_request

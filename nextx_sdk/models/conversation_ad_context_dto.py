@@ -25,11 +25,17 @@ class ConversationAdContextDto:
     
 
     ad_id: None | str | Unset = UNSET
+    """ Id mẫu quảng cáo đưa khách tới """
     ad_title: None | str | Unset = UNSET
+    """ Tiêu đề quảng cáo """
     ad_photo_url: None | str | Unset = UNSET
+    """ Ảnh quảng cáo """
     ad_campaign_id: None | str | Unset = UNSET
+    """ Id chiến dịch quảng cáo """
     ad_platform: None | str | Unset = UNSET
+    """ Nền tảng quảng cáo """
     ad_post_id: None | str | Unset = UNSET
+    """ Id bài quảng cáo """
 
 
 

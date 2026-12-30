@@ -24,9 +24,13 @@ class ContractSearchMatchDto:
     
 
     member_name: None | str
+    """ Tên hội viên """
     member_code: None | str
+    """ Mã hội viên """
     matched_field: None | str
+    """ Khớp ở trường nào """
     is_group_member: bool
+    """ Là thành viên gói nhóm """
 
 
 

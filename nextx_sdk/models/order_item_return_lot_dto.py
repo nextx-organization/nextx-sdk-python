@@ -27,10 +27,15 @@ class OrderItemReturnLotDto:
     
 
     lot_id: UUID | Unset = UNSET
+    """ Id lô hàng """
     lot_number: None | str | Unset = UNSET
+    """ Số lô """
     expiry_date: datetime.date | None | Unset = UNSET
+    """ Ngày hết hạn """
     quantity: float | Unset = UNSET
+    """ Số lượng """
     returned_quantity: float | Unset = UNSET
+    """ Số đã trả """
 
 
 

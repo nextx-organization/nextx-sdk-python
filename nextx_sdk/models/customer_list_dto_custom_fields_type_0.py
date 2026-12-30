@@ -20,7 +20,9 @@ T = TypeVar("T", bound="CustomerListDtoCustomFieldsType0")
 
 @_attrs_define
 class CustomerListDtoCustomFieldsType0:
-    
+    """ Giá trị các trường tuỳ chỉnh, dạng mã trường và giá trị
+
+     """
 
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 

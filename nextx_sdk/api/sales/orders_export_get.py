@@ -34,6 +34,11 @@ def _get_kwargs(
     delivery_employee_id: UUID | Unset = UNSET,
     has_vat: bool | Unset = UNSET,
     vat_export_status: str | Unset = UNSET,
+    created_by: UUID | Unset = UNSET,
+    paid_from: datetime.datetime | Unset = UNSET,
+    paid_to: datetime.datetime | Unset = UNSET,
+    customer_assigned_from: datetime.datetime | Unset = UNSET,
+    customer_assigned_to: datetime.datetime | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -108,6 +113,31 @@ def _get_kwargs(
 
     params["vatExportStatus"] = vat_export_status
 
+    json_created_by: str | Unset = UNSET
+    if not isinstance(created_by, Unset):
+        json_created_by = str(created_by)
+    params["createdBy"] = json_created_by
+
+    json_paid_from: str | Unset = UNSET
+    if not isinstance(paid_from, Unset):
+        json_paid_from = paid_from.isoformat()
+    params["paidFrom"] = json_paid_from
+
+    json_paid_to: str | Unset = UNSET
+    if not isinstance(paid_to, Unset):
+        json_paid_to = paid_to.isoformat()
+    params["paidTo"] = json_paid_to
+
+    json_customer_assigned_from: str | Unset = UNSET
+    if not isinstance(customer_assigned_from, Unset):
+        json_customer_assigned_from = customer_assigned_from.isoformat()
+    params["customerAssignedFrom"] = json_customer_assigned_from
+
+    json_customer_assigned_to: str | Unset = UNSET
+    if not isinstance(customer_assigned_to, Unset):
+        json_customer_assigned_to = customer_assigned_to.isoformat()
+    params["customerAssignedTo"] = json_customer_assigned_to
+
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -165,12 +195,15 @@ def sync_detailed(
     delivery_employee_id: UUID | Unset = UNSET,
     has_vat: bool | Unset = UNSET,
     vat_export_status: str | Unset = UNSET,
+    created_by: UUID | Unset = UNSET,
+    paid_from: datetime.datetime | Unset = UNSET,
+    paid_to: datetime.datetime | Unset = UNSET,
+    customer_assigned_from: datetime.datetime | Unset = UNSET,
+    customer_assigned_to: datetime.datetime | Unset = UNSET,
 
 ) -> Response[ExportOrdersResult]:
-    """ Xuất danh sách đơn hàng ra Excel
-
-     Tạo async export job. Trả về jobId — poll GET /reports/export/{jobId} để lấy trạng thái và
-    downloadUrl.
+    """ Xuất danh sách đơn ra Excel (chạy nền): trả jobId; gọi GET /api/v1/sales/reports/export/{jobId} để
+    lấy trạng thái và link tải.
 
     Args:
         search (str | Unset):
@@ -189,6 +222,11 @@ def sync_detailed(
         delivery_employee_id (UUID | Unset):
         has_vat (bool | Unset):
         vat_export_status (str | Unset):
+        created_by (UUID | Unset):
+        paid_from (datetime.datetime | Unset):
+        paid_to (datetime.datetime | Unset):
+        customer_assigned_from (datetime.datetime | Unset):
+        customer_assigned_to (datetime.datetime | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -216,6 +254,11 @@ outlet_id=outlet_id,
 delivery_employee_id=delivery_employee_id,
 has_vat=has_vat,
 vat_export_status=vat_export_status,
+created_by=created_by,
+paid_from=paid_from,
+paid_to=paid_to,
+customer_assigned_from=customer_assigned_from,
+customer_assigned_to=customer_assigned_to,
 
     )
 
@@ -244,12 +287,15 @@ def sync(
     delivery_employee_id: UUID | Unset = UNSET,
     has_vat: bool | Unset = UNSET,
     vat_export_status: str | Unset = UNSET,
+    created_by: UUID | Unset = UNSET,
+    paid_from: datetime.datetime | Unset = UNSET,
+    paid_to: datetime.datetime | Unset = UNSET,
+    customer_assigned_from: datetime.datetime | Unset = UNSET,
+    customer_assigned_to: datetime.datetime | Unset = UNSET,
 
 ) -> ExportOrdersResult | None:
-    """ Xuất danh sách đơn hàng ra Excel
-
-     Tạo async export job. Trả về jobId — poll GET /reports/export/{jobId} để lấy trạng thái và
-    downloadUrl.
+    """ Xuất danh sách đơn ra Excel (chạy nền): trả jobId; gọi GET /api/v1/sales/reports/export/{jobId} để
+    lấy trạng thái và link tải.
 
     Args:
         search (str | Unset):
@@ -268,6 +314,11 @@ def sync(
         delivery_employee_id (UUID | Unset):
         has_vat (bool | Unset):
         vat_export_status (str | Unset):
+        created_by (UUID | Unset):
+        paid_from (datetime.datetime | Unset):
+        paid_to (datetime.datetime | Unset):
+        customer_assigned_from (datetime.datetime | Unset):
+        customer_assigned_to (datetime.datetime | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -296,6 +347,11 @@ outlet_id=outlet_id,
 delivery_employee_id=delivery_employee_id,
 has_vat=has_vat,
 vat_export_status=vat_export_status,
+created_by=created_by,
+paid_from=paid_from,
+paid_to=paid_to,
+customer_assigned_from=customer_assigned_from,
+customer_assigned_to=customer_assigned_to,
 
     ).parsed
 
@@ -318,12 +374,15 @@ async def asyncio_detailed(
     delivery_employee_id: UUID | Unset = UNSET,
     has_vat: bool | Unset = UNSET,
     vat_export_status: str | Unset = UNSET,
+    created_by: UUID | Unset = UNSET,
+    paid_from: datetime.datetime | Unset = UNSET,
+    paid_to: datetime.datetime | Unset = UNSET,
+    customer_assigned_from: datetime.datetime | Unset = UNSET,
+    customer_assigned_to: datetime.datetime | Unset = UNSET,
 
 ) -> Response[ExportOrdersResult]:
-    """ Xuất danh sách đơn hàng ra Excel
-
-     Tạo async export job. Trả về jobId — poll GET /reports/export/{jobId} để lấy trạng thái và
-    downloadUrl.
+    """ Xuất danh sách đơn ra Excel (chạy nền): trả jobId; gọi GET /api/v1/sales/reports/export/{jobId} để
+    lấy trạng thái và link tải.
 
     Args:
         search (str | Unset):
@@ -342,6 +401,11 @@ async def asyncio_detailed(
         delivery_employee_id (UUID | Unset):
         has_vat (bool | Unset):
         vat_export_status (str | Unset):
+        created_by (UUID | Unset):
+        paid_from (datetime.datetime | Unset):
+        paid_to (datetime.datetime | Unset):
+        customer_assigned_from (datetime.datetime | Unset):
+        customer_assigned_to (datetime.datetime | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -369,6 +433,11 @@ outlet_id=outlet_id,
 delivery_employee_id=delivery_employee_id,
 has_vat=has_vat,
 vat_export_status=vat_export_status,
+created_by=created_by,
+paid_from=paid_from,
+paid_to=paid_to,
+customer_assigned_from=customer_assigned_from,
+customer_assigned_to=customer_assigned_to,
 
     )
 
@@ -397,12 +466,15 @@ async def asyncio(
     delivery_employee_id: UUID | Unset = UNSET,
     has_vat: bool | Unset = UNSET,
     vat_export_status: str | Unset = UNSET,
+    created_by: UUID | Unset = UNSET,
+    paid_from: datetime.datetime | Unset = UNSET,
+    paid_to: datetime.datetime | Unset = UNSET,
+    customer_assigned_from: datetime.datetime | Unset = UNSET,
+    customer_assigned_to: datetime.datetime | Unset = UNSET,
 
 ) -> ExportOrdersResult | None:
-    """ Xuất danh sách đơn hàng ra Excel
-
-     Tạo async export job. Trả về jobId — poll GET /reports/export/{jobId} để lấy trạng thái và
-    downloadUrl.
+    """ Xuất danh sách đơn ra Excel (chạy nền): trả jobId; gọi GET /api/v1/sales/reports/export/{jobId} để
+    lấy trạng thái và link tải.
 
     Args:
         search (str | Unset):
@@ -421,6 +493,11 @@ async def asyncio(
         delivery_employee_id (UUID | Unset):
         has_vat (bool | Unset):
         vat_export_status (str | Unset):
+        created_by (UUID | Unset):
+        paid_from (datetime.datetime | Unset):
+        paid_to (datetime.datetime | Unset):
+        customer_assigned_from (datetime.datetime | Unset):
+        customer_assigned_to (datetime.datetime | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -449,5 +526,10 @@ outlet_id=outlet_id,
 delivery_employee_id=delivery_employee_id,
 has_vat=has_vat,
 vat_export_status=vat_export_status,
+created_by=created_by,
+paid_from=paid_from,
+paid_to=paid_to,
+customer_assigned_from=customer_assigned_from,
+customer_assigned_to=customer_assigned_to,
 
     )).parsed

@@ -20,7 +20,9 @@ T = TypeVar("T", bound="EmailCampaignDtoMergeTagsType0")
 
 @_attrs_define
 class EmailCampaignDtoMergeTagsType0:
-    
+    """ Giá trị thay vào chỗ trống trong mẫu
+
+     """
 
     additional_properties: dict[str, str] = _attrs_field(init=False, factory=dict)
 

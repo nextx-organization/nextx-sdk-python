@@ -82,7 +82,8 @@ def sync_detailed(
     to: datetime.date | Unset = UNSET,
 
 ) -> Response[PaymentOverviewDto]:
-    """ 
+    """ Tổng quan báo cáo thanh toán theo khoảng ngày.
+
     Args:
         from_ (datetime.date | Unset):
         to (datetime.date | Unset):
@@ -115,7 +116,8 @@ def sync(
     to: datetime.date | Unset = UNSET,
 
 ) -> PaymentOverviewDto | None:
-    """ 
+    """ Tổng quan báo cáo thanh toán theo khoảng ngày.
+
     Args:
         from_ (datetime.date | Unset):
         to (datetime.date | Unset):
@@ -143,7 +145,8 @@ async def asyncio_detailed(
     to: datetime.date | Unset = UNSET,
 
 ) -> Response[PaymentOverviewDto]:
-    """ 
+    """ Tổng quan báo cáo thanh toán theo khoảng ngày.
+
     Args:
         from_ (datetime.date | Unset):
         to (datetime.date | Unset):
@@ -176,7 +179,8 @@ async def asyncio(
     to: datetime.date | Unset = UNSET,
 
 ) -> PaymentOverviewDto | None:
-    """ 
+    """ Tổng quan báo cáo thanh toán theo khoảng ngày.
+
     Args:
         from_ (datetime.date | Unset):
         to (datetime.date | Unset):

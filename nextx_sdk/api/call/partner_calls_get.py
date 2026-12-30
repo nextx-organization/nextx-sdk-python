@@ -71,9 +71,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[PartnerCallDto | ProblemDetails]:
-    """ Chi tiết một cuộc gọi
-
-     Cùng hình dạng với data.object của webhook call.*.
+    """ Chi tiết một cuộc gọi, cùng cấu trúc với data.object của webhook call.*.
 
     Args:
         id (UUID):
@@ -104,9 +102,7 @@ def sync(
     client: AuthenticatedClient | Client,
 
 ) -> PartnerCallDto | ProblemDetails | None:
-    """ Chi tiết một cuộc gọi
-
-     Cùng hình dạng với data.object của webhook call.*.
+    """ Chi tiết một cuộc gọi, cùng cấu trúc với data.object của webhook call.*.
 
     Args:
         id (UUID):
@@ -132,9 +128,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[PartnerCallDto | ProblemDetails]:
-    """ Chi tiết một cuộc gọi
-
-     Cùng hình dạng với data.object của webhook call.*.
+    """ Chi tiết một cuộc gọi, cùng cấu trúc với data.object của webhook call.*.
 
     Args:
         id (UUID):
@@ -165,9 +159,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
 
 ) -> PartnerCallDto | ProblemDetails | None:
-    """ Chi tiết một cuộc gọi
-
-     Cùng hình dạng với data.object của webhook call.*.
+    """ Chi tiết một cuộc gọi, cùng cấu trúc với data.object của webhook call.*.
 
     Args:
         id (UUID):

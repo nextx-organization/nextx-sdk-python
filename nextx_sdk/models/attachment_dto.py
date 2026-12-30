@@ -26,11 +26,17 @@ class AttachmentDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     file_name: None | str | Unset = UNSET
+    """ Tên tệp """
     file_size_bytes: int | Unset = UNSET
+    """ Dung lượng tệp, byte """
     mime_type: None | str | Unset = UNSET
+    """ Kiểu tệp, ví dụ `image/jpeg` """
     storage_key: None | str | Unset = UNSET
+    """ Khoá tệp đã tải lên """
     download_url: None | str | Unset = UNSET
+    """ Đường dẫn tải về """
 
 
 

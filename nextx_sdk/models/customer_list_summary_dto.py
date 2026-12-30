@@ -24,13 +24,21 @@ class CustomerListSummaryDto:
     
 
     total_debt: float | Unset = UNSET
+    """ Tổng nợ, VND """
     total_revenue: float | Unset = UNSET
+    """ Tổng doanh thu, VND """
     total_purchase: float | Unset = UNSET
+    """ Tổng tiền mua, VND """
     total_debt_limit: float | Unset = UNSET
+    """ Tổng hạn mức nợ, VND """
     total_orders: int | Unset = UNSET
+    """ Tổng số đơn """
     total_points: int | Unset = UNSET
+    """ Tổng điểm """
     total_advance: float | Unset = UNSET
+    """ Tổng tiền trả trước, VND """
     net_debt: float | Unset = UNSET
+    """ Nợ sau khi trừ tiền trả trước, VND """
 
 
 

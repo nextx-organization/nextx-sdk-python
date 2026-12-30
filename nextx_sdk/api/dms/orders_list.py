@@ -154,10 +154,7 @@ def sync_detailed(
     sort_by: str | Unset = UNSET,
 
 ) -> Response[Any | SalesOrderPagedDto]:
-    """ Danh sách đơn hàng
-
-     Proxy Sales.GetOrders. Filter theo source, outlet, NV phụ trách, chi nhánh, status, ngày, khoảng giá
-    trị đơn. Rep/Driver chỉ thấy đơn của mình — assignedTo giao với phạm vi, không mở rộng.
+    """ Liệt kê đơn hàng DMS.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -230,10 +227,7 @@ def sync(
     sort_by: str | Unset = UNSET,
 
 ) -> Any | SalesOrderPagedDto | None:
-    """ Danh sách đơn hàng
-
-     Proxy Sales.GetOrders. Filter theo source, outlet, NV phụ trách, chi nhánh, status, ngày, khoảng giá
-    trị đơn. Rep/Driver chỉ thấy đơn của mình — assignedTo giao với phạm vi, không mở rộng.
+    """ Liệt kê đơn hàng DMS.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -301,10 +295,7 @@ async def asyncio_detailed(
     sort_by: str | Unset = UNSET,
 
 ) -> Response[Any | SalesOrderPagedDto]:
-    """ Danh sách đơn hàng
-
-     Proxy Sales.GetOrders. Filter theo source, outlet, NV phụ trách, chi nhánh, status, ngày, khoảng giá
-    trị đơn. Rep/Driver chỉ thấy đơn của mình — assignedTo giao với phạm vi, không mở rộng.
+    """ Liệt kê đơn hàng DMS.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -377,10 +368,7 @@ async def asyncio(
     sort_by: str | Unset = UNSET,
 
 ) -> Any | SalesOrderPagedDto | None:
-    """ Danh sách đơn hàng
-
-     Proxy Sales.GetOrders. Filter theo source, outlet, NV phụ trách, chi nhánh, status, ngày, khoảng giá
-    trị đơn. Rep/Driver chỉ thấy đơn của mình — assignedTo giao với phạm vi, không mở rộng.
+    """ Liệt kê đơn hàng DMS.
 
     Args:
         page (int | Unset):  Default: 1.

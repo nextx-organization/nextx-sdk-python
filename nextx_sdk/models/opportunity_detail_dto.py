@@ -29,34 +29,67 @@ class OpportunityDetailDto:
     
 
     id: UUID | Unset = UNSET
+    """ Id bản ghi """
     code: None | str | Unset = UNSET
+    """ Mã """
     name: None | str | Unset = UNSET
+    """ Tên """
     contact_id: None | Unset | UUID = UNSET
+    """ Id khách hàng trong CRM """
     contact_name: None | str | Unset = UNSET
+    """ Tên khách """
     lead_id: None | Unset | UUID = UNSET
+    """ Id lead """
     lead_name: None | str | Unset = UNSET
+    """ Tên lead """
     pipeline_stage_id: UUID | Unset = UNSET
+    """ Id bước trong quy trình """
     pipeline_stage_name: None | str | Unset = UNSET
+    """ Tên bước """
     pipeline_stage_color: None | str | Unset = UNSET
+    """ Màu của bước """
     estimated_value: float | None | Unset = UNSET
+    """ Giá trị dự kiến, VND """
     probability: int | None | Unset = UNSET
+    """ Khả năng thành công, % """
     expected_close_date: datetime.date | Unset = UNSET
+    """ Ngày dự kiến chốt """
     assignee_id: UUID | Unset = UNSET
+    """ Id người được giao """
     assignee_name: None | str | Unset = UNSET
+    """ Người phụ trách """
     description: None | str | Unset = UNSET
+    """ Mô tả """
     custom_fields: None | OpportunityDetailDtoCustomFieldsType0 | Unset = UNSET
+    """ Giá trị các trường tuỳ chỉnh, dạng mã trường và giá trị """
     status: None | str | Unset = UNSET
+    """ Trạng thái """
     won_reason: None | str | Unset = UNSET
+    """ Lý do chốt được """
     lost_reason: None | str | Unset = UNSET
+    """ Lý do mất khách """
     lost_to_competitor: None | str | Unset = UNSET
+    """ Mất vào tay đối thủ """
     actual_value: float | None | Unset = UNSET
+    """ Giá trị thật, VND """
     actual_close_date: datetime.date | None | Unset = UNSET
+    """ Ngày chốt thật """
     won_at: datetime.datetime | None | Unset = UNSET
+    """ Thời điểm chốt thành công """
     created_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm tạo """
     updated_at: datetime.datetime | Unset = UNSET
+    """ Thời điểm cập nhật gần nhất """
     reopen_count: int | Unset = UNSET
+    """ Số lần mở lại """
     last_reopen_reason: None | str | Unset = UNSET
+    """ Lý do mở lại gần nhất """
     reopened_at: datetime.datetime | None | Unset = UNSET
+    """ Mở lại lúc """
+    product_id: None | Unset | UUID = UNSET
+    """ Id sản phẩm """
+    product_name: None | str | Unset = UNSET
+    """ Tên sản phẩm """
 
 
 
@@ -234,6 +267,20 @@ class OpportunityDetailDto:
         else:
             reopened_at = self.reopened_at
 
+        product_id: None | str | Unset
+        if isinstance(self.product_id, Unset):
+            product_id = UNSET
+        elif isinstance(self.product_id, UUID):
+            product_id = str(self.product_id)
+        else:
+            product_id = self.product_id
+
+        product_name: None | str | Unset
+        if isinstance(self.product_name, Unset):
+            product_name = UNSET
+        else:
+            product_name = self.product_name
+
 
         field_dict: dict[str, Any] = {}
 
@@ -297,6 +344,10 @@ class OpportunityDetailDto:
             field_dict["lastReopenReason"] = last_reopen_reason
         if reopened_at is not UNSET:
             field_dict["reopenedAt"] = reopened_at
+        if product_id is not UNSET:
+            field_dict["productId"] = product_id
+        if product_name is not UNSET:
+            field_dict["productName"] = product_name
 
         return field_dict
 
@@ -648,6 +699,36 @@ class OpportunityDetailDto:
         reopened_at = _parse_reopened_at(d.pop("reopenedAt", UNSET))
 
 
+        def _parse_product_id(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                product_id_type_0 = UUID(data)
+
+
+
+                return product_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        product_id = _parse_product_id(d.pop("productId", UNSET))
+
+
+        def _parse_product_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        product_name = _parse_product_name(d.pop("productName", UNSET))
+
+
         opportunity_detail_dto = cls(
             id=id,
             code=code,
@@ -678,6 +759,8 @@ class OpportunityDetailDto:
             reopen_count=reopen_count,
             last_reopen_reason=last_reopen_reason,
             reopened_at=reopened_at,
+            product_id=product_id,
+            product_name=product_name,
         )
 
         return opportunity_detail_dto
