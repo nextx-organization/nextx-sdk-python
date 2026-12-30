@@ -17,7 +17,7 @@ classifiers = [
     "Typing :: Typed",
 ]
 name = "nextx-sdk"
-version = "0.5.4b119"
+version = "0.5.5b121"
 requires-python = ">=3.11"
 dependencies = [
     "httpx>=0.23.1,<0.29.0",
@@ -45,4 +45,4 @@ Changelog = "https://github.com/nextx-organization/nextx-sdk-python/blob/main/CH
 Issues = "https://github.com/nextx-organization/nextx-sdk-python/issues"
 
 [tool.nextx]
-spec-sha256 = "41baeac53bc4f395af61479f9d659b06cb4fe80e3373e1e46bcc90ba866e773f"
+spec-sha256 = "55efed27d7456578c057b1909dc12b730ef308286c579fd0e927654db77758f5"
