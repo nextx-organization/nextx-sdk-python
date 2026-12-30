@@ -1,0 +1,287 @@
+from http import HTTPStatus
+from typing import Any, cast
+from urllib.parse import quote
+
+import httpx
+
+from ...client import AuthenticatedClient, Client
+from ...types import Response, UNSET
+from ... import errors
+
+from ...models.stock_movements_summary_dto import StockMovementsSummaryDto
+from ...types import UNSET, Unset
+from typing import cast
+from uuid import UUID
+import datetime
+
+
+
+def _get_kwargs(
+    *,
+    branch_id: UUID | Unset = UNSET,
+    group: str | Unset = UNSET,
+    product_id: UUID | Unset = UNSET,
+    search: str | Unset = UNSET,
+    date_from: datetime.datetime | Unset = UNSET,
+    date_to: datetime.datetime | Unset = UNSET,
+    category_id: UUID | Unset = UNSET,
+
+) -> dict[str, Any]:
+    
+
+    
+
+    params: dict[str, Any] = {}
+
+    json_branch_id: str | Unset = UNSET
+    if not isinstance(branch_id, Unset):
+        json_branch_id = str(branch_id)
+    params["branchId"] = json_branch_id
+
+    params["group"] = group
+
+    json_product_id: str | Unset = UNSET
+    if not isinstance(product_id, Unset):
+        json_product_id = str(product_id)
+    params["productId"] = json_product_id
+
+    params["search"] = search
+
+    json_date_from: str | Unset = UNSET
+    if not isinstance(date_from, Unset):
+        json_date_from = date_from.isoformat()
+    params["dateFrom"] = json_date_from
+
+    json_date_to: str | Unset = UNSET
+    if not isinstance(date_to, Unset):
+        json_date_to = date_to.isoformat()
+    params["dateTo"] = json_date_to
+
+    json_category_id: str | Unset = UNSET
+    if not isinstance(category_id, Unset):
+        json_category_id = str(category_id)
+    params["categoryId"] = json_category_id
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
+
+    _kwargs: dict[str, Any] = {
+        "method": "get",
+        "url": "/api/v1/sales/inventory/movements/summary",
+        "params": params,
+    }
+
+
+    return _kwargs
+
+
+
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> StockMovementsSummaryDto | None:
+    if response.status_code == 200:
+        response_200 = StockMovementsSummaryDto.from_dict(response.json())
+
+
+
+        return response_200
+
+    if client.raise_on_unexpected_status:
+        raise errors.UnexpectedStatus(response.status_code, response.content)
+    else:
+        return None
+
+
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[StockMovementsSummaryDto]:
+    return Response(
+        status_code=HTTPStatus(response.status_code),
+        content=response.content,
+        headers=response.headers,
+        parsed=_parse_response(client=client, response=response),
+    )
+
+
+def sync_detailed(
+    *,
+    client: AuthenticatedClient | Client,
+    branch_id: UUID | Unset = UNSET,
+    group: str | Unset = UNSET,
+    product_id: UUID | Unset = UNSET,
+    search: str | Unset = UNSET,
+    date_from: datetime.datetime | Unset = UNSET,
+    date_to: datetime.datetime | Unset = UNSET,
+    category_id: UUID | Unset = UNSET,
+
+) -> Response[StockMovementsSummaryDto]:
+    """ Tổng nhập, tổng xuất và chênh lệch tồn kho trong kỳ.
+
+    Args:
+        branch_id (UUID | Unset):
+        group (str | Unset):
+        product_id (UUID | Unset):
+        search (str | Unset):
+        date_from (datetime.datetime | Unset):
+        date_to (datetime.datetime | Unset):
+        category_id (UUID | Unset):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[StockMovementsSummaryDto]
+     """
+
+
+    kwargs = _get_kwargs(
+        branch_id=branch_id,
+group=group,
+product_id=product_id,
+search=search,
+date_from=date_from,
+date_to=date_to,
+category_id=category_id,
+
+    )
+
+    response = client.get_httpx_client().request(
+        **kwargs,
+    )
+
+    return _build_response(client=client, response=response)
+
+def sync(
+    *,
+    client: AuthenticatedClient | Client,
+    branch_id: UUID | Unset = UNSET,
+    group: str | Unset = UNSET,
+    product_id: UUID | Unset = UNSET,
+    search: str | Unset = UNSET,
+    date_from: datetime.datetime | Unset = UNSET,
+    date_to: datetime.datetime | Unset = UNSET,
+    category_id: UUID | Unset = UNSET,
+
+) -> StockMovementsSummaryDto | None:
+    """ Tổng nhập, tổng xuất và chênh lệch tồn kho trong kỳ.
+
+    Args:
+        branch_id (UUID | Unset):
+        group (str | Unset):
+        product_id (UUID | Unset):
+        search (str | Unset):
+        date_from (datetime.datetime | Unset):
+        date_to (datetime.datetime | Unset):
+        category_id (UUID | Unset):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        StockMovementsSummaryDto
+     """
+
+
+    return sync_detailed(
+        client=client,
+branch_id=branch_id,
+group=group,
+product_id=product_id,
+search=search,
+date_from=date_from,
+date_to=date_to,
+category_id=category_id,
+
+    ).parsed
+
+async def asyncio_detailed(
+    *,
+    client: AuthenticatedClient | Client,
+    branch_id: UUID | Unset = UNSET,
+    group: str | Unset = UNSET,
+    product_id: UUID | Unset = UNSET,
+    search: str | Unset = UNSET,
+    date_from: datetime.datetime | Unset = UNSET,
+    date_to: datetime.datetime | Unset = UNSET,
+    category_id: UUID | Unset = UNSET,
+
+) -> Response[StockMovementsSummaryDto]:
+    """ Tổng nhập, tổng xuất và chênh lệch tồn kho trong kỳ.
+
+    Args:
+        branch_id (UUID | Unset):
+        group (str | Unset):
+        product_id (UUID | Unset):
+        search (str | Unset):
+        date_from (datetime.datetime | Unset):
+        date_to (datetime.datetime | Unset):
+        category_id (UUID | Unset):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[StockMovementsSummaryDto]
+     """
+
+
+    kwargs = _get_kwargs(
+        branch_id=branch_id,
+group=group,
+product_id=product_id,
+search=search,
+date_from=date_from,
+date_to=date_to,
+category_id=category_id,
+
+    )
+
+    response = await client.get_async_httpx_client().request(
+        **kwargs
+    )
+
+    return _build_response(client=client, response=response)
+
+async def asyncio(
+    *,
+    client: AuthenticatedClient | Client,
+    branch_id: UUID | Unset = UNSET,
+    group: str | Unset = UNSET,
+    product_id: UUID | Unset = UNSET,
+    search: str | Unset = UNSET,
+    date_from: datetime.datetime | Unset = UNSET,
+    date_to: datetime.datetime | Unset = UNSET,
+    category_id: UUID | Unset = UNSET,
+
+) -> StockMovementsSummaryDto | None:
+    """ Tổng nhập, tổng xuất và chênh lệch tồn kho trong kỳ.
+
+    Args:
+        branch_id (UUID | Unset):
+        group (str | Unset):
+        product_id (UUID | Unset):
+        search (str | Unset):
+        date_from (datetime.datetime | Unset):
+        date_to (datetime.datetime | Unset):
+        category_id (UUID | Unset):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        StockMovementsSummaryDto
+     """
+
+
+    return (await asyncio_detailed(
+        client=client,
+branch_id=branch_id,
+group=group,
+product_id=product_id,
+search=search,
+date_from=date_from,
+date_to=date_to,
+category_id=category_id,
+
+    )).parsed
